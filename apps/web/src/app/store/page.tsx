@@ -40,13 +40,12 @@ export default async function StorePage({
         <nav className="pk2-breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden>/</span> <span aria-current="page">Store</span>
         </nav>
-        <h1 className="pk2-h1" style={{ fontSize: 'clamp(34px, 4.6vw, 52px)', marginTop: 18 }}>
-          Cheap premium subscriptions, prices upfront.
+        <h1 className="pk2-h1" style={{ fontSize: 'clamp(36px, 5vw, 56px)', marginTop: 22 }}>
+          Subscriptions, for less.
         </h1>
-        <p className="pk2-lede" style={{ marginTop: 14, maxWidth: 720 }}>
-          Netflix, Spotify, ChatGPT Plus and more — discounted plans with the access
-          type stated on every product page. Pay by UPI in India or PayPal/Wise
-          worldwide; your login arrives on WhatsApp, usually within 5 minutes.
+        <p className="pk2-lede" style={{ marginTop: 18, maxWidth: 560 }}>
+          Every price upfront. Access type stated on each product page.
+          Delivered to your WhatsApp in minutes.
         </p>
       </div>
       <StoreBrowser initialCategory={initialCategory} initialQuery={q || ''} />

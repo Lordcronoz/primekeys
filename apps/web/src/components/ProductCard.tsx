@@ -20,7 +20,6 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
   const oneMonthOut = (product.stockOutDurations || []).includes('1 Month')
   const inCart = items.some(i => i.product.id === product.id)
   const categoryLabel = CATEGORIES.find(c => c.id === product.category)?.label
-  const tags = (product.tags || []).slice(0, 2)
 
   const handleAdd = () => {
     if (isStockOut || oneMonthOut) return
@@ -60,18 +59,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
         <p className="pk-card-desc">{product.description}</p>
       )}
 
-      {tags.length > 0 && (
-        <ul className="pk-card-tags" aria-label={`${product.name} highlights`}>
-          {tags.map(tag => <li key={tag}>{tag}</li>)}
-        </ul>
-      )}
 
-      {pricing.displayMarket && pricing.displaySavings && (
-        <p className="pk-card-compare">
-          <span>Official price <s>{pricing.displayMarket}/mo</s></span>
-          <strong>You save {pricing.displaySavings}/mo</strong>
-        </p>
-      )}
 
       <div className="pk-card-foot">
         <p className="pk-card-price-label">From</p>
@@ -79,6 +67,9 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
           {pricing.displayPrice}<small>/month</small>
           {pricing.displayOriginal && <s>{pricing.displayOriginal}</s>}
         </p>
+        {pricing.displayMarket && pricing.displaySavings && (
+          <p className="pk-card-save">Officially {pricing.displayMarket}/mo — you save {pricing.displaySavings}</p>
+        )}
         <div className="pk-card-actions">
           <Link href={`/store/${product.id}`} className="pk-card-view">
             View plans

@@ -28,7 +28,7 @@ export function ShellWrapper({ children }: { children: React.ReactNode }) {
   return (
     <>
       {isMobile ? <MobileNav /> : <Nav />}
-      <main className="pt-[48px]">{children}</main>
+      <main className="pt-[60px]">{children}</main>
       <Footer />
     </>
   )

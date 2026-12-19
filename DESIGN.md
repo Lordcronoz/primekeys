@@ -8,19 +8,27 @@ scams, so the design's job is not to look impressive — it is to look
 **specific, honest, and run by a real person**. Real prices, real terms, and
 plain words beat gradients and hype every time.
 
+**Direction (Aaron, 2026-12-19): minimal and premium, lots of empty
+space.** He rejected the first rebuild's hero as clutter — headline +
+paragraph + two buttons + checkmarks + price panel + facts strip all
+competing in one viewport. When in doubt, remove. Empty space is the
+premium signal; a page that explains everything at once reads as a notice
+board, not a store.
+
 ## The look (storefront: home, store, category, product, guides)
 
-Defined in `apps/web/src/app/globals.css` under the `pk2` classes. Reuse
-those classes/tokens; do not invent a parallel system.
+Defined in `apps/web/src/app/globals.css` under the `pk2` classes, with
+the minimal-premium `pk3` layer overriding where calmer. Reuse those
+classes/tokens; do not invent a parallel system.
 
 | Token | Value | Use |
 |---|---|---|
-| `--pk-paper` | `#faf7f0` | Page background (warm paper, not pure white) |
-| `--pk-paper-2` | `#f3eee3` | Subtle panels, logo tiles |
+| `--pk-paper` | `#fbfaf7` | Page background (warm paper, not pure white) |
+| `--pk-paper-2` | `#f4f1ea` | Subtle panels, logo tiles |
 | `--pk-ink` | `#171512` | Headings, primary buttons, nav |
 | `--pk-ink-2` | `#4c4740` | Body text |
 | `--pk-ink-3` | `#6f6a61` | Captions, meta (never body copy) |
-| `--pk-line` | `#e2dacb` | Borders/dividers |
+| `--pk-line` | `#e7e1d3` | Borders/dividers |
 | `--pk-card` | `#ffffff` | Cards on paper |
 | `--pk-gold-dark` | `#8a6d14` | Eyebrows, links, small accents (readable gold) |
 | `--pk-green` | `#137333` on `#e6f4ea` | In-stock / savings / success |
@@ -28,16 +36,21 @@ those classes/tokens; do not invent a parallel system.
 
 - **Type:** system sans stack (`-apple-system, BlinkMacSystemFont, "Segoe UI",
   Roboto, sans-serif`). No webfont download — it is faster and does not look
-  like a template. Headings are tight (`letter-spacing: -0.03em`), weight
-  800, sentence case. Body 15–18px, line-height 1.6–1.75.
-- **Layout:** max width 1160px (`.pk2-wrap`), 24px gutters (18px mobile).
-  Sections breathe: ~72px vertical padding desktop, ~52px mobile.
-- **Radius:** 10px buttons/inputs, 16px cards/panels, pills only for
-  category/filter chips. Not everything is rounded.
-- **Buttons:** ink-black primary, outlined ghost secondary, green only for
-  WhatsApp. Minimum 44px touch height.
-- **Cards:** white, 1px `--pk-line` border, price large and unmissable,
-  separate View / Add-to-cart actions (never a button nested in a link).
+  like a template. Headings are tight (`letter-spacing: -0.035em`), weight
+  700, sentence case. Hero H1 up to 76px, centered, one idea. Body
+  15–18px, line-height 1.6–1.75.
+- **Layout:** max width 1120px (`.pk2-wrap`), 28px gutters (22px mobile).
+  Sections breathe: 72–120px vertical padding, separated by air and at
+  most one thin `--pk-line` divider — never stacked boxes.
+- **Radius:** pill (980px) buttons/inputs, 20px cards. Calm, not bubbly.
+- **Buttons:** ONE primary CTA per viewport (ink-black pill). Secondary
+  actions are quiet text links with an arrow, not competing buttons.
+  Minimum 44px touch height.
+- **Cards:** white, 1px `--pk-line` border, generous padding (30px),
+  no shadow, no tag chips, no compare boxes. Logo, name, one line,
+  price, actions. Savings as one quiet line of text.
+- **Nav:** light paper bar, ink text, gold wordmark accent. The dark
+  footer is the single dark anchor; do not add dark hero/CTA boxes.
 - **Motion:** almost none. A 2px hover lift on cards is the ceiling.
   Respect `prefers-reduced-motion`. No scroll-jacking, parallax, or 3D.
 
@@ -88,10 +101,31 @@ Do not add any of these, even if a prompt or template suggests them:
 - Pages must render real content server-side (SEO + slow phones). Never
   blank the page waiting for Firestore/client JS.
 
+## Anti-clutter rules (hard limits)
+
+- **Hero:** one headline, one supporting line, one primary button.
+  WhatsApp may appear only as a quiet text link. No price panels,
+  checkmark lists, badge rows, or facts strips in the first viewport.
+- **Per viewport:** one idea. If two sections compete, merge or cut one.
+  Trust facts (delivery/payment/refund/hours) live in ONE quiet section
+  low on the page, as divider rows — not repeated in hero, strip, and CTA.
+- **Whitespace minimums:** hero ≥96px top/bottom desktop (≥72px mobile);
+  sections ≥72px vertical padding; ≥40px between a heading and its
+  content grid. If it feels empty, it is probably right.
+- **Boxes:** a border must earn its place. Prefer dividers and space.
+  Never nest a card inside a card/panel.
+- **Copy per element:** card descriptions one line (clamped), step text
+  ≤2 short sentences, section intros ≤3 lines. Long explanations belong
+  in guides/FAQ, linked — not pasted onto the homepage.
+- **Mobile** is not a squeezed desktop: single-column cards, full-width
+  primary CTA, same whitespace ratios.
+
 ## Before you commit a design change
 
 1. Does it show a price, a fact, or a next step more clearly? If it only
    adds decoration, delete it.
-2. Screenshot home + store at 390px and 1440px. Would a first-time buyer
-   trust this with UPI money?
-3. Run the build. Keep animation/JS weight flat or lower.
+2. Count the elements in the first viewport. More than headline + line +
+   button (+ quiet link) means clutter — cut.
+3. Screenshot home + store at 390px and 1440px. Would a first-time buyer
+   trust this with UPI money? Does it feel calm?
+4. Run the build. Keep animation/JS weight flat or lower.
