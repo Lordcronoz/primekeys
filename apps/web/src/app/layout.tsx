@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { AuthProvider } from '@/context/AuthContext'
 import { CurrencyProvider } from '@/context/CurrencyContext'
@@ -8,6 +8,12 @@ import { MaintenanceGate } from '@/components/ui/MaintenanceGate'
 import { ShellWrapper } from '@/components/ShellWrapper'
 import Script from 'next/script'
 const BASE_URL = 'https://www.primekeys.app'
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#171512',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -216,14 +222,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         {/* Preconnect to key origins for performance & Core Web Vitals */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://cdn.simpleicons.org" crossOrigin="" />
         {/* Geographic / language signals */}
         <meta name="geo.region" content="IN-KL" />
         <meta name="geo.country" content="India" />
         <meta name="language" content="English" />
-        <meta name="theme-color" content="#D4AF37" />
-        <meta name="msapplication-TileColor" content="#000000" />
+        <meta name="msapplication-TileColor" content="#171512" />
         {/* Structured data */}
         <script
           type="application/ld+json"

@@ -76,6 +76,8 @@ export function CurrencyPicker() {
           }}>
             <input
               autoFocus
+              type="search"
+              aria-label="Search country"
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search country..."
