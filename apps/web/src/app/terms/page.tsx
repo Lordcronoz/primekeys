@@ -2,17 +2,17 @@ import Link from 'next/link'
 
 export default function TermsOfUse() {
   return (
-    <div style={{ background: '#000', minHeight: '100vh', padding: '80px 24px' }}>
+    <div className="pk2" style={{ minHeight: '100vh', padding: '96px 24px 120px' }}>
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
 
-        <div style={{ marginBottom: 48 }}>
-          <p style={{ fontSize: 11, color: '#D4AF37', letterSpacing: '0.16em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
-          <h1 style={{ fontSize: 36, fontWeight: 800, color: '#f0f0f0', letterSpacing: '-0.03em', marginBottom: 12 }}>Terms of Use</h1>
-          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.3)' }}>Last updated: March 2026</p>
-          <div style={{ height: 1, background: 'linear-gradient(90deg, rgba(212,175,55,0.3), transparent)', marginTop: 24 }} />
+        <div style={{ marginBottom: 56 }}>
+          <p style={{ fontSize: 12, color: '#8a6d14', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
+          <h1 style={{ fontSize: 'clamp(34px, 5vw, 48px)', fontWeight: 700, color: '#171512', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 16 }}>Terms of Use</h1>
+          <p style={{ fontSize: 13.5, color: '#6f6a61' }}>Last updated: March 2026</p>
+          <div style={{ height: 1, background: '#e7e1d3', marginTop: 32 }} />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
 
           <Section title="1. Acceptance of Terms">
             By accessing or using the PRIMEKEYS website and placing an order, you agree to be bound by these Terms of Use. If you do not agree to these terms, please do not use our service. These terms apply to all users of the site including browsers, customers, and any other users.
@@ -73,16 +73,16 @@ export default function TermsOfUse() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 style={{ fontSize: 16, fontWeight: 700, color: '#f0f0f0', marginBottom: 12, letterSpacing: '-0.01em' }}>{title}</h2>
-      <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', lineHeight: 1.8 }}>{children}</p>
+      <h2 style={{ fontSize: 17, fontWeight: 700, color: '#171512', marginBottom: 10, letterSpacing: '-0.02em' }}>{title}</h2>
+      <p style={{ fontSize: 15.5, color: '#4c4740', lineHeight: 1.75 }}>{children}</p>
     </div>
   )
 }
 
 function BackToHome() {
   return (
-    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-      <Link href="/" style={{ fontSize: 13, color: '#D4AF37', textDecoration: 'none' }}>← Back to Home</Link>
+    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid #e7e1d3' }}>
+      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 14, fontWeight: 600, color: '#8a6d14', textDecoration: 'none' }}>← Back to Home</Link>
     </div>
   )
 }

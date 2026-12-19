@@ -44,7 +44,7 @@ export function CurrencyPicker() {
         onClick={() => { setOpen(o => !o); setSearch('') }}
         style={{
           display: 'flex', alignItems: 'center', gap: 5,
-          height: 36, padding: '0 12px',
+          height: 44, padding: '0 14px',
           background: open ? 'rgba(138,109,20,0.08)' : 'transparent',
           border: open ? '1px solid rgba(138,109,20,0.45)' : '1px solid #e7e1d3',
           borderRadius: 980, color: '#171512', fontSize: 12, fontWeight: 500,
@@ -64,7 +64,7 @@ export function CurrencyPicker() {
           width: 230,
           background: '#ffffff',
           border: '1px solid #e7e1d3', borderRadius: 14,
-          boxShadow: '0 20px 50px rgba(60,48,20,0.14)', zIndex: 9999,
+          boxShadow: '0 16px 40px rgba(60,48,20,0.14)', zIndex: 9999,
           overflow: 'hidden',
         }}>
           <div style={{
@@ -82,10 +82,10 @@ export function CurrencyPicker() {
               onChange={e => setSearch(e.target.value)}
               placeholder="Search country..."
               style={{
-                width: '100%', height: 32, padding: '0 10px',
+                width: '100%', height: 44, padding: '0 12px',
                 background: '#fbfaf7',
                 border: '1px solid #e7e1d3',
-                borderRadius: 8, color: '#171512', fontSize: 12,
+                borderRadius: 8, color: '#171512', fontSize: 13,
                 outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit',
               }}
             />
@@ -104,9 +104,9 @@ export function CurrencyPicker() {
                   onClick={() => { setRegion(r.code); setOpen(false); setSearch('') }}
                   style={{
                     width: '100%', display: 'flex', alignItems: 'center', gap: 10,
-                    padding: '8px 8px', borderRadius: 8, border: 'none',
+                    minHeight: 44, padding: '8px', borderRadius: 8, border: 'none', fontFamily: 'inherit',
                     background: isSelected ? 'rgba(138,109,20,0.08)' : 'transparent',
-                    cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit',
+                    cursor: 'pointer', textAlign: 'left',
                     transition: 'background 0.12s',
                   }}
                   onMouseEnter={e => { if (!isSelected) (e.currentTarget as HTMLButtonElement).style.background = '#f4f1ea' }}
@@ -188,13 +188,12 @@ export function Nav() {
       <div className="pk-nav-inner" style={{
         width: '100%',
         height: 60,
-        background: 'rgba(251,250,247,0.92)',
-        backdropFilter: 'blur(10px)',
+        background: '#fbfaf7',
         borderBottom: '1px solid #e7e1d3',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '0 28px', boxSizing: 'border-box',
       }}>
-        <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+        <Link href="/" aria-label="PrimeKeys home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0, minHeight: 44 }}>
           <span style={{ color: '#8a6d14', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>PRIME</span>
           <span style={{ color: '#171512', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>KEYS</span>
         </Link>
@@ -204,7 +203,7 @@ export function Nav() {
           className="hidden-mobile">
           {links.map(link => (
             <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} style={{
-              textDecoration: 'none', fontSize: 13.5, padding: '10px 2px',
+              textDecoration: 'none', fontSize: 14, padding: '12px 2px', display: 'inline-flex', alignItems: 'center', minHeight: 44,
               color: isActive(link.href) ? '#171512' : '#4c4740', fontWeight: isActive(link.href) ? 700 : 500,
               transition: 'color 0.2s', letterSpacing: '-0.01em',
             }}>
@@ -225,7 +224,7 @@ export function Nav() {
             onClick={toggleCart}
             style={{
               position: 'relative',
-              width: 38, height: 38,
+              width: 44, height: 44,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: totalItems > 0 ? 'rgba(138,109,20,0.08)' : 'transparent',
               border: totalItems > 0 ? '1px solid rgba(138,109,20,0.45)' : '1px solid #e7e1d3',
@@ -235,7 +234,7 @@ export function Nav() {
               flexShrink: 0,
             }}
           >
-            <ShoppingBag size={14} />
+            <ShoppingBag size={17} />
             {totalItems > 0 && (
               <span style={{
                 position: 'absolute', top: -5, right: -5,
@@ -257,8 +256,8 @@ export function Nav() {
           <div style={{ display: 'flex' }} className="hidden-mobile">
             {!user ? (
               <Link href="/auth" style={{
-                textDecoration: 'none', fontSize: 13, fontWeight: 400,
-                color: '#171512', letterSpacing: '-0.01em', padding: '10px 2px',
+                textDecoration: 'none', fontSize: 14, fontWeight: 500,
+                color: '#171512', letterSpacing: '-0.01em', padding: '10px 2px', display: 'inline-flex', alignItems: 'center', minHeight: 44,
               }}>
                 Sign In
               </Link>
@@ -282,7 +281,7 @@ export function Nav() {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen(o => !o)}
             style={{
-              display: 'none', width: 32, height: 32,
+              display: 'none', width: 44, height: 44,
               alignItems: 'center', justifyContent: 'center',
               background: 'transparent',
               border: '1px solid #e7e1d3',
@@ -312,7 +311,7 @@ export function Nav() {
       {/* Mobile menu */}
       <div style={{
         position: 'fixed', top: 60, left: 0, right: 0, bottom: 0, zIndex: 99,
-        background: 'rgba(251,250,247,0.98)',
+        background: '#fbfaf7',
         display: 'flex', flexDirection: 'column',
         overflowY: 'auto',
         padding: '24px 28px 48px',

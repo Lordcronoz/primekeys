@@ -2,17 +2,17 @@ import Link from 'next/link'
 
 export default function ShippingPolicy() {
   return (
-    <div style={{ background: '#000', minHeight: '100vh', padding: '80px 24px' }}>
+    <div className="pk2" style={{ minHeight: '100vh', padding: '96px 24px 120px' }}>
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
 
-        <div style={{ marginBottom: 48 }}>
-          <p style={{ fontSize: 11, color: '#D4AF37', letterSpacing: '0.16em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
-          <h1 style={{ fontSize: 36, fontWeight: 800, color: '#f0f0f0', letterSpacing: '-0.03em', marginBottom: 12 }}>Shipping Policy</h1>
-          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.3)' }}>Last updated: March 2026</p>
-          <div style={{ height: 1, background: 'linear-gradient(90deg, rgba(212,175,55,0.3), transparent)', marginTop: 24 }} />
+        <div style={{ marginBottom: 56 }}>
+          <p style={{ fontSize: 12, color: '#8a6d14', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
+          <h1 style={{ fontSize: 'clamp(34px, 5vw, 48px)', fontWeight: 700, color: '#171512', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 16 }}>Shipping Policy</h1>
+          <p style={{ fontSize: 13.5, color: '#6f6a61' }}>Last updated: March 2026</p>
+          <div style={{ height: 1, background: '#e7e1d3', marginTop: 32 }} />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
 
           <Section title="Digital Delivery — No Physical Shipping">
             PRIMEKEYS sells digital subscription access only. There are no physical products, no parcels, and no postal or courier services involved. All orders are delivered electronically via WhatsApp as login credentials or profile access links.
@@ -31,7 +31,7 @@ export default function ShippingPolicy() {
           </Section>
 
           <Section title="Failed Delivery">
-            If you have not received your credentials within the stated timeframe, please contact us immediately on WhatsApp at <a href="tel:+918111956481" style={{ color: '#D4AF37' }}>+91 81119 56481</a>. Do not share your WhatsApp number publicly or with unknown parties, as this may compromise delivery security.
+            If you have not received your credentials within the stated timeframe, please contact us immediately on WhatsApp at <a href="tel:+918111956481" style={{ color: '#8a6d14', fontWeight: 600, textUnderlineOffset: 3 }}>+91 81119 56481</a>. Do not share your WhatsApp number publicly or with unknown parties, as this may compromise delivery security.
           </Section>
 
           <Section title="International Orders">
@@ -40,7 +40,7 @@ export default function ShippingPolicy() {
 
           <Section title="Contact Us">
             For any questions about your order status or delivery, contact us on WhatsApp at +91 8111956481 or email us at{' '}
-            <a href="mailto:admin@primekeys.app" style={{ color: '#D4AF37' }}>admin@primekeys.app</a>.
+            <a href="mailto:admin@primekeys.app" style={{ color: '#8a6d14', fontWeight: 600, textUnderlineOffset: 3 }}>admin@primekeys.app</a>.
             We are available 7 days a week from 10am to 10pm IST.
           </Section>
 
@@ -55,16 +55,16 @@ export default function ShippingPolicy() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 style={{ fontSize: 16, fontWeight: 700, color: '#f0f0f0', marginBottom: 12, letterSpacing: '-0.01em' }}>{title}</h2>
-      <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', lineHeight: 1.8 }}>{children}</p>
+      <h2 style={{ fontSize: 17, fontWeight: 700, color: '#171512', marginBottom: 10, letterSpacing: '-0.02em' }}>{title}</h2>
+      <p style={{ fontSize: 15.5, color: '#4c4740', lineHeight: 1.75 }}>{children}</p>
     </div>
   )
 }
 
 function BackToHome() {
   return (
-    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-      <Link href="/" style={{ fontSize: 13, color: '#D4AF37', textDecoration: 'none' }}>← Back to Home</Link>
+    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid #e7e1d3' }}>
+      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 14, fontWeight: 600, color: '#8a6d14', textDecoration: 'none' }}>← Back to Home</Link>
     </div>
   )
 }

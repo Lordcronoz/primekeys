@@ -103,8 +103,8 @@ export default async function CategoryPage({
 
       <StoreBrowser initialCategory={category} lockCategory />
 
-      <section className="pk2-wrap" style={{ paddingBottom: 80 }}>
-        <h2 className="pk2-h2" style={{ fontSize: 26, marginBottom: 18 }}>
+      <section className="pk2-wrap" style={{ paddingTop: 'clamp(56px, 8vw, 88px)', paddingBottom: 'clamp(72px, 10vw, 120px)' }}>
+        <h2 className="pk2-h2" style={{ fontSize: 26, marginBottom: 28 }}>
           Good to know before buying {content.label.toLowerCase()} plans
         </h2>
         <ul className="pk2-checklist" style={{ maxWidth: 780 }}>

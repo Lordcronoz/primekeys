@@ -40,17 +40,17 @@ export function GuideShell({
   return (
     <div className="pk2">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="pk2-wrap" style={{ paddingTop: 56, paddingBottom: 80 }}>
+      <div className="pk2-wrap" style={{ paddingTop: 'clamp(56px, 8vw, 96px)', paddingBottom: 'clamp(72px, 10vw, 120px)' }}>
         <nav className="pk2-breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden>/</span>{' '}
           <Link href="/guides">Guides</Link> <span aria-hidden>/</span>{' '}
           <span aria-current="page">{title}</span>
         </nav>
-        <article className="pk2-article" style={{ marginTop: 24 }}>
+        <article className="pk2-article" style={{ marginTop: 32 }}>
           <h1 className="pk2-h1" style={{ fontSize: 'clamp(32px, 4.4vw, 48px)' }}>{title}</h1>
-          <p className="pk2-lede" style={{ marginTop: 16 }}>{intro}</p>
+          <p className="pk2-lede" style={{ marginTop: 20 }}>{intro}</p>
           {children}
-          <div className="pk2-note" style={{ marginTop: 40 }}>
+          <div className="pk2-note" style={{ marginTop: 56 }}>
             <strong style={{ color: 'var(--pk-ink)' }}>Questions about a specific plan?</strong>{' '}
             Message{' '}
             <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer">

@@ -35,28 +35,28 @@ export function emailShell({
     ? `<table style="width:100%;border-collapse:collapse;margin:20px 0">${rows
         .map(
           r =>
-            `<tr><td style="padding:9px 0;border-bottom:1px solid #eee5d3;font-size:13px;color:#6f6a61;width:38%">${escapeHtml(r.label)}</td><td style="padding:9px 0;border-bottom:1px solid #eee5d3;font-size:14px;color:#171512;font-weight:600">${escapeHtml(r.value)}</td></tr>`,
+            `<tr><td style="padding:9px 0;border-bottom:1px solid #e7e1d3;font-size:13px;color:#6f6a61;width:38%">${escapeHtml(r.label)}</td><td style="padding:9px 0;border-bottom:1px solid #e7e1d3;font-size:14px;color:#171512;font-weight:600">${escapeHtml(r.value)}</td></tr>`,
         )
         .join('')}</table>`
     : ''
   const actionHtml = actionLabel && actionUrl
-    ? `<p style="margin:24px 0 8px"><a href="${escapeHtml(actionUrl)}" style="display:inline-block;background:#171512;color:#ffffff;font-weight:700;font-size:14px;padding:12px 24px;border-radius:9px;text-decoration:none">${escapeHtml(actionLabel)}</a></p>`
+    ? `<p style="margin:24px 0 8px"><a href="${escapeHtml(actionUrl)}" style="display:inline-block;background:#171512;color:#ffffff;font-weight:700;font-size:14px;padding:14px 28px;border-radius:980px;text-decoration:none">${escapeHtml(actionLabel)}</a></p>`
     : ''
 
-  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#faf7f0;padding:32px 16px">
-  <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2dacb;border-radius:14px;padding:36px 36px 28px">
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#fbfaf7;padding:40px 16px">
+  <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e7e1d3;border-radius:20px;padding:40px 36px 32px">
     <p style="margin:0 0 26px;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#171512"><span style="color:#8a6d14">PRIME</span>KEYS</p>
     <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;letter-spacing:-0.02em;color:#171512">${escapeHtml(heading)}</h1>
     <p style="margin:0;font-size:15px;line-height:1.65;color:#4c4740">${escapeHtml(intro)}</p>
     ${rowsHtml}
     ${actionHtml}
-    <p style="margin:26px 0 0;padding-top:18px;border-top:1px solid #eee5d3;font-size:13px;line-height:1.6;color:#6f6a61">
+    <p style="margin:26px 0 0;padding-top:18px;border-top:1px solid #e7e1d3;font-size:13px;line-height:1.6;color:#6f6a61">
       ${footerNote ? `${escapeHtml(footerNote)}<br/>` : ''}
       Questions? WhatsApp <a href="${WA}" style="color:#8a6d14;font-weight:600">+91 81119 56481</a>
       (10 AM–10 PM IST, every day) or reply to admin@primekeys.app.
     </p>
   </div>
-  <p style="max-width:560px;margin:16px auto 0;text-align:center;font-size:12px;color:#8a857a">
+  <p style="max-width:560px;margin:16px auto 0;text-align:center;font-size:12px;color:#6f6a61">
     PrimeKeys · Kerala, India · primekeys.app
   </p>
 </div>`

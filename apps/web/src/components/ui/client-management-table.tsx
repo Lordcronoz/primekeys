@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { X, MessageCircle, RefreshCw, Ban, Copy, Check, StickyNote } from 'lucide-react'
 import { PRODUCTS } from '@primekeys/shared'
 import { db } from '@/lib/firebase'
@@ -79,13 +78,13 @@ export const MOCK_CLIENTS: ClientRecord[] = [
 
 // ─── Tier visuals ─────────────────────────────────────────────────────────────
 const TIER_COLOR: Record<ClientRecord['tier'], { bg: string; text: string; label: string }> = {
-  legendary:    { bg: 'rgba(212,175,55,0.18)',  text: '#D4AF37', label: '✦ LEGENDARY' },
-  founder:      { bg: 'rgba(139,92,246,0.18)',  text: '#a78bfa', label: '◈ FOUNDER'   },
-  team:         { bg: 'rgba(56,189,248,0.18)',  text: '#38bdf8', label: '▲ TEAM'      },
-  'elite-gold': { bg: 'rgba(251,191,36,0.18)',  text: '#fbbf24', label: '◈ ELITE'     },
-  gold:         { bg: 'rgba(212,175,55,0.12)',  text: '#f5d060', label: '■ GOLD'      },
-  silver:       { bg: 'rgba(148,163,184,0.12)', text: '#94a3b8', label: '■ SILVER'    },
-  bronze:       { bg: 'rgba(180,83,9,0.12)',    text: '#d97706', label: '■ BRONZE'    },
+  legendary:    { bg: '#f4f1ea',  text: '#8a6d14', label: 'LEGENDARY' },
+  founder:      { bg: '#efeafd',  text: '#6d4fc2', label: 'FOUNDER'   },
+  team:         { bg: '#e3f2fa',  text: '#0369a1', label: 'TEAM'      },
+  'elite-gold': { bg: '#faf3e0',  text: '#8a6d14', label: 'ELITE'     },
+  gold:         { bg: '#f4f1ea',  text: '#8a6d14', label: 'GOLD'      },
+  silver:       { bg: '#eceef1', text: '#5b6472', label: 'SILVER'    },
+  bronze:       { bg: '#fdf0e2',    text: '#b45309', label: 'BRONZE'    },
 }
 
 // ─── Service dot ──────────────────────────────────────────────────────────────
@@ -120,13 +119,12 @@ function RefBars({ count }: { count: number }) {
         {Array.from({ length: bars }).map((_, i) => (
           <div key={i} style={{
             width: 6, height: 18, borderRadius: 3,
-            background: i < filledBars ? '#D4AF37' : 'rgba(255,255,255,0.07)',
-            boxShadow: i < filledBars ? '0 0 4px rgba(212,175,55,0.4)' : 'none',
+            background: i < filledBars ? '#8a6d14' : '#f4f1ea',
             transition: 'all 0.3s',
           }} />
         ))}
       </div>
-      <span style={{ fontSize: 11, color: '#555', fontFamily: 'monospace' }}>{count}</span>
+      <span style={{ fontSize: 11, color: '#6f6a61', fontFamily: 'monospace' }}>{count}</span>
     </div>
   )
 }
@@ -134,14 +132,14 @@ function RefBars({ count }: { count: number }) {
 // ─── Status badge ─────────────────────────────────────────────────────────────
 function StatusBadge({ status }: { status: ClientRecord['status'] }) {
   const map = {
-    active:    { bg: 'rgba(74,222,128,0.1)',   border: 'rgba(74,222,128,0.25)',  color: '#4ade80', dot: '#4ade80' },
-    expired:   { bg: 'rgba(248,113,113,0.1)',  border: 'rgba(248,113,113,0.25)', color: '#f87171', dot: '#f87171' },
-    suspended: { bg: 'rgba(251,191,36,0.1)',   border: 'rgba(251,191,36,0.25)',  color: '#fbbf24', dot: '#fbbf24' },
+    active:    { bg: '#e6f4ea',   border: '#bfe0cc',  color: '#137333', dot: '#137333' },
+    expired:   { bg: '#fdecea',  border: '#f0c4c0', color: '#b3261e', dot: '#b3261e' },
+    suspended: { bg: '#faf3e0',   border: '#e3d3a8',  color: '#8a6d14', dot: '#8a6d14' },
   }
   const s = map[status]
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 9px', borderRadius: 980, background: s.bg, border: `1px solid ${s.border}` }}>
-      <div style={{ width: 4, height: 4, borderRadius: '50%', background: s.dot, boxShadow: status === 'active' ? `0 0 5px ${s.dot}` : 'none' }} />
+      <div style={{ width: 4, height: 4, borderRadius: '50%', background: s.dot }} />
       <span style={{ fontSize: 10, fontWeight: 700, color: s.color, letterSpacing: '0.06em' }}>{status.toUpperCase()}</span>
     </div>
   )
@@ -154,9 +152,9 @@ function ExpiryDisplay({ date, status }: { date: string; status: ClientRecord['s
   const urgent = days >= 0 && days <= 7 && status === 'active'
   return (
     <div>
-      <span style={{ fontSize: 12, color: urgent ? '#fbbf24' : '#a1a1a6' }}>{display}</span>
-      {urgent && <span style={{ marginLeft: 5, fontSize: 9, color: '#fbbf24', fontWeight: 700 }}>{days}D LEFT</span>}
-      {status === 'expired' && <span style={{ marginLeft: 5, fontSize: 9, color: '#f87171', fontWeight: 700 }}>EXPIRED</span>}
+      <span style={{ fontSize: 12, color: urgent ? '#8a6d14' : '#4c4740' }}>{display}</span>
+      {urgent && <span style={{ marginLeft: 5, fontSize: 9, color: '#8a6d14', fontWeight: 700 }}>{days}D LEFT</span>}
+      {status === 'expired' && <span style={{ marginLeft: 5, fontSize: 9, color: '#b3261e', fontWeight: 700 }}>EXPIRED</span>}
     </div>
   )
 }
@@ -233,69 +231,67 @@ export function ClientManagementTable({
         <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
           <input
             value={search} onChange={e => setSearch(e.target.value)}
-            placeholder="Search name or email…"
+            placeholder="Search name or email…" aria-label="Search clients by name or email" type="search"
             style={{
-              width: '100%', height: 36, padding: '0 12px 0 34px',
-              background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: 10, color: '#f5f5f7', fontSize: 13, outline: 'none',
+              width: '100%', height: 44, padding: '0 12px 0 38px',
+              background: '#ffffff', border: '1px solid #e7e1d3',
+              borderRadius: 10, color: '#171512', fontSize: 13, outline: 'none',
               boxSizing: 'border-box', fontFamily: 'inherit',
             }}
           />
-          <svg style={{ position: 'absolute', left: 10, top: 10, opacity: 0.3 }} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
+          <svg aria-hidden="true" style={{ position: 'absolute', left: 12, top: 14 }} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6f6a61" strokeWidth="2">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
           </svg>
         </div>
         {/* Status filter */}
         {(['all', 'active', 'expired', 'suspended'] as const).map(s => (
-          <button key={s} onClick={() => setFilterStatus(s)} style={{
-            height: 32, padding: '0 12px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 11, fontWeight: 600,
-            background: filterStatus === s ? 'rgba(212,175,55,0.15)' : 'rgba(255,255,255,0.04)',
-            color: filterStatus === s ? '#D4AF37' : '#555',
+          <button type="button" aria-pressed={filterStatus === s} key={s} onClick={() => setFilterStatus(s)} style={{
+            height: 40, padding: '0 14px', borderRadius: 980, border: '1px solid #e7e1d3', cursor: 'pointer', fontSize: 12, fontWeight: 600, fontFamily: 'inherit',
+            background: filterStatus === s ? '#171512' : '#ffffff',
+            color: filterStatus === s ? '#ffffff' : '#4c4740',
             transition: 'all 0.15s',
           }}>{s === 'all' ? `All (${clients.length})` : s === 'active' ? `Active (${activeCount})` : s === 'expired' ? `Expired (${expiredCount})` : `Suspended (${suspendCount})`}</button>
         ))}
       </div>
 
       {/* ── Table container ── */}
-      <div style={{ background: 'rgba(255,255,255,0.015)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 18, overflow: 'hidden', position: 'relative' }}>
+      <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 18, overflow: 'hidden', position: 'relative' }}>
 
         {/* Column headers */}
-        <div style={{ display: 'grid', gridTemplateColumns: '44px 1fr 100px 110px 100px 90px 90px', gap: 12, padding: '10px 20px', borderBottom: '1px solid rgba(255,255,255,0.05)', position: 'sticky', top: 0, background: 'rgba(8,8,8,0.95)', backdropFilter: 'blur(10px)', zIndex: 2 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '44px 1fr 100px 110px 100px 90px 90px', gap: 12, padding: '10px 20px', borderBottom: '1px solid #e7e1d3', position: 'sticky', top: 0, background: '#f4f1ea', zIndex: 2 }}>
           {['#', 'CLIENT', 'SERVICES', 'EXPIRY', 'REFS', 'STATUS', ''].map((h, i) => (
-            <div key={i} style={{ fontSize: 9, fontWeight: 700, color: '#444', letterSpacing: '0.12em', textAlign: i === 5 ? 'center' : 'left' }}>{h}</div>
+            <div key={i} style={{ fontSize: 9, fontWeight: 700, color: '#6f6a61', letterSpacing: '0.12em', textAlign: i === 5 ? 'center' : 'left' }}>{h}</div>
           ))}
         </div>
 
         {/* Rows */}
         {loading ? (
-          <div style={{ padding: 40, textAlign: 'center', color: '#444', fontSize: 13 }}>Loading clients…</div>
+          <div style={{ padding: 40, textAlign: 'center', color: '#6f6a61', fontSize: 13 }}>Loading clients…</div>
         ) : filtered.length === 0 ? (
-          <div style={{ padding: 48, textAlign: 'center', color: '#444', fontSize: 13 }}>No clients match your filter.</div>
+          <div style={{ padding: 48, textAlign: 'center', color: '#6f6a61', fontSize: 13 }}>No clients match your filter.</div>
         ) : (
-          <motion.div
-            variants={{ visible: { transition: { staggerChildren: 0.055, delayChildren: 0.05 } } }}
-            initial="hidden" animate="visible"
+          <div
             style={{ display: 'flex', flexDirection: 'column' }}
           >
             {filtered.map(client => {
               const tier = TIER_COLOR[client.tier]
               return (
-                <motion.div
+                <div
                   key={client.id}
-                  variants={{
-                    hidden: { opacity: 0, x: -18, filter: 'blur(4px)' },
-                    visible: { opacity: 1, x: 0, filter: 'blur(0px)', transition: { type: 'spring', stiffness: 380, damping: 28 } },
-                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open ${client.name}`}
                   onClick={() => openModal(client)}
-                  style={{ cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
-                  whileHover={{ backgroundColor: 'rgba(255,255,255,0.025)' }}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(client) } }}
+                  style={{ cursor: 'pointer', borderBottom: '1px solid #e7e1d3' }}
+                 
                 >
                   <div style={{
                     display: 'grid', gridTemplateColumns: '44px 1fr 100px 110px 100px 90px 90px',
                     gap: 12, padding: '14px 20px', alignItems: 'center',
                   }}>
                     {/* # */}
-                    <span style={{ fontSize: 18, fontWeight: 800, color: '#222' }}>{client.number}</span>
+                    <span style={{ fontSize: 18, fontWeight: 800, color: '#4c4740' }}>{client.number}</span>
 
                     {/* Client */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -306,10 +302,10 @@ export function ClientManagementTable({
                         fontSize: 13, fontWeight: 800, color: tier.text,
                       }}>{client.name.charAt(0)}</div>
                       <div>
-                        <p style={{ fontSize: 13, fontWeight: 600, color: '#f5f5f7', marginBottom: 2 }}>{client.name}</p>
+                        <p style={{ fontSize: 13, fontWeight: 600, color: '#171512', marginBottom: 2 }}>{client.name}</p>
                         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                           <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: tier.bg, color: tier.text, fontWeight: 700, letterSpacing: '0.06em' }}>{tier.label}</span>
-                          <span style={{ fontSize: 10, color: '#444', fontFamily: 'monospace' }}>{client.email.split('@')[0]}</span>
+                          <span style={{ fontSize: 10, color: '#6f6a61', fontFamily: 'monospace' }}>{client.email.split('@')[0]}</span>
                         </div>
                       </div>
                     </div>
@@ -327,23 +323,22 @@ export function ClientManagementTable({
                     <div style={{ textAlign: 'center' }}><StatusBadge status={client.status} /></div>
 
                     {/* Arrow */}
-                    <div style={{ textAlign: 'right', color: '#333', fontSize: 14 }}>›</div>
+                    <div style={{ textAlign: 'right', color: '#4c4740', fontSize: 14 }}>›</div>
                   </div>
-                </motion.div>
+                </div>
               )
             })}
-          </motion.div>
+          </div>
         )}
 
         {/* ── Modal overlay ── */}
-        <AnimatePresence>
           {selected && (
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)', borderRadius: 18, zIndex: 10, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+            <div
+             
+              style={{ position: 'absolute', inset: 0, background: '#ffffff', borderRadius: 18, zIndex: 10, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
             >
               {/* Modal header */}
-              <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(255,255,255,0.07)', display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(8,8,8,0.6)' }}>
+              <div style={{ padding: '16px 20px', borderBottom: '1px solid #e7e1d3', display: 'flex', alignItems: 'center', gap: 14, background: '#ffffff' }}>
                 <div style={{
                   width: 42, height: 42, borderRadius: 12, flexShrink: 0,
                   background: TIER_COLOR[selected.tier].bg,
@@ -352,11 +347,11 @@ export function ClientManagementTable({
                   fontSize: 18, fontWeight: 900, color: TIER_COLOR[selected.tier].text,
                 }}>{selected.name.charAt(0)}</div>
                 <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: 16, fontWeight: 700, color: '#f5f5f7' }}>{selected.name}</p>
-                  <p style={{ fontSize: 11, color: '#555' }}>{selected.email} · {selected.region}</p>
+                  <p style={{ fontSize: 16, fontWeight: 700, color: '#171512' }}>{selected.name}</p>
+                  <p style={{ fontSize: 11, color: '#6f6a61' }}>{selected.email} · {selected.region}</p>
                 </div>
                 <StatusBadge status={selected.status} />
-                <button onClick={() => setSelected(null)} style={{ width: 30, height: 30, borderRadius: 8, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#a1a1a6', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <button type="button" aria-label="Close client details" onClick={() => setSelected(null)} style={{ width: 44, height: 44, borderRadius: 8, background: '#f4f1ea', border: '1px solid #e7e1d3', color: '#4c4740', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <X size={14} />
                 </button>
               </div>
@@ -374,12 +369,12 @@ export function ClientManagementTable({
                     { label: 'Expiry', value: new Date(selected.expiryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), mono: false, copyKey: '' },
                     { label: 'Ref Code', value: selected.refCode || '—', mono: true, copyKey: 'ref' },
                   ].map(({ label, value, mono, copyKey }) => (
-                    <div key={label} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 10, padding: '10px 12px' }}>
-                      <p style={{ fontSize: 9, color: '#444', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{label}</p>
+                    <div key={label} style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 10, padding: '10px 12px' }}>
+                      <p style={{ fontSize: 9, color: '#6f6a61', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{label}</p>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{ fontSize: 12, color: '#a1a1a6', fontFamily: mono ? 'monospace' : 'inherit', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</span>
+                        <span style={{ fontSize: 12, color: '#4c4740', fontFamily: mono ? 'monospace' : 'inherit', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</span>
                         {copyKey && value !== '—' && (
-                          <button onClick={() => copy(value, copyKey)} style={{ flexShrink: 0, color: copied === copyKey ? '#4ade80' : '#444', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+                          <button type="button" aria-label={`Copy ${label}`} onClick={() => copy(value, copyKey)} style={{ flexShrink: 0, width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', color: copied === copyKey ? '#137333' : '#6f6a61', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
                             {copied === copyKey ? <Check size={11} /> : <Copy size={11} />}
                           </button>
                         )}
@@ -389,8 +384,8 @@ export function ClientManagementTable({
                 </div>
 
                 {/* Services */}
-                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 10, padding: '12px 14px' }}>
-                  <p style={{ fontSize: 9, color: '#444', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 10 }}>Active Services</p>
+                <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 10, padding: '12px 14px' }}>
+                  <p style={{ fontSize: 9, color: '#6f6a61', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 10 }}>Active Services</p>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {selected.services.map(id => {
                       const p = PRODUCTS.find(x => x.id === id)
@@ -402,29 +397,29 @@ export function ClientManagementTable({
                         </div>
                       )
                     })}
-                    {selected.services.length === 0 && <span style={{ color: '#444', fontSize: 12 }}>No active services</span>}
+                    {selected.services.length === 0 && <span style={{ color: '#6f6a61', fontSize: 12 }}>No active services</span>}
                   </div>
                 </div>
 
                 {/* Notes */}
-                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 10, padding: '12px 14px' }}>
+                <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 10, padding: '12px 14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                    <StickyNote size={12} style={{ color: '#D4AF37' }} />
-                    <p style={{ fontSize: 9, color: '#444', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Team Notes (private)</p>
+                    <StickyNote size={12} style={{ color: '#8a6d14' }} />
+                    <p style={{ fontSize: 9, color: '#6f6a61', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Team Notes (private)</p>
                   </div>
                   <textarea
                     value={editNotes}
                     onChange={e => setEditNotes(e.target.value)}
-                    placeholder="Add private notes about this client…"
+                    placeholder="Add private notes about this client…" aria-label="Team notes"
                     rows={2}
                     style={{
                       width: '100%', background: 'transparent', border: 'none', resize: 'none',
-                      color: '#a1a1a6', fontSize: 12, outline: 'none', fontFamily: 'inherit',
+                      color: '#4c4740', fontSize: 12, outline: 'none', fontFamily: 'inherit',
                       lineHeight: 1.6, boxSizing: 'border-box',
                     }}
                   />
                   {editNotes !== (selected.notes || '') && (
-                    <button onClick={handleSaveNotes} style={{ marginTop: 6, fontSize: 11, color: savingNotes ? '#4ade80' : '#D4AF37', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                    <button onClick={handleSaveNotes} style={{ marginTop: 6, fontSize: 11, color: savingNotes ? '#137333' : '#8a6d14', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                       {savingNotes ? '✓ Saved' : 'Save notes'}
                     </button>
                   )}
@@ -433,34 +428,33 @@ export function ClientManagementTable({
               </div>
 
               {/* Action buttons */}
-              <div style={{ padding: '14px 20px', borderTop: '1px solid rgba(255,255,255,0.07)', display: 'flex', gap: 8, background: 'rgba(8,8,8,0.6)', flexWrap: 'wrap' }}>
+              <div style={{ padding: '14px 20px', borderTop: '1px solid #e7e1d3', display: 'flex', gap: 8, background: '#ffffff', flexWrap: 'wrap' }}>
                 {/* WhatsApp */}
                 {selected.whatsapp && (
-                  <a href={`https://wa.me/${selected.whatsapp}`} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 34, padding: '0 14px', borderRadius: 8, textDecoration: 'none', background: 'rgba(37,211,102,0.1)', border: '1px solid rgba(37,211,102,0.25)', color: '#25D366', fontSize: 12, fontWeight: 600 }}>
+                  <a href={`https://wa.me/${selected.whatsapp}`} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 40, padding: '0 14px', borderRadius: 980, textDecoration: 'none', background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontSize: 12, fontWeight: 600 }}>
                     <MessageCircle size={13} />Message
                   </a>
                 )}
                 {/* Renew */}
                 {selected.status !== 'active' && (
-                  <button onClick={() => handleStatus(selected.id, 'active')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 34, padding: '0 14px', borderRadius: 8, background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.25)', color: '#4ade80', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                  <button onClick={() => handleStatus(selected.id, 'active')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 40, padding: '0 14px', borderRadius: 980, background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                     <RefreshCw size={13} />Reactivate
                   </button>
                 )}
                 {/* Suspend */}
                 {selected.status === 'active' && (
-                  <button onClick={() => handleStatus(selected.id, 'suspended')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 34, padding: '0 14px', borderRadius: 8, background: 'rgba(251,191,36,0.1)', border: '1px solid rgba(251,191,36,0.25)', color: '#fbbf24', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                  <button onClick={() => handleStatus(selected.id, 'suspended')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 40, padding: '0 14px', borderRadius: 980, background: '#faf3e0', border: '1px solid #e3d3a8', color: '#8a6d14', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                     <Ban size={13} />Suspend
                   </button>
                 )}
                 {/* Copy Email */}
-                <button onClick={() => copy(selected.email, 'modal-email')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 34, padding: '0 14px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', color: copied === 'modal-email' ? '#4ade80' : '#a1a1a6', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                <button onClick={() => copy(selected.email, 'modal-email')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 40, padding: '0 14px', borderRadius: 980, background: '#f4f1ea', border: '1px solid #e7e1d3', color: copied === 'modal-email' ? '#137333' : '#4c4740', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                   {copied === 'modal-email' ? <Check size={13} /> : <Copy size={13} />}
-                  {copied === 'modal-email' ? 'Copied!' : 'Copy Email'}
+                  {copied === 'modal-email' ? 'Copied' : 'Copy email'}
                 </button>
               </div>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
       </div>
     </div>
   )

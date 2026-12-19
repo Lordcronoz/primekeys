@@ -18,18 +18,20 @@ async function validatePromo(code: string) {
   })
   return res.json() as Promise<{ valid: boolean; discount: number }>
 }
-import { CreditCard, MapPin, Tag, User, CheckCircle2, ChevronRight, ArrowLeft } from 'lucide-react'
+import { CheckCircle2, ArrowLeft, ArrowRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
-import ProgressIndicator from '@/components/ui/progress-indicator'
 import { PhoneInput } from '@/components/ui/PhoneInput'
 
-// ─── Shared card shell ─────────────────────────────────────────────────────────
+
+// ─── Shared shells (minimal-premium tokens, see DESIGN.md) ────────────────────
+const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+
 function Card({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <div style={{
-      background: 'rgba(255,255,255,0.03)',
-      border: '1px solid rgba(255,255,255,0.08)',
-      borderRadius: 24,
+      background: '#ffffff',
+      border: '1px solid #e7e1d3',
+      borderRadius: 20,
       overflow: 'hidden',
       ...style,
     }}>
@@ -38,56 +40,79 @@ function Card({ children, style }: { children: React.ReactNode; style?: React.CS
   )
 }
 
-function CardHeader({ title }: { title: string }) {
+function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div style={{
-      padding: '20px 24px 0',
-      borderBottom: '1px solid rgba(255,255,255,0.06)',
-      paddingBottom: 16,
-      marginBottom: 0,
-    }}>
-      <h3 style={{ fontSize: 15, fontWeight: 700, color: '#f5f5f7', letterSpacing: '-0.01em' }}>{title}</h3>
-    </div>
-  )
-}
-
-function Section({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
-  return (
-    <div style={{ padding: '20px 24px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <span style={{ color: '#6e6e73' }}>{icon}</span>
-        <span style={{ fontSize: 13, fontWeight: 600, color: '#a1a1a6', letterSpacing: '-0.01em' }}>{label}</span>
-      </div>
+    <div style={{ padding: '24px 28px' }}>
+      <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6f6a61', margin: '0 0 16px' }}>{label}</h3>
       {children}
     </div>
   )
 }
 
 function Divider() {
-  return <div style={{ height: 1, background: 'rgba(255,255,255,0.06)', margin: '0 24px' }} />
+  return <div style={{ height: 1, background: '#e7e1d3', margin: '0 28px' }} />
 }
 
-// ProgressIndicator imported from components/ui/progress-indicator
-
-// ─── Gold CTA ─────────────────────────────────────────────────────────────────
-function GoldBtn({ children, type = 'button', loading = false, onClick }: {
-  children: React.ReactNode; type?: 'button' | 'submit'; loading?: boolean; onClick?: () => void
-}) {
+function Steps({ step }: { step: 1 | 2 | 3 }) {
   return (
-    <button type={type} onClick={onClick} disabled={loading} style={{
-      width: '100%', height: 52,
-      background: loading ? 'rgba(212,175,55,0.35)' : 'linear-gradient(135deg,#D4AF37,#C49A20)',
-      color: '#000', border: 'none', borderRadius: 14,
-      fontSize: 16, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
-      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-      transition: 'opacity 0.2s',
-    }}>
-      {loading
-        ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-        : children}
-    </button>
+    <ol aria-label="Checkout progress" style={{ display: 'flex', gap: 28, listStyle: 'none', margin: '0 0 36px', padding: 0, flexWrap: 'wrap' }}>
+      {(['Details', 'Payment', 'Done'] as const).map((label, i) => {
+        const n = i + 1
+        const active = step === n
+        return (
+          <li key={label} aria-current={active ? 'step' : undefined} style={{
+            fontSize: 14, fontWeight: active ? 700 : 500,
+            color: active ? '#171512' : '#4c4740',
+            borderBottom: active ? '2px solid #8a6d14' : '2px solid transparent',
+            paddingBottom: 6,
+          }}>
+            {n}. {label}
+          </li>
+        )
+      })}
+    </ol>
   )
 }
+
+function Spin() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }} aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" strokeLinecap="round" /></svg>
+  )
+}
+
+const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: '#171512', display: 'block', marginBottom: 8 }
+const fieldStyle: React.CSSProperties = {
+  background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 12,
+  color: '#171512', fontSize: 15, height: 48, padding: '0 16px',
+}
+const fieldFocus = (e: React.FocusEvent<HTMLInputElement>) => (e.currentTarget.style.borderColor = '#8a6d14')
+const fieldBlur = (e: React.FocusEvent<HTMLInputElement>) => (e.currentTarget.style.borderColor = '#e7e1d3')
+
+const primaryBtnStyle: React.CSSProperties = {
+  minHeight: 52, padding: '0 32px',
+  background: '#171512', color: '#ffffff',
+  border: '1px solid #171512', borderRadius: 980,
+  fontSize: 16, fontWeight: 600, fontFamily: 'inherit',
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+  transition: 'background 0.15s', flexShrink: 0,
+}
+const ghostBtnStyle: React.CSSProperties = {
+  minHeight: 52, padding: '0 28px',
+  background: 'transparent', color: '#171512',
+  border: '1px solid #c9c0ab', borderRadius: 980,
+  fontSize: 15, fontWeight: 600, fontFamily: 'inherit',
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+  transition: 'border-color 0.15s, background 0.15s',
+}
+
+// Focus/placeholder polish for checkout inputs.
+const checkoutCss = `
+  .pk-checkout :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+  .pk-checkout input::placeholder { color: #6f6a61; opacity: 1; }
+  .pk-checkout input:focus { box-shadow: none !important; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+`
+
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 function CheckoutContent() {
@@ -170,195 +195,209 @@ function CheckoutContent() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#000', paddingTop: 52 }}>
-      <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>
+    <div className="pk-checkout" style={{ minHeight: '100vh', background: '#fbfaf7', color: '#171512', paddingTop: 52, fontFamily: FONT }}>
+      <style>{checkoutCss}</style>
 
-      <div style={{ maxWidth: 480, margin: '0 auto', padding: '48px 20px 100px' }}>
+      <div style={{ maxWidth: 560, margin: '0 auto', padding: '56px 24px 96px' }}>
 
-        {/* Breadcrumb */}
-        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#555', fontSize: 13, textDecoration: 'none', marginBottom: 32 }}>
-          <ArrowLeft size={14} /> Back to Store
+        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#4c4740', fontSize: 14, fontWeight: 500, textDecoration: 'none', minHeight: 44, marginBottom: 16 }}>
+          <ArrowLeft size={15} /> Back to store
         </Link>
 
-        <div style={{ marginBottom: 28 }}>
-          <ProgressIndicator step={step} showButtons={false} />
-        </div>
+        <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 24px' }}>Checkout</h1>
 
-        {/* Error */}
+        <Steps step={step} />
+
         {error && (
-          <div style={{ marginBottom: 20, padding: '12px 16px', background: 'rgba(255,60,60,0.08)', border: '1px solid rgba(255,60,60,0.2)', borderRadius: 12, fontSize: 14, color: '#ff6060' }}>
+          <div role="alert" style={{ marginBottom: 24, padding: '12px 16px', background: '#fdf3f2', border: '1px solid #f3c6c2', borderRadius: 12, fontSize: 14, lineHeight: 1.5, color: '#b3261e' }}>
             {error}
           </div>
         )}
 
         {/* ── STEP 1: DETAILS ─────────────────────────────── */}
         {step === 1 && (
-          <form onSubmit={handleSubmitDetails} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <form onSubmit={handleSubmitDetails} style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
 
             <Card>
-              <CardHeader title="Order Summary" />
-
-              <Section icon={<MapPin size={16} />} label="Subscription">
-                <p style={{ fontSize: 15, fontWeight: 700, color: '#f5f5f7' }}>{product.name}</p>
-                <p style={{ fontSize: 13, color: '#6e6e73', marginTop: 2 }}>{months} month{months > 1 ? 's' : ''} plan</p>
+              <Section label="Subscription">
+                <p style={{ fontSize: 17, fontWeight: 600, color: '#171512', margin: 0 }}>{product.name}</p>
+                <p style={{ fontSize: 14, color: '#4c4740', margin: '4px 0 0' }}>{months} month{months > 1 ? 's' : ''} plan</p>
               </Section>
 
               <Divider />
 
-              <Section icon={<User size={16} />} label="Contact Details">
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <Input
-                    placeholder="Full Name"
-                    value={formData.name}
-                    onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
-                    required
-                  />
-                  <PhoneInput
-                    value={formData.phone}
-                    onChange={phone => setFormData(p => ({ ...p, phone }))}
-                    placeholder="WhatsApp number"
-                    required
-                  />
-                  <Input
-                    type="email"
-                    placeholder="Email Address"
-                    value={formData.email}
-                    onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
-                    required
-                  />
+              <Section label="Contact details">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  <div>
+                    <label htmlFor="co-name" style={labelStyle}>Full name</label>
+                    <Input
+                      id="co-name"
+                      placeholder="Full name"
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
+                      required
+                      style={fieldStyle}
+                      onFocus={fieldFocus}
+                      onBlur={fieldBlur}
+                    />
+                  </div>
+                  <div>
+                    <span id="co-phone-label" style={labelStyle}>WhatsApp number</span>
+                    <div className="pk-phone" role="group" aria-labelledby="co-phone-label">
+                      <PhoneInput
+                        value={formData.phone}
+                        onChange={phone => setFormData(p => ({ ...p, phone }))}
+                        placeholder="WhatsApp number"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="co-email" style={labelStyle}>Email</label>
+                    <Input
+                      id="co-email"
+                      type="email"
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                      value={formData.email}
+                      onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
+                      required
+                      style={fieldStyle}
+                      onFocus={fieldFocus}
+                      onBlur={fieldBlur}
+                    />
+                  </div>
                 </div>
               </Section>
 
               <Divider />
 
-              <Section icon={<Tag size={16} />} label="Referral Code">
-                <div style={{ display: 'flex', gap: 8 }}>
+              <Section label="Referral code">
+                <label htmlFor="co-promo" style={labelStyle}>Code <span style={{ color: '#4c4740', fontWeight: 500 }}>(optional)</span></label>
+                <div style={{ display: 'flex', gap: 10 }}>
                   <Input
+                    id="co-promo"
                     placeholder="Friend's referral code"
                     value={promo}
                     onChange={e => { setPromo(e.target.value.toUpperCase()); setPromoValid(false) }}
                     disabled={promoValid}
-                    style={{ flex: 1 }}
+                    style={{ ...fieldStyle, flex: 1 }}
+                    onFocus={fieldFocus}
+                    onBlur={fieldBlur}
                   />
                   {promoValid ? (
-                    <div style={{ height: 44, padding: '0 14px', borderRadius: 10, background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)', color: '#4ade80', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
-                      ✓ {promoDiscount}% off
+                    <div style={{ minHeight: 48, padding: '0 18px', borderRadius: 980, background: '#e6f4ea', color: '#137333', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center' }}>
+                      {promoDiscount}% off applied
                     </div>
                   ) : (
                     <button type="button" onClick={handleApplyPromo} disabled={promoLoading || !promo.trim()} style={{
-                      padding: '0 18px', height: 44, borderRadius: 10,
-                      background: promoLoading ? 'rgba(212,175,55,0.2)' : 'rgba(212,175,55,0.1)',
-                      border: '1px solid rgba(212,175,55,0.3)',
-                      color: '#D4AF37', fontSize: 14, fontWeight: 600, cursor: promoLoading ? 'not-allowed' : 'pointer',
-                      flexShrink: 0, whiteSpace: 'nowrap',
+                      ...ghostBtnStyle, minHeight: 48, padding: '0 24px', fontSize: 14,
+                      cursor: promoLoading || !promo.trim() ? 'not-allowed' : 'pointer',
+                      opacity: promoLoading || !promo.trim() ? 0.55 : 1,
                     }}>
                       {promoLoading ? 'Checking…' : 'Apply'}
                     </button>
                   )}
                 </div>
-                {!promoValid && <p style={{ fontSize: 11, color: '#555', marginTop: 6 }}>Ask a friend who's a PRIMEKEYS member for their referral code.</p>}
+                {!promoValid && <p style={{ fontSize: 13, lineHeight: 1.5, color: '#4c4740', margin: '10px 0 0' }}>Ask a friend who uses PrimeKeys for their referral code.</p>}
               </Section>
 
               <Divider />
 
               {/* Order total */}
-              <div style={{ padding: '20px 24px' }}>
-                <p style={{ fontSize: 13, fontWeight: 600, color: '#a1a1a6', marginBottom: 12 }}>Order Total</p>
+              <Section label="Order total">
                 {(() => {
                   const finalTotal = promoValid ? Math.round(pricing.total * (1 - promoDiscount / 100)) : pricing.total
                   return (
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 0', fontSize: 14 }}>
-                      <span style={{ color: '#6e6e73' }}>{months}-month plan</span>
-                      <span style={{ textAlign: 'right', color: promoValid ? '#555' : '#f5f5f7', fontWeight: 600, textDecoration: promoValid ? 'line-through' : 'none' }}>{formatPrice(pricing.total, currencyCode)}</span>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 0', fontSize: 15 }}>
+                      <span style={{ color: '#4c4740' }}>{months}-month plan</span>
+                      <span style={{ textAlign: 'right', color: promoValid ? '#4c4740' : '#171512', fontWeight: 600, textDecoration: promoValid ? 'line-through' : 'none' }}>{formatPrice(pricing.total, currencyCode)}</span>
                       {promoValid && <>
-                        <span style={{ color: '#4ade80' }}>Referral discount</span>
-                        <span style={{ textAlign: 'right', color: '#4ade80', fontWeight: 600 }}>−{promoDiscount}%</span>
+                        <span style={{ color: '#137333' }}>Referral discount</span>
+                        <span style={{ textAlign: 'right', color: '#137333', fontWeight: 600 }}>−{promoDiscount}%</span>
                       </>}
-                      <span style={{ color: '#6e6e73' }}>Delivery</span>
-                      <span style={{ textAlign: 'right', color: '#2dcc6e', fontWeight: 600 }}>Free</span>
-                      <span style={{ color: '#6e6e73' }}>Taxes</span>
-                      <span style={{ textAlign: 'right', color: '#f5f5f7', fontWeight: 600 }}>Included</span>
+                      <span style={{ color: '#4c4740' }}>Delivery</span>
+                      <span style={{ textAlign: 'right', color: '#137333', fontWeight: 600 }}>Free</span>
+                      <span style={{ color: '#4c4740' }}>Taxes</span>
+                      <span style={{ textAlign: 'right', color: '#171512', fontWeight: 600 }}>Included</span>
                       {promoValid && <>
-                        <span style={{ color: '#D4AF37', fontWeight: 700, paddingTop: 8, borderTop: '1px solid rgba(255,255,255,0.06)' }}>Total</span>
-                        <span style={{ textAlign: 'right', color: '#D4AF37', fontWeight: 700, paddingTop: 8, borderTop: '1px solid rgba(255,255,255,0.06)' }}>{formatPrice(finalTotal, currencyCode)}</span>
+                        <span style={{ color: '#171512', fontWeight: 700, paddingTop: 12, borderTop: '1px solid #e7e1d3' }}>Total</span>
+                        <span style={{ textAlign: 'right', color: '#171512', fontWeight: 700, paddingTop: 12, borderTop: '1px solid #e7e1d3' }}>{formatPrice(finalTotal, currencyCode)}</span>
                       </>}
                     </div>
                   )
                 })()}
-              </div>
+              </Section>
             </Card>
 
-            {/* Sticky footer total + CTA */}
-            <div style={{
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: 18, padding: '16px 20px',
-              display: 'flex', alignItems: 'center', gap: 16,
-            }}>
-              <div style={{ flex: 1 }}>
-                <p style={{ fontSize: 11, color: '#6e6e73', marginBottom: 2 }}>Total today</p>
-                <p style={{ fontSize: 24, fontWeight: 800, color: '#D4AF37', letterSpacing: '-0.02em' }}>
-                  {formatPrice(promoValid ? Math.round(pricing.total * (1 - promoDiscount / 100)) : pricing.total, currencyCode)}
-                </p>
+            {/* Total + CTA */}
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+                <div style={{ flex: 1, minWidth: 140 }}>
+                  <p style={{ fontSize: 13, color: '#4c4740', margin: '0 0 2px' }}>Total today</p>
+                  <p style={{ fontSize: 28, fontWeight: 700, color: '#171512', letterSpacing: '-0.03em', margin: 0 }}>
+                    {formatPrice(promoValid ? Math.round(pricing.total * (1 - promoDiscount / 100)) : pricing.total, currencyCode)}
+                  </p>
+                </div>
+                <button type="submit" disabled={loading} style={{
+                  ...primaryBtnStyle,
+                  background: loading ? '#6f6a61' : '#171512',
+                  cursor: loading ? 'not-allowed' : 'pointer',
+                }}>
+                  {loading ? <Spin /> : <>Place order <ArrowRight size={16} /></>}
+                </button>
               </div>
-              <button type="submit" disabled={loading} style={{
-                height: 48, padding: '0 28px',
-                background: 'linear-gradient(135deg,#D4AF37,#C49A20)',
-                color: '#000', border: 'none', borderRadius: 12,
-                fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
-                display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0,
-              }}>
-                {loading
-                  ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-                  : <>Place Order <ChevronRight size={16} /></>}
-              </button>
+              <p style={{ fontSize: 13.5, lineHeight: 1.6, color: '#4c4740', margin: '20px 0 0' }}>
+                Delivery usually within 5 minutes of payment (up to 24 hours). Support 10 AM–10 PM IST.
+              </p>
             </div>
           </form>
         )}
 
         {/* ── STEP 2: PAYMENT ─────────────────────────────── */}
         {step === 2 && (
-          <form onSubmit={handleVerify} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <form onSubmit={handleVerify} style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
             <Card>
-              <CardHeader title="Complete Payment" />
-
-              <Section icon={<CreditCard size={16} />} label={currencyCode === 'INR' ? 'UPI Payment' : 'Wise Transfer'}>
+              <Section label={currencyCode === 'INR' ? 'UPI payment' : 'Wise transfer'}>
                 {currencyCode === 'INR' ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'center' }}>
                     <div style={{
-                      background: '#fff', borderRadius: 16, padding: 16,
-                      width: 160, height: 160, display: 'flex', alignItems: 'center',
+                      background: '#f4f1ea', border: '1px solid #e7e1d3', borderRadius: 16, padding: 16,
+                      width: 168, height: 168, display: 'flex', alignItems: 'center',
                       justifyContent: 'center', textAlign: 'center',
                     }}>
-                      <div style={{ color: '#111', fontSize: 12, fontWeight: 700, lineHeight: 1.6 }}>
-                        <p style={{ fontSize: 28 }}>QR</p>
-                        <p style={{ fontSize: 11 }}>{UPI_ID}</p>
+                      <div style={{ color: '#171512', fontSize: 12, fontWeight: 700, lineHeight: 1.6 }}>
+                        <p style={{ fontSize: 28, margin: 0 }}>QR</p>
+                        <p style={{ fontSize: 12, margin: 0, wordBreak: 'break-all' }}>{UPI_ID}</p>
                       </div>
                     </div>
-                    <p style={{ fontSize: 14, color: '#a1a1a6', textAlign: 'center' }}>
-                      Pay <strong style={{ color: '#f5f5f7' }}>{formatPrice(promoValid ? Math.round(pricing.total * (1 - promoDiscount / 100)) : pricing.total, currencyCode)}</strong> to{' '}
-                      <span style={{ color: '#D4AF37', fontWeight: 600 }}>{UPI_ID}</span>
+                    <p style={{ fontSize: 15, lineHeight: 1.6, color: '#4c4740', textAlign: 'center', margin: 0 }}>
+                      Pay <strong style={{ color: '#171512' }}>{formatPrice(promoValid ? Math.round(pricing.total * (1 - promoDiscount / 100)) : pricing.total, currencyCode)}</strong> to{' '}
+                      <span style={{ color: '#8a6d14', fontWeight: 600 }}>{UPI_ID}</span>
                     </p>
                     <div style={{ width: '100%' }}>
+                      <label htmlFor="co-utr" style={labelStyle}>UTR / reference number</label>
                       <Input
-                        placeholder="Enter 12-digit UTR / Reference No."
+                        id="co-utr"
+                        placeholder="Enter 12-digit UTR / reference no."
+                        inputMode="numeric"
                         value={utr}
                         onChange={e => setUtr(e.target.value.replace(/[^0-9]/g, ''))}
                         maxLength={12}
                         required
+                        style={fieldStyle}
+                        onFocus={fieldFocus}
+                        onBlur={fieldBlur}
                       />
                     </div>
                   </div>
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center', textAlign: 'center' }}>
-                    <p style={{ fontSize: 14, color: '#a1a1a6' }}>
-                      Send <strong style={{ color: '#f5f5f7' }}>{formatPrice(promoValid ? Math.round(pricing.total * (1 - promoDiscount / 100)) : pricing.total, currencyCode)}</strong> via Wise. Once done, click the button below.
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'center', textAlign: 'center' }}>
+                    <p style={{ fontSize: 15, lineHeight: 1.6, color: '#4c4740', margin: 0 }}>
+                      Send <strong style={{ color: '#171512' }}>{formatPrice(promoValid ? Math.round(pricing.total * (1 - promoDiscount / 100)) : pricing.total, currencyCode)}</strong> via Wise. Once done, click the button below.
                     </p>
-                    <a href={WISE_LINK} target="_blank" rel="noreferrer" style={{
-                      display: 'block', padding: '12px 24px',
-                      background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)',
-                      borderRadius: 12, color: '#D4AF37', fontWeight: 700, fontSize: 15, textDecoration: 'none',
-                    }}>
+                    <a href={WISE_LINK} target="_blank" rel="noreferrer" style={{ ...ghostBtnStyle, textDecoration: 'none' }}>
                       Open Wise ↗
                     </a>
                   </div>
@@ -366,29 +405,21 @@ function CheckoutContent() {
               </Section>
             </Card>
 
-            <div style={{
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: 18, padding: '16px 20px',
-              display: 'flex', alignItems: 'center', gap: 16,
-            }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
               <button type="button" onClick={() => setStep(1)} style={{
-                background: 'none', border: 'none', cursor: 'pointer',
-                color: '#555', display: 'flex', alignItems: 'center', gap: 4, fontSize: 14,
+                background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
+                color: '#4c4740', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 500,
+                minHeight: 44, padding: '0 4px',
               }}>
-                <ArrowLeft size={14} /> Back
+                <ArrowLeft size={15} /> Back
               </button>
               <div style={{ flex: 1 }} />
               <button type="submit" disabled={loading} style={{
-                height: 48, padding: '0 28px',
-                background: 'linear-gradient(135deg,#D4AF37,#C49A20)',
-                color: '#000', border: 'none', borderRadius: 12,
-                fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
-                display: 'flex', alignItems: 'center', gap: 6,
+                ...primaryBtnStyle,
+                background: loading ? '#6f6a61' : '#171512',
+                cursor: loading ? 'not-allowed' : 'pointer',
               }}>
-                {loading
-                  ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-                  : currencyCode === 'INR' ? <>Verify →</> : <>I've Paid →</>}
+                {loading ? <Spin /> : currencyCode === 'INR' ? <>Verify <ArrowRight size={16} /></> : <>I've paid <ArrowRight size={16} /></>}
               </button>
             </div>
           </form>
@@ -396,61 +427,42 @@ function CheckoutContent() {
 
         {/* ── STEP 3: SUCCESS ─────────────────────────────── */}
         {step === 3 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <Card>
-              <div style={{ padding: 32, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-                <div style={{
-                  width: 72, height: 72, borderRadius: '50%',
-                  background: 'rgba(212,175,55,0.1)',
-                  border: '2px solid rgba(212,175,55,0.3)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  boxShadow: '0 0 32px rgba(212,175,55,0.1)',
-                }}>
-                  <CheckCircle2 size={36} color="#D4AF37" />
-                </div>
-                <div>
-                  <h2 style={{ fontSize: 24, fontWeight: 700, color: '#f5f5f7', letterSpacing: '-0.02em', marginBottom: 8 }}>Order Confirmed!</h2>
-                  <p style={{ fontSize: 14, color: '#6e6e73' }}>
-                    Credentials heading to your WhatsApp at{' '}
-                    <strong style={{ color: '#f5f5f7' }}>{formData.phone}</strong> in ~5 mins.
-                  </p>
-                </div>
-
-                <div style={{ width: '100%', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {[
-                    { label: 'Order ID', val: order?.id ? `#${order.id.slice(-8).toUpperCase()}` : 'ORD-0001', mono: true },
-                    { label: 'Product', val: product.name },
-                    { label: 'Status', val: 'Pending Delivery', gold: true },
-                  ].map(({ label, val, mono, gold }: any) => (
-                    <div key={label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14 }}>
-                      <span style={{ color: '#6e6e73' }}>{label}</span>
-                      <span style={{ color: gold ? '#D4AF37' : '#f5f5f7', fontFamily: mono ? 'monospace' : 'inherit', fontWeight: 600 }}>{val}</span>
-                    </div>
-                  ))}
-                </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+            <div style={{ paddingTop: 24 }}>
+              <div style={{
+                width: 64, height: 64, borderRadius: '50%',
+                background: '#e6f4ea',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: 24,
+              }}>
+                <CheckCircle2 size={32} color="#137333" />
               </div>
-            </Card>
+              <h2 style={{ fontSize: 28, fontWeight: 700, color: '#171512', letterSpacing: '-0.025em', margin: '0 0 10px' }}>Order confirmed</h2>
+              <p style={{ fontSize: 15, lineHeight: 1.65, color: '#4c4740', margin: 0, maxWidth: 440 }}>
+                Credentials heading to your WhatsApp at{' '}
+                <strong style={{ color: '#171512' }}>{formData.phone}</strong>, usually within 5 minutes.
+              </p>
 
-            <div style={{
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: 18, padding: '16px 20px',
-              display: 'flex', gap: 10,
-            }}>
-              <button onClick={() => router.push(`/portal/track/${order?.id}`)} style={{
-                flex: 1, height: 48,
-                background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.25)',
-                color: '#D4AF37', borderRadius: 12, fontSize: 13, fontWeight: 700, cursor: 'pointer',
-              }}>
-                Track Order
+              <div style={{ marginTop: 36, borderTop: '1px solid #e7e1d3' }}>
+                {[
+                  { label: 'Order ID', val: order?.id ? `#${order.id.slice(-8).toUpperCase()}` : 'ORD-0001', mono: true },
+                  { label: 'Product', val: product.name },
+                  { label: 'Status', val: 'Pending delivery', gold: true },
+                ].map(({ label, val, mono, gold }: any) => (
+                  <div key={label} style={{ display: 'flex', justifyContent: 'space-between', gap: 20, fontSize: 15, padding: '16px 0', borderBottom: '1px solid #e7e1d3' }}>
+                    <span style={{ color: '#4c4740' }}>{label}</span>
+                    <span style={{ color: gold ? '#8a6d14' : '#171512', fontFamily: mono ? 'monospace' : 'inherit', fontWeight: 600, textAlign: 'right' }}>{val}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <button onClick={() => router.push('/store')} style={{ ...primaryBtnStyle, cursor: 'pointer' }}>
+                Continue shopping
               </button>
-              <button onClick={() => router.push('/store')} style={{
-                flex: 1, height: 48,
-                background: 'linear-gradient(135deg,#D4AF37,#C49A20)',
-                color: '#000', border: 'none', borderRadius: 12,
-                fontSize: 15, fontWeight: 700, cursor: 'pointer',
-              }}>
-                Continue Shopping
+              <button onClick={() => router.push(`/portal/track/${order?.id}`)} style={{ ...ghostBtnStyle, cursor: 'pointer' }}>
+                Track order
               </button>
             </div>
           </div>
@@ -462,7 +474,7 @@ function CheckoutContent() {
 
 export default function CheckoutPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#000' }} />}>
+    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fbfaf7' }} />}>
       <CheckoutContent />
     </Suspense>
   )

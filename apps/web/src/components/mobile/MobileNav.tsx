@@ -56,13 +56,12 @@ export function MobileNav() {
         <div style={{
           width: '100%',
           height: 60,
-          background: 'rgba(251,250,247,0.92)',
-          backdropFilter: 'blur(10px)',
+          background: '#fbfaf7',
           borderBottom: '1px solid #e7e1d3',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0 22px', boxSizing: 'border-box',
         }}>
-          <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
+          <Link href="/" aria-label="PrimeKeys home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', minHeight: 44 }}>
             <span style={{ color: '#8a6d14', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>PRIME</span>
             <span style={{ color: '#171512', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>KEYS</span>
           </Link>
@@ -74,7 +73,7 @@ export function MobileNav() {
               onClick={toggleCart}
               aria-label={totalItems > 0 ? `Open bag, ${totalItems} item${totalItems === 1 ? '' : 's'}` : 'Open bag'}
               style={{
-                position: 'relative', width: 38, height: 38,
+                position: 'relative', width: 44, height: 44,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'transparent',
                 border: '1px solid #e7e1d3',
@@ -86,7 +85,7 @@ export function MobileNav() {
                 <span style={{
                   position: 'absolute', top: -5, right: -5,
                   minWidth: 17, height: 17, borderRadius: 999,
-                  background: '#171512', color: '#171512',
+                  background: '#171512', color: '#ffffff', border: '1.5px solid #fbfaf7',
                   fontSize: 10, fontWeight: 800,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   padding: '0 4px',
@@ -101,7 +100,7 @@ export function MobileNav() {
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMobileOpen(o => !o)}
               style={{
-                width: 38, height: 38,
+                width: 44, height: 44,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'transparent',
                 border: '1px solid #e7e1d3',
@@ -155,7 +154,7 @@ export function MobileNav() {
             </Link>
           ) : (
             <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '16px', background: '#f4f1ea', borderRadius: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '16px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16 }}>
                 <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#8a6d14', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 700, color: '#fff' }}>
                   {(user.displayName || user.email || 'U')[0].toUpperCase()}
                 </div>
@@ -167,7 +166,7 @@ export function MobileNav() {
               <button
                 onClick={async () => { await signOut(); router.push('/') }}
                 style={{
-                  height: 54, borderRadius: 980, background: 'rgba(255,59,48,0.08)', color: '#ff3b30',
+                  height: 54, borderRadius: 980, background: '#fdecea', color: '#b3261e',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                   fontSize: 16, fontWeight: 600, border: 'none', cursor: 'pointer', fontFamily: 'inherit',
                 }}

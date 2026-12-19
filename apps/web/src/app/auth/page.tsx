@@ -99,161 +99,160 @@ export default function AuthPage() {
   }
 
   return (
-    <div style={{
+    <div className="pk-auth" style={{
       minHeight: '100vh',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: '#000', padding: '80px 24px 24px', position: 'relative',
+      display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
+      background: '#fbfaf7', color: '#171512',
+      padding: '120px 24px 72px',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     }}>
-      <div style={{
-        position: 'relative', zIndex: 10,
-        width: '100%', maxWidth: 420,
-        background: '#111110',
-        border: '1px solid rgba(255,255,255,0.08)',
-        borderRadius: 24, overflow: 'hidden',
-      }}>
-        <div style={{ padding: '28px 28px 0' }}>
-          <Link href="/" style={{ textDecoration: 'none', display: 'inline-block', marginBottom: 22 }}>
-            <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: '-0.02em' }}>
-              <span style={{ color: '#D4AF37' }}>PRIME</span>
-              <span style={{ color: '#f5f5f7' }}>KEYS</span>
-            </span>
-          </Link>
+      <style>{`
+        .pk-auth :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+        .pk-auth input::placeholder { color: #6f6a61; opacity: 1; }
+        @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+      `}</style>
 
-          <div style={{ display: 'flex', background: 'rgba(255,255,255,0.05)', borderRadius: 12, padding: 4, marginBottom: 22 }}>
-            {(['signin', 'signup'] as const).map(m => (
-              <button key={m} onClick={() => { setMode(m); setError(null); setResetSent(false) }} style={{
-                flex: 1, height: 34, borderRadius: 9, border: 'none',
-                fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                background: mode === m ? '#D4AF37' : 'transparent',
-                color: mode === m ? '#000' : '#a1a1a6',
-                transition: 'all 0.2s',
-              }}>
-                {m === 'signin' ? 'Sign In' : 'Sign Up'}
-              </button>
-            ))}
-          </div>
+      <div style={{ width: '100%', maxWidth: 420 }}>
+        <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44, marginBottom: 32 }}>
+          <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: '-0.02em' }}>
+            <span style={{ color: '#8a6d14' }}>PRIME</span>
+            <span style={{ color: '#171512' }}>KEYS</span>
+          </span>
+        </Link>
 
-          <h1 style={{ fontSize: 24, fontWeight: 700, color: '#f5f5f7', letterSpacing: '-0.03em', marginBottom: 4 }}>
-            {mode === 'signin' ? 'Welcome back.' : 'Create account.'}
-          </h1>
-          <p style={{ fontSize: 13, color: '#6e6e73', marginBottom: 20 }}>
-            {mode === 'signin' ? 'Sign in to manage your subscriptions.' : 'Join thousands saving on premium apps.'}
-          </p>
+        <h1 style={{ fontSize: 32, fontWeight: 700, color: '#171512', letterSpacing: '-0.03em', margin: '0 0 8px' }}>
+          {mode === 'signin' ? 'Welcome back' : 'Create account'}
+        </h1>
+        <p style={{ fontSize: 15, lineHeight: 1.6, color: '#4c4740', margin: '0 0 32px' }}>
+          {mode === 'signin' ? 'Sign in to manage your subscriptions.' : 'Create an account to manage your subscriptions.'}
+        </p>
+
+        {/* Mode tabs */}
+        <div style={{ display: 'flex', gap: 28, borderBottom: '1px solid #e7e1d3', marginBottom: 28 }}>
+          {(['signin', 'signup'] as const).map(m => (
+            <button key={m} onClick={() => { setMode(m); setError(null); setResetSent(false) }} aria-pressed={mode === m} style={{
+              minHeight: 44, padding: '0 2px', border: 'none', background: 'transparent',
+              borderBottom: mode === m ? '2px solid #8a6d14' : '2px solid transparent',
+              marginBottom: -1,
+              fontSize: 15, fontWeight: mode === m ? 700 : 500, cursor: 'pointer', fontFamily: 'inherit',
+              color: mode === m ? '#171512' : '#4c4740',
+            }}>
+              {m === 'signin' ? 'Sign in' : 'Sign up'}
+            </button>
+          ))}
         </div>
 
-        <div style={{ padding: '0 28px 28px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {resetSent && (
-            <div style={{ padding: '10px 14px', background: 'rgba(74,222,128,0.08)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: 10, fontSize: 12, color: '#4ade80' }}>
-              ✓ Password reset email sent. Check your inbox.
+            <div role="status" style={{ padding: '12px 16px', background: '#e6f4ea', border: '1px solid #b7dfc2', borderRadius: 12, fontSize: 14, lineHeight: 1.5, color: '#137333' }}>
+              Password reset email sent. Check your inbox.
             </div>
           )}
           {error && (
-            <div style={{ padding: '10px 14px', background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', borderRadius: 10, fontSize: 12, color: '#f87171' }}>
+            <div role="alert" style={{ padding: '12px 16px', background: '#fdf3f2', border: '1px solid #f3c6c2', borderRadius: 12, fontSize: 14, lineHeight: 1.5, color: '#b3261e' }}>
               {error}
             </div>
           )}
 
-          {/* Social buttons — compact row */}
-          <div style={{ display: 'flex', gap: 8 }}>
+          {/* Social buttons */}
+          <div style={{ display: 'flex', gap: 10 }}>
             <button onClick={() => handleSocial('google')} disabled={!!socialLoading || loading} title="Continue with Google"
-              style={{ flex: 1, height: 42, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, cursor: socialLoading || loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, color: '#f5f5f7', fontSize: 13, fontWeight: 600, transition: 'background 0.2s' }}
-              onMouseEnter={e => { if (!socialLoading) (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.08)' }}
-              onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.04)'}
+              style={{ flex: 1, minHeight: 48, background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 980, cursor: socialLoading || loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: '#171512', fontSize: 14, fontWeight: 600, fontFamily: 'inherit', transition: 'border-color 0.15s' }}
+              onMouseEnter={e => { if (!socialLoading) (e.currentTarget as HTMLButtonElement).style.borderColor = '#c9c0ab' }}
+              onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.borderColor = '#e7e1d3'}
             >
               {socialLoading === 'google' ? <div style={spinnerStyle} /> : (
-                <><svg width="15" height="15" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.185l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.706c-.18-.54-.282-1.117-.282-1.706s.102-1.166.282-1.706V4.962H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.038l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.962L3.964 6.294C4.672 4.167 6.656 3.58 9 3.58z"/></svg>Google</>
+                <><svg width="16" height="16" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.185l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.706c-.18-.54-.282-1.117-.282-1.706s.102-1.166.282-1.706V4.962H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.038l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.962L3.964 6.294C4.672 4.167 6.656 3.58 9 3.58z"/></svg>Google</>
               )}
             </button>
 
             <button onClick={() => handleSocial('microsoft')} disabled={!!socialLoading || loading} title="Continue with Microsoft"
-              style={{ flex: 1, height: 42, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, cursor: socialLoading || loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, color: '#f5f5f7', fontSize: 13, fontWeight: 600, transition: 'background 0.2s' }}
-              onMouseEnter={e => { if (!socialLoading) (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.08)' }}
-              onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.04)'}
+              style={{ flex: 1, minHeight: 48, background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 980, cursor: socialLoading || loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: '#171512', fontSize: 14, fontWeight: 600, fontFamily: 'inherit', transition: 'border-color 0.15s' }}
+              onMouseEnter={e => { if (!socialLoading) (e.currentTarget as HTMLButtonElement).style.borderColor = '#c9c0ab' }}
+              onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.borderColor = '#e7e1d3'}
             >
               {socialLoading === 'microsoft' ? <div style={spinnerStyle} /> : (
-                <><svg width="15" height="15" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>Microsoft</>
+                <><svg width="16" height="16" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>Microsoft</>
               )}
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.07)' }} />
-            <span style={{ fontSize: 11, color: '#444' }}>or</span>
-            <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.07)' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }} aria-hidden="true">
+            <div style={{ flex: 1, height: 1, background: '#e7e1d3' }} />
+            <span style={{ fontSize: 13, color: '#6f6a61' }}>or</span>
+            <div style={{ flex: 1, height: 1, background: '#e7e1d3' }} />
           </div>
 
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {mode === 'signup' && (
               <div>
-                <label style={labelStyle}>Full Name</label>
-                <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Your full name"
+                <label htmlFor="auth-name" style={labelStyle}>Full name</label>
+                <input id="auth-name" type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Your full name" autoComplete="name"
                   style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'rgba(212,175,55,0.5)')}
-                  onBlur={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.10)')}
+                  onFocus={e => (e.currentTarget.style.borderColor = '#8a6d14')}
+                  onBlur={e => (e.currentTarget.style.borderColor = '#e7e1d3')}
                 />
               </div>
             )}
 
             <div>
-              <label style={labelStyle}>Email</label>
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required
+              <label htmlFor="auth-email" style={labelStyle}>Email</label>
+              <input id="auth-email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required autoComplete="email"
                 style={inputStyle}
-                onFocus={e => (e.currentTarget.style.borderColor = 'rgba(212,175,55,0.5)')}
-                onBlur={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.10)')}
+                onFocus={e => (e.currentTarget.style.borderColor = '#8a6d14')}
+                onBlur={e => (e.currentTarget.style.borderColor = '#e7e1d3')}
               />
             </div>
 
             <div>
-              <label style={labelStyle}>Password</label>
+              <label htmlFor="auth-password" style={labelStyle}>Password</label>
               <div style={{ position: 'relative' }}>
-                <input type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required
-                  style={{ ...inputStyle, paddingRight: 44 }}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'rgba(212,175,55,0.5)')}
-                  onBlur={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.10)')}
+                <input id="auth-password" type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                  style={{ ...inputStyle, paddingRight: 52 }}
+                  onFocus={e => (e.currentTarget.style.borderColor = '#8a6d14')}
+                  onBlur={e => (e.currentTarget.style.borderColor = '#e7e1d3')}
                 />
-                <button type="button" onClick={() => setShowPw(!showPw)} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#6e6e73', display: 'flex', alignItems: 'center', padding: 0 }}>
-                  {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
+                <button type="button" onClick={() => setShowPw(!showPw)} aria-label={showPw ? 'Hide password' : 'Show password'} style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', width: 44, height: 44, background: 'none', border: 'none', cursor: 'pointer', color: '#4c4740', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, fontFamily: 'inherit' }}>
+                  {showPw ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
             </div>
 
             {mode === 'signin' && (
-              <div style={{ textAlign: 'right', marginTop: -4 }}>
-                <button type="button" onClick={handleForgotPassword} disabled={loading} style={{ fontSize: 12, color: '#D4AF37', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+              <div style={{ textAlign: 'right', marginTop: -6 }}>
+                <button type="button" onClick={handleForgotPassword} disabled={loading} style={{ fontSize: 14, fontWeight: 600, color: '#8a6d14', background: 'none', border: 'none', cursor: 'pointer', padding: '0 2px', minHeight: 44, fontFamily: 'inherit' }}>
                   Forgot password?
                 </button>
               </div>
             )}
 
             <button type="submit" disabled={loading} style={{
-              height: 48, width: '100%', marginTop: 4,
-              background: loading ? 'rgba(212,175,55,0.4)' : 'linear-gradient(135deg, #D4AF37, #A8842A)',
-              color: '#000', border: 'none', borderRadius: 13,
-              fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
+              minHeight: 52, width: '100%', marginTop: 4,
+              background: loading ? '#6f6a61' : '#171512',
+              color: '#ffffff', border: '1px solid #171512', borderRadius: 980,
+              fontSize: 16, fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              transition: 'opacity 0.2s, transform 0.15s',
+              transition: 'background 0.15s',
             }}
-            onMouseEnter={e => { if (!loading) { const el = e.currentTarget as HTMLButtonElement; el.style.opacity = '0.9'; el.style.transform = 'scale(1.01)' } }}
-            onMouseLeave={e => { const el = e.currentTarget as HTMLButtonElement; el.style.opacity = '1'; el.style.transform = 'scale(1)' }}
+            onMouseEnter={e => { if (!loading) (e.currentTarget as HTMLButtonElement).style.background = '#2c2822' }}
+            onMouseLeave={e => { if (!loading) (e.currentTarget as HTMLButtonElement).style.background = '#171512' }}
             >
-              {loading ? <div style={spinnerStyle} /> : <>{mode === 'signin' ? 'Sign In' : 'Create Account'}<ArrowRight size={16} /></>}
+              {loading ? <div style={spinnerStyle} /> : <>{mode === 'signin' ? 'Sign in' : 'Create account'}<ArrowRight size={16} /></>}
             </button>
           </form>
 
-          <p style={{ textAlign: 'center', fontSize: 12, color: '#6e6e73', marginTop: 4 }}>
+          <p style={{ textAlign: 'center', fontSize: 14, color: '#4c4740', margin: '8px 0 0' }}>
             Questions?{' '}
-            <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: '#D4AF37', textDecoration: 'none', fontWeight: 600 }}>
+            <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: '#8a6d14', textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
               WhatsApp us
             </a>
           </p>
         </div>
       </div>
-      <style>{`@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}`}</style>
     </div>
   )
 }
 
-const labelStyle: React.CSSProperties = { fontSize: 12, fontWeight: 600, color: '#a1a1a6', display: 'block', marginBottom: 6 }
-const inputStyle: React.CSSProperties = { width: '100%', height: 44, padding: '0 14px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: 11, color: '#f5f5f7', fontSize: 14, outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s' }
-const spinnerStyle: React.CSSProperties = { width: 15, height: 15, border: '2px solid rgba(0,0,0,0.2)', borderTopColor: '#000', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }
+const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: '#171512', display: 'block', marginBottom: 8 }
+const inputStyle: React.CSSProperties = { width: '100%', height: 48, padding: '0 16px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 12, color: '#171512', fontSize: 15, boxSizing: 'border-box', transition: 'border-color 0.15s', fontFamily: 'inherit' }
+const spinnerStyle: React.CSSProperties = { width: 16, height: 16, border: '2px solid rgba(128,128,128,0.35)', borderTopColor: 'currentColor', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }

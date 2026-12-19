@@ -43,20 +43,20 @@ const GUIDES = [
 export default function GuidesPage() {
   return (
     <div className="pk2">
-      <div className="pk2-wrap" style={{ paddingTop: 56, paddingBottom: 80 }}>
+      <div className="pk2-wrap" style={{ paddingTop: 'clamp(56px, 8vw, 96px)', paddingBottom: 'clamp(72px, 10vw, 120px)' }}>
         <nav className="pk2-breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden>/</span> <span aria-current="page">Guides</span>
         </nav>
-        <h1 className="pk2-h1" style={{ fontSize: 'clamp(34px, 4.6vw, 52px)', marginTop: 18 }}>
+        <h1 className="pk2-h1" style={{ fontSize: 'clamp(34px, 4.6vw, 52px)', marginTop: 24 }}>
           Before you buy, read this.
         </h1>
-        <p className="pk2-lede" style={{ marginTop: 14, maxWidth: 720 }}>
+        <p className="pk2-lede" style={{ marginTop: 20, maxWidth: 720 }}>
           Discounted subscriptions are a real market with real scams in it. These
           short guides explain how it works, including the parts sellers usually
           leave out.
         </p>
 
-        <div className="pk2-grid" style={{ marginTop: 40, gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+        <div className="pk2-grid" style={{ marginTop: 56, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))' }}>
           {GUIDES.map(g => (
             <Link key={g.href} href={g.href} className="pk2-guide-card">
               <p className="pk2-guide-meta">{g.meta}</p>
@@ -66,7 +66,7 @@ export default function GuidesPage() {
           ))}
         </div>
 
-        <div className="pk2-note" style={{ marginTop: 40 }}>
+        <div className="pk2-note" style={{ marginTop: 56 }}>
           Ready to look at prices?{' '}
           <Link href="/store" style={{ fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
             Browse the store

@@ -54,9 +54,16 @@ classes/tokens; do not invent a parallel system.
 - **Motion:** almost none. A 2px hover lift on cards is the ceiling.
   Respect `prefers-reduced-motion`. No scroll-jacking, parallax, or 3D.
 
-Legacy dark pages (auth, portal, checkout, admin) still use the old
-black/gold tokens at the top of `globals.css`. When touching them, move
-toward the storefront tokens; never spread the old look to new pages.
+Every surface now uses this system — storefront, product, guides, legal,
+about/contact, cart, checkout, auth, portal, admin (denser, same palette),
+footer (the one dark anchor), and email templates. The legacy tokens at
+the top of `globals.css` were flipped to the paper palette, so old
+`var(--bg)`-style code renders light; do not reintroduce a dark theme.
+New patterns from the full-site pass: form inputs are white with a 1px
+`--pk-line` border, 12px radius, 48px height, visible labels; step
+indicators are quiet underlined text, not numbered gradient circles;
+status is plain colored text or a soft tint, never a glowing badge;
+modals/drawers use a plain dim overlay, no blur.
 
 ## Copy rules (this is most of the design)
 

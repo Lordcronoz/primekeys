@@ -15,7 +15,6 @@ import { auth, db } from '@/lib/firebase'
 import { getAuth } from 'firebase/auth'
 import { TEAM_ROLES } from '@primekeys/shared'
 import { collection, onSnapshot, query, orderBy, where, doc } from 'firebase/firestore'
-import { AnimatePresence, motion } from 'framer-motion'
 
 import { ClientManagementTable, MOCK_CLIENTS } from './client-management-table'
 import { TaskSection } from './task-section'
@@ -70,20 +69,20 @@ function Sidebar({ open, setOpen, active, setActive, role, taskBadge, orderBadge
       position: 'sticky', top: 52, height: 'calc(100vh - 52px)',
       flexShrink: 0, display: 'flex', flexDirection: 'column',
       width: open ? 220 : 60, transition: 'width 0.3s ease',
-      background: 'rgba(255,255,255,0.02)',
-      borderRight: '1px solid rgba(255,255,255,0.06)',
+      background: '#ffffff',
+      borderRight: '1px solid #e7e1d3',
       overflow: 'hidden',
     }}>
       {/* Logo */}
-      <div style={{ padding: open ? '20px 16px 16px' : '20px 10px 16px', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', gap: 10 }}>
-        <div style={{ width: 32, height: 32, borderRadius: 8, flexShrink: 0, background: 'linear-gradient(135deg, #D4AF37, #C49A20)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800, color: '#000' }}>PK</div>
+      <div style={{ padding: open ? '20px 16px 16px' : '20px 10px 16px', borderBottom: '1px solid #e7e1d3', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ width: 32, height: 32, borderRadius: 8, flexShrink: 0, background: '#171512', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800, color: '#ffffff' }}>PK</div>
         {open && (
           <div style={{ overflow: 'hidden' }}>
-            <p style={{ fontSize: 13, fontWeight: 700, color: '#f5f5f7', whiteSpace: 'nowrap' }}>PRIMEKEYS</p>
-            <p style={{ fontSize: 10, color: '#D4AF37', whiteSpace: 'nowrap', fontWeight: 600 }}>{role}</p>
+            <p style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.04em', color: '#171512', whiteSpace: 'nowrap' }}><span style={{ color: '#8a6d14' }}>PRIME</span>KEYS</p>
+            <p style={{ fontSize: 10, color: '#8a6d14', whiteSpace: 'nowrap', fontWeight: 600 }}>{role}</p>
           </div>
         )}
-        {open && <ChevronDown size={14} style={{ color: '#555', marginLeft: 'auto', flexShrink: 0 }} />}
+        {open && <ChevronDown size={14} style={{ color: '#6f6a61', marginLeft: 'auto', flexShrink: 0 }} />}
       </div>
 
       {/* Nav */}
@@ -92,15 +91,15 @@ function Sidebar({ open, setOpen, active, setActive, role, taskBadge, orderBadge
           const isActive = active === item.section
           const badge = item.section === 'tasks' ? taskBadge : item.section === 'orders' ? orderBadge : 0
           return (
-            <button key={item.section} onClick={() => setActive(item.section)} title={!open ? item.label : undefined}
-              style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, padding: open ? '0 12px' : '0', justifyContent: open ? 'flex-start' : 'center', borderRadius: 10, border: 'none', cursor: 'pointer', background: isActive ? 'rgba(212,175,55,0.12)' : 'transparent', borderLeft: isActive ? '2px solid #D4AF37' : '2px solid transparent', color: isActive ? '#D4AF37' : '#6e6e73', fontWeight: isActive ? 600 : 400, fontSize: 13, transition: 'all 0.15s', width: '100%', whiteSpace: 'nowrap', position: 'relative' }}
-              onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.04)' }}
+            <button type="button" key={item.section} onClick={() => setActive(item.section)} aria-current={isActive ? 'page' : undefined} aria-label={!open ? item.label : undefined} title={!open ? item.label : undefined}
+              style={{ display: 'flex', alignItems: 'center', gap: 10, height: 44, padding: open ? '0 12px' : '0', justifyContent: open ? 'flex-start' : 'center', borderRadius: 10, border: 'none', cursor: 'pointer', background: isActive ? '#f4f1ea' : 'transparent', borderLeft: isActive ? '2px solid #8a6d14' : '2px solid transparent', color: isActive ? '#171512' : '#4c4740', fontWeight: isActive ? 600 : 400, fontSize: 13, transition: 'all 0.15s', width: '100%', whiteSpace: 'nowrap', position: 'relative' }}
+              onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLButtonElement).style.background = '#f4f1ea' }}
               onMouseLeave={e => { if (!isActive) (e.currentTarget as HTMLButtonElement).style.background = 'transparent' }}
             >
               <div style={{ position: 'relative', flexShrink: 0 }}>
                 <item.icon size={16} />
                 {badge > 0 && (
-                  <span style={{ position: 'absolute', top: -5, right: -5, width: 14, height: 14, borderRadius: '50%', background: '#f87171', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 8, fontWeight: 800, color: '#fff' }}>{badge}</span>
+                  <span style={{ position: 'absolute', top: -5, right: -5, width: 14, height: 14, borderRadius: '50%', background: '#b3261e', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 8, fontWeight: 800, color: '#fff' }}>{badge}</span>
                 )}
               </div>
               {open && item.label}
@@ -110,7 +109,7 @@ function Sidebar({ open, setOpen, active, setActive, role, taskBadge, orderBadge
       </div>
 
       {/* Collapse toggle */}
-      <button onClick={() => setOpen(!open)} style={{ borderTop: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', padding: '12px', gap: 8, background: 'none', border: 'none', cursor: 'pointer', color: '#555', fontSize: 13, justifyContent: open ? 'flex-start' : 'center', width: '100%' }}>
+      <button type="button" aria-expanded={open} aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'} onClick={() => setOpen(!open)} style={{ minHeight: 44, borderTop: '1px solid #e7e1d3', display: 'flex', alignItems: 'center', padding: '12px', gap: 8, background: 'none', border: 'none', cursor: 'pointer', color: '#6f6a61', fontSize: 13, justifyContent: open ? 'flex-start' : 'center', width: '100%' }}>
         <ChevronsRight size={16} style={{ transform: open ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.3s', flexShrink: 0 }} />
         {open && 'Collapse'}
       </button>
@@ -121,18 +120,18 @@ function Sidebar({ open, setOpen, active, setActive, role, taskBadge, orderBadge
 // ── Stat card ────────────────────────────────────────────
 function StatCard({ label, value, sub, icon: Icon, color }: { label: string; value: string; sub: string; icon: React.ElementType; color: string }) {
   return (
-    <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}
-      onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(212,175,55,0.2)'}
-      onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(255,255,255,0.07)'}
+    <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16, padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}
+      onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.borderColor = '#e3d3a8'}
+      onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.borderColor = '#e7e1d3'}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ padding: 8, borderRadius: 10, background: `${color}18` }}><Icon size={18} style={{ color }} /></div>
-        <TrendingUp size={14} style={{ color: '#2dcc6e' }} />
+        <TrendingUp size={14} style={{ color: '#137333' }} />
       </div>
       <div>
-        <p style={{ fontSize: 11, color: '#6e6e73', fontWeight: 500, marginBottom: 4 }}>{label}</p>
-        <p style={{ fontSize: 26, fontWeight: 800, color: '#f5f5f7', letterSpacing: '-0.02em' }}>{value}</p>
-        <p style={{ fontSize: 11, color: '#2dcc6e', marginTop: 2 }}>{sub}</p>
+        <p style={{ fontSize: 11, color: '#6f6a61', fontWeight: 500, marginBottom: 4 }}>{label}</p>
+        <p style={{ fontSize: 26, fontWeight: 800, color: '#171512', letterSpacing: '-0.02em' }}>{value}</p>
+        <p style={{ fontSize: 11, color: '#137333', marginTop: 2 }}>{sub}</p>
       </div>
     </div>
   )
@@ -189,39 +188,39 @@ function OverviewSection({ clients, setActive }: { clients: any[]; setActive: (s
   }).sort((a, b) => new Date(a.expiryDate || a.expiry).getTime() - new Date(b.expiryDate || b.expiry).getTime())
 
   const STATUS_LABEL: Record<string, { label: string; color: string }> = {
-    pending:       { label: 'Order received',      color: '#fbbf24' },
-    utr_submitted: { label: 'UTR submitted',        color: '#60a5fa' },
-    activated:     { label: 'Credentials sent',    color: '#2dcc6e' },
-    failed:        { label: 'Payment failed',       color: '#f87171' },
+    pending:       { label: 'Order received',      color: '#8a6d14' },
+    utr_submitted: { label: 'UTR submitted',        color: '#1a56db' },
+    activated:     { label: 'Credentials sent',    color: '#137333' },
+    failed:        { label: 'Payment failed',       color: '#b3261e' },
   }
 
   const revenueDisplay = monthRevenue > 0 ? `₹${monthRevenue.toLocaleString('en-IN')}` : '₹—'
 
   return (
     <div>
-      <h2 style={{ fontSize: 22, fontWeight: 700, color: '#f5f5f7', letterSpacing: '-0.02em', marginBottom: 24 }}>Overview</h2>
+      <h2 style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em', marginBottom: 24 }}>Overview</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16, marginBottom: 32 }}>
-        <StatCard label="Total Clients"  value={String(clients.length)} sub={clients.length > 0 ? 'In Firestore' : 'No clients yet'} icon={Users}      color="#D4AF37" />
-        <StatCard label="Active Subs"    value={String(active)}          sub={`${clients.length - active} inactive`}                  icon={Activity}   color="#2dcc6e" />
-        <StatCard label="Month Revenue"  value={revenueDisplay}          sub="From activated orders (INR)"                             icon={DollarSign} color="#60a5fa" />
-        <StatCard label="Products"       value={String(productCount)}  sub={`${orderCount} total orders`}                             icon={Package}    color="#a78bfa" />
+        <StatCard label="Total Clients"  value={String(clients.length)} sub={clients.length > 0 ? 'In Firestore' : 'No clients yet'} icon={Users}      color="#8a6d14" />
+        <StatCard label="Active Subs"    value={String(active)}          sub={`${clients.length - active} inactive`}                  icon={Activity}   color="#137333" />
+        <StatCard label="Month Revenue"  value={revenueDisplay}          sub="From activated orders (INR)"                             icon={DollarSign} color="#1a56db" />
+        <StatCard label="Products"       value={String(productCount)}  sub={`${orderCount} total orders`}                             icon={Package}    color="#6d4fc2" />
       </div>
 
       {expiringSoon.length > 0 && (
-        <div style={{ background: 'rgba(251,191,36,0.04)', border: '1px solid rgba(251,191,36,0.18)', borderRadius: 16, overflow: 'hidden', marginBottom: 24 }}>
-          <div style={{ padding: '14px 20px', borderBottom: '1px solid rgba(251,191,36,0.12)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#fbbf24' }}>Renewal Queue — Next 30 Days</h3>
-            <button onClick={() => setActive('clients')} style={{ fontSize: 11, color: '#D4AF37', background: 'none', border: 'none', cursor: 'pointer' }}>View all →</button>
+        <div style={{ background: '#faf3e0', border: '1px solid #e3d3a8', borderRadius: 16, overflow: 'hidden', marginBottom: 24 }}>
+          <div style={{ padding: '14px 20px', borderBottom: '1px solid #e3d3a8', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#8a6d14' }}>Renewal Queue — Next 30 Days</h3>
+            <button onClick={() => setActive('clients')} style={{ fontSize: 11, color: '#8a6d14', background: 'none', border: 'none', cursor: 'pointer' }}>View all →</button>
           </div>
           {expiringSoon.slice(0, 5).map((c, i) => {
             const days = Math.ceil((new Date(c.expiryDate || c.expiry).getTime() - Date.now()) / 86400000)
             return (
-              <div key={c.id || i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '11px 20px', borderBottom: i < Math.min(expiringSoon.length, 5) - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
-                <div style={{ width: 28, height: 28, borderRadius: 7, background: 'rgba(251,191,36,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#fbbf24' }}>{(c.name || '?').charAt(0)}</div>
-                <p style={{ flex: 1, fontSize: 13, fontWeight: 600, color: '#f5f5f7' }}>{c.name}</p>
-                <span style={{ fontSize: 11, color: days <= 7 ? '#f87171' : '#fbbf24', fontWeight: 700 }}>{days}d left</span>
+              <div key={c.id || i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '11px 20px', borderBottom: i < Math.min(expiringSoon.length, 5) - 1 ? '1px solid #f4f1ea' : 'none' }}>
+                <div style={{ width: 28, height: 28, borderRadius: 7, background: '#faf3e0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#8a6d14' }}>{(c.name || '?').charAt(0)}</div>
+                <p style={{ flex: 1, fontSize: 13, fontWeight: 600, color: '#171512' }}>{c.name}</p>
+                <span style={{ fontSize: 11, color: days <= 7 ? '#b3261e' : '#8a6d14', fontWeight: 700 }}>{days}d left</span>
                 {c.whatsapp && (
-                  <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noreferrer" style={{ fontSize: 10, color: '#25D366', textDecoration: 'none', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3 }}>
+                  <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noreferrer" style={{ fontSize: 10, color: '#137333', textDecoration: 'none', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3 }}>
                     <MessageCircle size={11} />WA
                   </a>
                 )}
@@ -231,13 +230,13 @@ function OverviewSection({ clients, setActive }: { clients: any[]; setActive: (s
         </div>
       )}
 
-      <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, overflow: 'hidden' }}>
-        <div style={{ padding: '16px 24px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 style={{ fontSize: 14, fontWeight: 700, color: '#f5f5f7' }}>Recent Activity</h3>
-          <button onClick={() => setActive('orders')} style={{ fontSize: 11, color: '#D4AF37', background: 'none', border: 'none', cursor: 'pointer' }}>View all →</button>
+      <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16, overflow: 'hidden' }}>
+        <div style={{ padding: '16px 24px', borderBottom: '1px solid #e7e1d3', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h3 style={{ fontSize: 14, fontWeight: 700, color: '#171512' }}>Recent Activity</h3>
+          <button onClick={() => setActive('orders')} style={{ fontSize: 11, color: '#8a6d14', background: 'none', border: 'none', cursor: 'pointer' }}>View all →</button>
         </div>
         {recentOrders.length === 0 ? (
-          <div style={{ padding: '28px 24px', textAlign: 'center', color: '#333', fontSize: 13 }}>No orders yet — activity will appear here in real time.</div>
+          <div style={{ padding: '28px 24px', textAlign: 'center', color: '#4c4740', fontSize: 13 }}>No orders yet — activity will appear here in real time.</div>
         ) : (
           recentOrders.map((o, i) => {
             const s = STATUS_LABEL[o.status] || STATUS_LABEL.pending
@@ -250,13 +249,13 @@ function OverviewSection({ clients, setActive }: { clients: any[]; setActive: (s
               return when.toLocaleDateString('en-IN', { day:'numeric', month:'short' })
             })() : ''
             return (
-              <div key={o.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 24px', borderBottom: i < recentOrders.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
+              <div key={o.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 24px', borderBottom: i < recentOrders.length - 1 ? '1px solid #f4f1ea' : 'none' }}>
                 <div style={{ width: 8, height: 8, borderRadius: '50%', background: s.color, flexShrink: 0 }} />
                 <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: 13, fontWeight: 600, color: '#f5f5f7' }}>{s.label}</p>
-                  <p style={{ fontSize: 11, color: '#6e6e73' }}>{o.name || 'Customer'} · {o.product} · <span style={{ color: '#D4AF37', fontWeight: 600 }}>{o.currency} {o.total}</span></p>
+                  <p style={{ fontSize: 13, fontWeight: 600, color: '#171512' }}>{s.label}</p>
+                  <p style={{ fontSize: 11, color: '#6f6a61' }}>{o.name || 'Customer'} · {o.product} · <span style={{ color: '#8a6d14', fontWeight: 600 }}>{o.currency} {o.total}</span></p>
                 </div>
-                <span style={{ fontSize: 11, color: '#444' }}>{timeAgo}</span>
+                <span style={{ fontSize: 11, color: '#6f6a61' }}>{timeAgo}</span>
               </div>
             )
           })
@@ -305,39 +304,39 @@ function OrdersSection() {
   }
 
   const STATUS_COLOR: Record<string, { color: string; bg: string }> = {
-    pending:       { color: '#fbbf24', bg: 'rgba(251,191,36,0.1)'  },
-    utr_submitted: { color: '#60a5fa', bg: 'rgba(96,165,250,0.1)'  },
-    activated:     { color: '#4ade80', bg: 'rgba(74,222,128,0.1)'  },
-    failed:        { color: '#f87171', bg: 'rgba(248,113,113,0.1)' },
+    pending:       { color: '#8a6d14', bg: '#faf3e0'  },
+    utr_submitted: { color: '#1a56db', bg: '#e8effc'  },
+    activated:     { color: '#137333', bg: '#e6f4ea'  },
+    failed:        { color: '#b3261e', bg: '#fdecea' },
   }
 
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
         <div>
-          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#f5f5f7', letterSpacing: '-0.02em' }}>Orders</h2>
-          <p style={{ fontSize: 12, color: '#555', marginTop: 3 }}>Live order queue — activate credentials instantly.</p>
+          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em' }}>Orders</h2>
+          <p style={{ fontSize: 12, color: '#6f6a61', marginTop: 3 }}>Live order queue — activate credentials instantly.</p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 12px', background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.2)', borderRadius: 8 }}>
-          <Clock size={12} style={{ color: '#fbbf24' }} />
-          <span style={{ fontSize: 11, color: '#fbbf24', fontWeight: 600 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 12px', background: '#faf3e0', border: '1px solid #e3d3a8', borderRadius: 8 }}>
+          <Clock size={12} style={{ color: '#8a6d14' }} />
+          <span style={{ fontSize: 11, color: '#8a6d14', fontWeight: 600 }}>
             {orders.filter(o => o.status === 'utr_submitted').length} awaiting activation
           </span>
         </div>
       </div>
 
       {success && (
-        <div style={{ marginBottom: 16, padding: '12px 16px', background: 'rgba(74,222,128,0.08)', border: '1px solid rgba(74,222,128,0.2)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CheckCircle2 size={16} style={{ color: '#4ade80' }} />
-          <span style={{ fontSize: 13, color: '#4ade80' }}>{success}</span>
-          <button onClick={() => setSuccess(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#555', cursor: 'pointer' }}><X size={14} /></button>
+        <div style={{ marginBottom: 16, padding: '12px 16px', background: '#e6f4ea', border: '1px solid #bfe0cc', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <CheckCircle2 size={16} style={{ color: '#137333' }} />
+          <span style={{ fontSize: 13, color: '#137333' }}>{success}</span>
+          <button onClick={() => setSuccess(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#4c4740', cursor: 'pointer' }}><X size={14} /></button>
         </div>
       )}
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: 40, color: '#555' }}>Loading orders...</div>
+        <div style={{ textAlign: 'center', padding: 40, color: '#6f6a61' }}>Loading orders...</div>
       ) : orders.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: 60, color: '#333' }}>
+        <div style={{ textAlign: 'center', padding: 60, color: '#4c4740' }}>
           <ShoppingCart size={32} style={{ marginBottom: 12, opacity: 0.3 }} />
           <p style={{ fontSize: 14 }}>No orders yet.</p>
         </div>
@@ -347,90 +346,88 @@ function OrdersSection() {
             const s = STATUS_COLOR[order.status] || STATUS_COLOR.pending
             const isSelected = selected?.id === order.id
             return (
-              <div key={order.id} style={{ background: 'rgba(255,255,255,0.02)', border: `1px solid ${isSelected ? 'rgba(212,175,55,0.3)' : 'rgba(255,255,255,0.07)'}`, borderRadius: 14, overflow: 'hidden', transition: 'border-color 0.2s' }}>
+              <div key={order.id} style={{ background: '#ffffff', border: `1px solid ${isSelected ? '#c9c0ab' : '#e7e1d3'}`, borderRadius: 14, overflow: 'hidden', transition: 'border-color 0.2s' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 18px' }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 10, background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.15)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                    <Package size={15} style={{ color: '#D4AF37' }} />
+                  <div style={{ width: 36, height: 36, borderRadius: 10, background: '#f4f1ea', border: '1px solid #e3d3a8', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                    <Package size={15} style={{ color: '#8a6d14' }} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: '#f5f5f7' }}>{order.name}</p>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: '#171512' }}>{order.name}</p>
                       <span style={{ fontSize: 9, padding: '1px 7px', borderRadius: 4, background: s.bg, color: s.color, fontWeight: 700, letterSpacing: '0.06em', flexShrink: 0 }}>
                         {(order.status || 'pending').replace('_', ' ').toUpperCase()}
                       </span>
                     </div>
-                    <p style={{ fontSize: 11, color: '#555' }}>
-                      {order.product} · {order.duration}mo · <span style={{ color: '#D4AF37', fontWeight: 600 }}>{order.currency} {order.total}</span>
+                    <p style={{ fontSize: 11, color: '#6f6a61' }}>
+                      {order.product} · {order.duration}mo · <span style={{ color: '#8a6d14', fontWeight: 600 }}>{order.currency} {order.total}</span>
                     </p>
-                    <p style={{ fontSize: 10, color: '#444', marginTop: 2 }}>#{order.id.slice(-8).toUpperCase()} · {order.email}</p>
+                    <p style={{ fontSize: 10, color: '#6f6a61', marginTop: 2 }}>#{order.id.slice(-8).toUpperCase()} · {order.email}</p>
                   </div>
                   <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
                     {order.phone && (
                       <a href={`https://wa.me/${order.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 10px', borderRadius: 7, textDecoration: 'none', background: 'rgba(37,211,102,0.08)', border: '1px solid rgba(37,211,102,0.2)', color: '#25D366', fontSize: 11, fontWeight: 600 }}>
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 10px', borderRadius: 7, textDecoration: 'none', background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontSize: 11, fontWeight: 600 }}>
                         <MessageCircle size={11} />WA
                       </a>
                     )}
                     {order.status !== 'activated' ? (
                       <button onClick={() => { setSelected(isSelected ? null : order); setError(null) }}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 12px', borderRadius: 7, background: isSelected ? 'rgba(212,175,55,0.15)' : 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.25)', color: '#D4AF37', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 12px', borderRadius: 7, background: isSelected ? '#f4f1ea' : '#f4f1ea', border: '1px solid #e3d3a8', color: '#8a6d14', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
                         <Key size={11} />Activate
                       </button>
                     ) : (
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 12px', borderRadius: 7, background: 'rgba(74,222,128,0.08)', border: '1px solid rgba(74,222,128,0.2)', color: '#4ade80', fontSize: 11, fontWeight: 600 }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 30, padding: '0 12px', borderRadius: 7, background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontSize: 11, fontWeight: 600 }}>
                         <CheckCircle2 size={11} />Sent
                       </div>
                     )}
                   </div>
                 </div>
 
-                <AnimatePresence>
                   {isSelected && (
-                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} style={{ overflow: 'hidden' }}>
-                      <div style={{ padding: '16px 18px 18px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                    <div style={{ overflow: 'hidden' }}>
+                      <div style={{ padding: '16px 18px 18px', borderTop: '1px solid #e7e1d3' }}>
                         {error && (
-                          <div style={{ marginBottom: 12, padding: '8px 12px', background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', borderRadius: 8, fontSize: 12, color: '#f87171', display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <div style={{ marginBottom: 12, padding: '8px 12px', background: '#fdecea', border: '1px solid #f0c4c0', borderRadius: 8, fontSize: 12, color: '#b3261e', display: 'flex', alignItems: 'center', gap: 8 }}>
                             <AlertCircle size={13} />{error}
                           </div>
                         )}
-                        <p style={{ fontSize: 11, color: '#555', marginBottom: 10 }}>
-                          Credentials will be emailed to <strong style={{ color: '#a1a1a6' }}>{order.email}</strong>
+                        <p style={{ fontSize: 11, color: '#6f6a61', marginBottom: 10 }}>
+                          Credentials will be emailed to <strong style={{ color: '#4c4740' }}>{order.email}</strong>
                         </p>
-                        <textarea value={credentials} onChange={e => setCredentials(e.target.value)}
+                        <textarea aria-label="Credentials to send" value={credentials} onChange={e => setCredentials(e.target.value)}
                           placeholder={'Email: example@gmail.com\nPassword: pass123\nPin: 1234'} rows={4}
-                          style={{ width: '100%', padding: '10px 12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 10, color: '#f5f5f7', fontSize: 12, fontFamily: 'monospace', outline: 'none', resize: 'none', boxSizing: 'border-box', marginBottom: 10 }}
+                          style={{ width: '100%', padding: '10px 12px', background: '#f4f1ea', border: '1px solid #e7e1d3', borderRadius: 10, color: '#171512', fontSize: 12, fontFamily: 'monospace', outline: 'none', resize: 'none', boxSizing: 'border-box', marginBottom: 10 }}
                         />
                         <div style={{ position: 'relative', marginBottom: 12 }}>
                           <input
                             type={showSecret ? 'text' : 'password'}
                             value={adminSecret}
                             onChange={e => setAdminSecret(e.target.value)}
-                            placeholder="Admin secret key"
-                            style={{ width: '100%', height: 36, padding: '0 36px 0 12px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: '#f5f5f7', fontSize: 12, outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }}
+                            placeholder="Admin secret key" aria-label="Admin secret key"
+                            style={{ width: '100%', height: 36, padding: '0 36px 0 12px', background: '#f4f1ea', border: '1px solid #e7e1d3', borderRadius: 8, color: '#171512', fontSize: 12, outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit' }}
                           />
                           <button
                             type="button"
                             onClick={() => setShowSecret(s => !s)}
-                            style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#555', padding: 0, display: 'flex', alignItems: 'center' }}
-                            title={showSecret ? 'Hide secret' : 'Show secret'}
+                            style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#6f6a61', padding: 0, display: 'flex', alignItems: 'center' }}
+                            aria-label={showSecret ? 'Hide secret' : 'Show secret'} title={showSecret ? 'Hide secret' : 'Show secret'}
                           >
                             {showSecret ? <EyeOff size={14} /> : <Eye size={14} />}
                           </button>
                         </div>
                         <div style={{ display: 'flex', gap: 8 }}>
                           <button onClick={handleActivate} disabled={activating}
-                            style={{ flex: 1, height: 38, background: activating ? 'rgba(212,175,55,0.3)' : 'linear-gradient(135deg,#D4AF37,#C49A20)', color: '#000', border: 'none', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: activating ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                            style={{ flex: 1, height: 44, background: activating ? '#6f6a61' : '#171512', color: '#ffffff', border: 'none', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: activating ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                             {activating ? 'Sending...' : <><Send size={13} />Send Credentials</>}
                           </button>
                           <button onClick={() => { setSelected(null); setCredentials(''); setError(null) }}
-                            style={{ height: 38, padding: '0 16px', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#555', borderRadius: 9, fontSize: 12, cursor: 'pointer' }}>
+                            style={{ height: 44, padding: '0 16px', background: 'transparent', border: '1px solid #e7e1d3', color: '#4c4740', borderRadius: 9, fontSize: 12, cursor: 'pointer' }}>
                             Cancel
                           </button>
                         </div>
                       </div>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
               </div>
             )
           })}
@@ -511,18 +508,18 @@ function SettingsSection({ role }: { role: string | null }) {
 
   return (
     <div>
-      <h2 style={{ fontSize: 22, fontWeight: 700, color: '#f5f5f7', letterSpacing: '-0.02em', marginBottom: 24 }}>Settings</h2>
-      <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: 24 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20, padding: '14px 20px', background: 'rgba(212,175,55,0.05)', borderRadius: 12, border: '1px solid rgba(212,175,55,0.15)' }}>
-          <Shield size={20} style={{ color: '#D4AF37' }} />
+      <h2 style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em', marginBottom: 24 }}>Settings</h2>
+      <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16, padding: 24 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20, padding: '14px 20px', background: '#f4f1ea', borderRadius: 12, border: '1px solid #e3d3a8' }}>
+          <Shield size={20} style={{ color: '#8a6d14' }} />
           <div>
-            <p style={{ fontSize: 14, fontWeight: 700, color: '#D4AF37' }}>Founder Access Only</p>
-            <p style={{ fontSize: 12, color: '#6e6e73' }}>System configuration requires Founder & CEO authentication.</p>
+            <p style={{ fontSize: 14, fontWeight: 700, color: '#8a6d14' }}>Founder Access Only</p>
+            <p style={{ fontSize: 12, color: '#6f6a61' }}>System configuration requires Founder & CEO authentication.</p>
           </div>
         </div>
         {FIELDS.map(({ label, key, editable }) => (
-          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
-            <span style={{ fontSize: 13, color: '#a1a1a6' }}>{label}</span>
+          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: '1px solid #e7e1d3' }}>
+            <span style={{ fontSize: 13, color: '#4c4740' }}>{label}</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               {editing === key ? (
                 <>
@@ -532,33 +529,33 @@ function SettingsSection({ role }: { role: string | null }) {
                     onKeyDown={e => { if (e.key === 'Enter') saveEdit(); if (e.key === 'Escape') setEditing(null) }}
                     autoFocus
                     style={{
-                      background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(212,175,55,0.3)',
-                      borderRadius: 7, color: '#f5f5f7', fontSize: 12,
+                      background: '#f4f1ea',
+                      border: '1px solid #e3d3a8',
+                      borderRadius: 7, color: '#171512', fontSize: 12,
                       fontFamily: 'monospace', padding: '4px 10px', outline: 'none', width: 200,
                     }}
                   />
                   <button
                     onClick={saveEdit}
                     disabled={saving}
-                    style={{ height: 28, padding: '0 12px', borderRadius: 7, background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)', color: '#4ade80', fontSize: 11, fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}>
+                    style={{ height: 28, padding: '0 12px', borderRadius: 7, background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontSize: 11, fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer' }}>
                     {saving ? '…' : 'Save'}
                   </button>
                   <button
                     onClick={() => setEditing(null)}
-                    style={{ height: 28, padding: '0 10px', borderRadius: 7, background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#555', fontSize: 11, cursor: 'pointer' }}>
+                    style={{ height: 28, padding: '0 10px', borderRadius: 7, background: 'transparent', border: '1px solid #e7e1d3', color: '#4c4740', fontSize: 11, cursor: 'pointer' }}>
                     ✕
                   </button>
                 </>
               ) : (
                 <>
-                  <span style={{ fontSize: 13, color: editable ? '#f5f5f7' : '#444', fontFamily: 'monospace' }}>
+                  <span style={{ fontSize: 13, color: editable ? '#171512' : '#6f6a61', fontFamily: 'monospace' }}>
                     {key === 'upiId' && label === 'Firebase Project' ? 'primekeys-ops (locked)' : config[key] || '(not set)'}
                   </span>
                   {editable && (
                     <button
                       onClick={() => startEdit(key)}
-                      style={{ fontSize: 11, color: saved ? '#4ade80' : '#D4AF37', background: 'none', border: 'none', cursor: 'pointer' }}>
+                      style={{ fontSize: 11, color: saved ? '#137333' : '#8a6d14', background: 'none', border: 'none', cursor: 'pointer' }}>
                       {saved ? 'Saved ✓' : 'Edit'}
                     </button>
                   )}
@@ -642,25 +639,25 @@ export default function AdminDashboard() {
 
 
   return (
-    <div style={{ display: 'flex', minHeight: 'calc(100vh - 52px)', background: '#080808' }}>
+    <div style={{ display: 'flex', minHeight: 'calc(100vh - 52px)', background: '#fbfaf7' }}>
       <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} active={active} setActive={setActive} role={role} taskBadge={taskBadge} orderBadge={orderBadge} />
 
       <main style={{ flex: 1, padding: '32px 36px', overflowY: 'auto', maxWidth: '100%' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <div>
-            <p style={{ fontSize: 11, color: '#D4AF37', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{role}</p>
-            <h1 style={{ fontSize: 28, fontWeight: 800, color: '#f5f5f7', letterSpacing: '-0.03em' }}>Team Dashboard</h1>
+            <p style={{ fontSize: 11, color: '#8a6d14', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{role}</p>
+            <h1 style={{ fontSize: 28, fontWeight: 800, color: '#171512', letterSpacing: '-0.03em' }}>Team dashboard</h1>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button style={{ position: 'relative', padding: 8, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, cursor: 'pointer', color: '#a1a1a6' }}>
+            <button type="button" aria-label={taskBadge > 0 ? `Notifications, ${taskBadge} pending tasks` : 'Notifications'} style={{ position: 'relative', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8, background: '#f4f1ea', border: '1px solid #e7e1d3', borderRadius: 10, cursor: 'pointer', color: '#4c4740' }}>
               <Bell size={16} />
-              {taskBadge > 0 && <span style={{ position: 'absolute', top: 5, right: 5, width: 7, height: 7, background: '#f87171', borderRadius: '50%' }} />}
+              {taskBadge > 0 && <span style={{ position: 'absolute', top: 5, right: 5, width: 7, height: 7, background: '#b3261e', borderRadius: '50%' }} />}
             </button>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.2)', borderRadius: 980 }}>
-              <div style={{ width: 24, height: 24, borderRadius: 6, background: 'rgba(212,175,55,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#D4AF37' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', background: '#f4f1ea', border: '1px solid #e3d3a8', borderRadius: 980 }}>
+              <div style={{ width: 24, height: 24, borderRadius: 6, background: '#faf3e0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#8a6d14' }}>
                 {user?.email?.charAt(0).toUpperCase()}
               </div>
-              <span style={{ fontSize: 12, color: '#D4AF37', fontWeight: 600 }}>{user?.email?.split('@')[0]}</span>
+              <span style={{ fontSize: 12, color: '#8a6d14', fontWeight: 600 }}>{user?.email?.split('@')[0]}</span>
             </div>
           </div>
         </div>

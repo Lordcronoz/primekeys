@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
 import { CircleCheck } from 'lucide-react'
 
 interface ProgressIndicatorProps {
@@ -31,14 +30,14 @@ const ProgressIndicator = ({
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
 
       {/* Dots + animated pill */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+      <div role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step} aria-label={`Checkout step ${step} of 3: ${labels[step - 1]}`} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 24, position: 'relative' }}>
           {[1, 2, 3].map((dot) => (
             <div
               key={dot}
               style={{
                 width: 8, height: 8, borderRadius: '50%',
-                background: dot <= step ? '#f5f5f7' : 'rgba(255,255,255,0.2)',
+                background: dot <= step ? '#ffffff' : '#c9c0ab',
                 position: 'relative', zIndex: 10,
                 transition: 'background 0.3s',
               }}
@@ -46,17 +45,16 @@ const ProgressIndicator = ({
           ))}
 
           {/* Gold progress pill */}
-          <motion.div
-            initial={{ width: '24px' }}
-            animate={{ width: pillWidths[step] }}
-            transition={{ type: 'spring', stiffness: 300, damping: 20, mass: 0.8 }}
+          <div
+            aria-hidden="true"
             style={{
               position: 'absolute',
               left: -8, top: '50%', transform: 'translateY(-50%)',
+              width: pillWidths[step],
               height: 12,
-              background: 'linear-gradient(90deg, #D4AF37, #C49A20)',
+              background: '#171512',
               borderRadius: 980,
-              boxShadow: '0 0 12px rgba(212,175,55,0.4)',
+              transition: 'width 0.3s ease',
               zIndex: 5,
             }}
           />
@@ -68,8 +66,8 @@ const ProgressIndicator = ({
             const s = i + 1
             return (
               <span key={label} style={{
-                fontSize: 10, fontWeight: step === s ? 600 : 400,
-                color: step === s ? '#D4AF37' : step > s ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.25)',
+                fontSize: 11, fontWeight: step === s ? 700 : 500,
+                color: step === s ? '#171512' : step > s ? '#4c4740' : '#6f6a61',
                 letterSpacing: '0.03em',
                 width: 8, textAlign: 'center', whiteSpace: 'nowrap',
                 transition: 'color 0.3s',
@@ -84,39 +82,37 @@ const ProgressIndicator = ({
       {/* Animated Back/Continue buttons (optional) */}
       {showButtons && (
         <div style={{ width: '100%', maxWidth: 360 }}>
-          <motion.div
+          <div
             style={{ display: 'flex', alignItems: 'center', gap: 8 }}
-            animate={{ justifyContent: isExpanded ? 'stretch' : 'space-between' }}
+           
           >
             {!isExpanded && (
-              <motion.button
-                initial={{ opacity: 0, width: 0, scale: 0.8 }}
-                animate={{ opacity: 1, width: 64, scale: 1 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 15, mass: 0.8 }}
+              <button
+               
+               
+               
                 onClick={onBack}
                 style={{
-                  padding: '12px 16px',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  borderRadius: 980, color: '#a1a1a6',
+                  minHeight: 48, padding: '12px 20px', fontFamily: 'inherit',
+                  background: '#ffffff',
+                  border: '1px solid #e7e1d3',
+                  borderRadius: 980, color: '#4c4740',
                   fontWeight: 600, fontSize: 14, cursor: 'pointer',
                   whiteSpace: 'nowrap',
                 }}
               >
                 Back
-              </motion.button>
+              </button>
             )}
-            <motion.button
+            <button
               onClick={onContinue}
               disabled={loading}
-              animate={{ flex: isExpanded ? 1 : 0 }}
+             
               style={{
                 padding: '12px 24px',
-                background: loading
-                  ? 'rgba(212,175,55,0.35)'
-                  : 'linear-gradient(135deg, #D4AF37, #C49A20)',
+                background: loading ? '#6f6a61' : '#171512',
                 border: 'none', borderRadius: 980,
-                color: '#000', fontWeight: 700, fontSize: 14,
+                color: '#ffffff', fontWeight: 700, fontSize: 14, fontFamily: 'inherit', minHeight: 48,
                 cursor: loading ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                 flex: isExpanded ? 1 : undefined,
@@ -131,19 +127,19 @@ const ProgressIndicator = ({
               ) : (
                 <>
                   {step === 3 && (
-                    <motion.div
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ type: 'spring', stiffness: 500, damping: 15 }}
+                    <div
+                     
+                     
+                     
                     >
                       <CircleCheck size={16} />
-                    </motion.div>
+                    </div>
                   )}
                   {continueLabel ?? (step === 3 ? 'Finish' : 'Continue')}
                 </>
               )}
-            </motion.button>
-          </motion.div>
+            </button>
+          </div>
         </div>
       )}
     </div>
