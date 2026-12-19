@@ -4,11 +4,11 @@ export function getWhatsAppAlertLink(data: { name: string; product: string; dura
 }
 
 export function getCredentialsDeliveryLink(data: { phone: string; name: string; product: string; credentials: string }) {
-  const message = encodeURIComponent(`Hi ${data.name}! 👋\n\nYour *${data.product}* subscription is ready.\n\n*Credentials:*\n${data.credentials}\n\nNeed help? Just reply here.\n\n— PRIMEKEYS Team`)
+  const message = encodeURIComponent(`Hi ${data.name}! 👋\n\nYour *${data.product}* subscription is ready.\n\n*Credentials:*\n${data.credentials}\n\nNeed help? Just reply here.\n\n,  PRIMEKEYS Team`)
   return `https://wa.me/${data.phone.replace(/\D/g, '')}?text=${message}`
 }
 
 export function getPaymentConfirmedLink(data: { phone: string; name: string; product: string; orderId: string }) {
-  const message = encodeURIComponent(`Hi ${data.name}! ✅\n\nPayment confirmed for your *${data.product}* subscription.\n*Order:* #${data.orderId.slice(-8).toUpperCase()}\n\nYour credentials will be delivered within 5 minutes.\n\n— PRIMEKEYS Team`)
+  const message = encodeURIComponent(`Hi ${data.name}! ✅\n\nPayment confirmed for your *${data.product}* subscription.\n*Order:* #${data.orderId.slice(-8).toUpperCase()}\n\nYour credentials will be delivered within 5 minutes.\n\n,  PRIMEKEYS Team`)
   return `https://wa.me/${data.phone.replace(/\D/g, '')}?text=${message}`
 }

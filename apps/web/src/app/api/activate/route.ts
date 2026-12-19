@@ -1,19 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server'
+import crypto from 'crypto'
+import { rateLimit } from '@/lib/backend/rateLimit'
 import app, { db, auth } from '@/lib/firebase'
 import { doc, getDoc, updateDoc, collection, addDoc, serverTimestamp } from 'firebase/firestore'
 import { signInAnonymously } from 'firebase/auth'
 import { sendCredentials, sendCredentialsAlert } from '@/lib/backend/resend'
 import { getCredentialsDeliveryLink } from '@/lib/backend/whatsapp'
 
-/** Inline secret check — no firebase-admin dependency */
+/** Inline secret check, no firebase-admin dependency */
 function checkSecret(req: NextRequest) {
-  const secret = req.headers.get('x-admin-secret')
-  if (!process.env.ADMIN_SECRET) return NextResponse.json({ message: 'ADMIN_SECRET not configured on server' }, { status: 500 })
-  if (secret !== process.env.ADMIN_SECRET) return NextResponse.json({ message: 'Admin access required' }, { status: 403 })
+  const secret = req.headers.get('x-admin-secret') || ''
+  const expected = process.env.ADMIN_SECRET
+  if (!expected) return NextResponse.json({ message: 'Server not configured' }, { status: 500 })
+  const a = Buffer.from(secret, 'utf8')
+  const b = Buffer.from(expected, 'utf8')
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return NextResponse.json({ message: 'Admin access required' }, { status: 403 })
+  }
   return null
 }
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, 'activate', 10, 60000)
+  if (limited) return limited
   try {
     const authError = checkSecret(req)
     if (authError) return authError
@@ -30,7 +39,7 @@ export async function POST(req: NextRequest) {
       await signInAnonymously(auth)
     }
 
-    // 1. Read order (client SDK — no Admin needed)
+    // 1. Read order (client SDK, no Admin needed)
     const orderSnap = await getDoc(doc(db, 'orders', orderId))
     if (!orderSnap.exists()) {
       return NextResponse.json({ message: 'Order not found' }, { status: 404 })
@@ -65,6 +74,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'Credentials sent', waLink })
   } catch (err: any) {
     console.error('[activate] error:', err)
-    return NextResponse.json({ message: err?.message || 'Failed to activate order' }, { status: 500 })
+    return NextResponse.json({ message: 'Failed to activate order' }, { status: 500 })
   }
 }

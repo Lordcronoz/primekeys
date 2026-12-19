@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'PRIMEKEYS Shipping Policy — Digital delivery worldwide',
+        alt: 'PRIMEKEYS Shipping Policy, Digital delivery worldwide',
       },
     ],
   },

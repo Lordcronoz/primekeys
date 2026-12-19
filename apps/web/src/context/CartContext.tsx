@@ -53,7 +53,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addToCart = useCallback((product: CatalogueProduct, months = 1) => {
     setItems(prev => {
       const exists = prev.find(i => i.product.id === product.id)
-      if (exists) return prev // already in cart — just open drawer
+      if (exists) return prev // already in cart, just open drawer
       return [...prev, { product, months }]
     })
     setIsOpen(true)

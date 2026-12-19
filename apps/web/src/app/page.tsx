@@ -1,430 +1,239 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useState, useEffect, useMemo } from 'react'
-import { motion, useInView, Variants } from 'framer-motion'
-import { Ticker } from '@/components/Ticker'
+import { ArrowRight } from 'lucide-react'
+import { CATEGORIES } from '@primekeys/shared'
 import { useCatalogue } from '@/hooks/useCatalogue'
 import { ProductCard } from '@/components/ProductCard'
-import MobilePage from './MobilePage'
 
-// Detect touch/mobile once at module level
-function useIsMobile() {
-  const [mobile, setMobile] = useState(false)
-  useEffect(() => {
-    const check = () => {
-      setMobile(
-        typeof window !== 'undefined' &&
-        (window.matchMedia('(pointer: coarse)').matches ||
-         window.innerWidth <= 768)
-      )
-    }
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
-  return mobile
+const WA_LINK = 'https://wa.me/918111956481'
+
+const FAQS = [
+  {
+    q: 'How does PRIMEKEYS deliver subscriptions?',
+    a: 'After payment is confirmed, we send your login credentials or profile-access details to your WhatsApp number. Most orders arrive in under 5 minutes; in exceptional cases delivery can take up to 24 hours.',
+  },
+  {
+    q: 'What exactly am I buying, a private account or shared access?',
+    a: 'It depends on the product, and each product page says which. Some plans are a shared profile on a premium account, others are full account access. Read the description on the product page before you pay, and ask us on WhatsApp if anything is unclear.',
+  },
+  {
+    q: 'How much can I save with PRIMEKEYS?',
+    a: 'Prices start from ₹89/month and many plans cost up to 80% less than official retail. Where we show a saving on a product card, it is calculated against the official monthly price set for that product, check the card for the exact numbers.',
+  },
+  {
+    q: 'What subscriptions does PRIMEKEYS offer?',
+    a: 'Netflix, Spotify Premium, YouTube Premium, ChatGPT Plus, Disney+ Hotstar, Canva Pro, Amazon Prime, LinkedIn Premium and Apple TV+ are in the store now, with more added through the catalogue. If you want something that is not listed, ask on WhatsApp and we will tell you honestly whether we can get it.',
+  },
+  {
+    q: 'What payment methods does PRIMEKEYS accept?',
+    a: 'UPI if you are in India. Outside India you can pay by PayPal or Wise. Prices on the site switch to your currency using the picker in the top bar.',
+  },
+  {
+    q: 'Is PRIMEKEYS available outside India?',
+    a: 'Yes. Delivery is digital, so we sell worldwide. International customers pay via PayPal or Wise and receive their credentials on WhatsApp.',
+  },
+  {
+    q: 'What is the PRIMEKEYS refund policy?',
+    a: 'Once your subscription is delivered, we do not offer refunds. If your premium stops working early, message us on WhatsApp. We will fix it and add back the days you lost. The full terms are on the refund policy page.',
+  },
+  {
+    q: 'How do I contact PRIMEKEYS support?',
+    a: 'WhatsApp +91 81119 56481 or email admin@primekeys.app. Support hours are 10 AM to 10 PM IST, 7 days a week.',
+  },
+]
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://www.primekeys.app/#faq',
+  mainEntity: FAQS.map(f => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 }
 
-// ─── Cursor glow tracker (Desktop Only) ──────────────────────────────────────
-function CursorGlow() {
-  useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return
-    const glow = document.createElement('div')
-    glow.id = 'pk-cursor-glow'
-    document.body.appendChild(glow)
-    const move = (e: MouseEvent) => {
-      glow.style.left = e.clientX + 'px'
-      glow.style.top = e.clientY + 'px'
-    }
-    window.addEventListener('mousemove', move)
-    return () => {
-      window.removeEventListener('mousemove', move)
-      document.body.removeChild(glow)
-    }
-  }, [])
-  return null
-}
+const GUIDES = [
+  { href: '/guides/shared-vs-private-subscriptions', label: 'Shared profile or private account, what is the difference?' },
+  { href: '/guides/how-to-avoid-subscription-scams', label: 'How to avoid subscription scams' },
+  { href: '/guides/buying-subscriptions-from-india', label: 'Buying discounted subscriptions from India (and abroad)' },
+]
 
-// ─── Motion variants ──────────────────────────────────────────────────────────
-const staggerContainer: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
-}
-
-const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 36 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
-}
-
-// ─── Section reveal wrapper (Desktop Only) ───────────────────────────────────
-function SectionReveal({
-  children, delay = 0, className, style,
-}: {
-  children: React.ReactNode; delay?: number; className?: string; style?: React.CSSProperties
-}) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px 0px' })
-  return (
-    <motion.div ref={ref} initial="hidden" animate={inView ? 'show' : 'hidden'}
-      variants={{
-        hidden: { opacity: 0, y: 44 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] } },
-      }}
-      className={className} style={style}
-    >{children}</motion.div>
-  )
-}
-
-// ─── Staggered grid reveal (Desktop Only) ────────────────────────────────────
-function StaggerReveal({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px 0px' })
-  return (
-    <motion.div ref={ref} initial="hidden" animate={inView ? 'show' : 'hidden'}
-      variants={staggerContainer} style={style}
-    >{children}</motion.div>
-  )
-}
-
-function StaggerChild({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
-  return <motion.div variants={staggerItem} style={style}>{children}</motion.div>
-}
-
-// ─── Star rating ──────────────────────────────────────────────────────────────
-function Stars({ n = 5 }: { n?: number }) {
-  return (
-    <div style={{ display: 'flex', gap: 2 }}>
-      {Array.from({ length: n }).map((_, i) => (
-        <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="#D4AF37">
-          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </svg>
-      ))}
-    </div>
-  )
-}
-
-// ─── Stat card ────────────────────────────────────────────────────────────────
-function StatCard({ value, label, icon }: { value: string; label: string; icon: React.ReactNode }) {
-  return (
-    <div style={{
-      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10,
-      padding: '28px 20px',
-      background: 'rgba(255,255,255,0.025)',
-      border: '1px solid rgba(255,255,255,0.06)',
-      borderRadius: 18,
-      textAlign: 'center',
-      position: 'relative',
-      overflow: 'hidden',
-    }}>
-      <div style={{
-        position: 'absolute', top: 0, left: '20%', right: '20%', height: 1,
-        background: 'linear-gradient(to right, transparent, rgba(212,175,55,0.4), transparent)',
-      }} />
-      <div style={{
-        width: 44, height: 44, borderRadius: 12,
-        background: 'rgba(212,175,55,0.1)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        border: '1px solid rgba(212,175,55,0.15)',
-      }}>
-        {icon}
-      </div>
-      <p style={{
-        fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 800,
-        color: '#f5f5f7', letterSpacing: '-0.04em', lineHeight: 1,
-      }}>
-        {value}
-      </p>
-      <p style={{ fontSize: 13, color: '#6e6e73', fontWeight: 500, letterSpacing: '0.01em' }}>
-        {label}
-      </p>
-    </div>
-  )
-}
-
-// ─── How-it-works icon ────────────────────────────────────────────────────────
-function StepIcon({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      width: 48, height: 48, borderRadius: '50%',
-      border: '1.5px solid rgba(212,175,55,0.4)',
-      background: 'radial-gradient(circle at 40% 40%, rgba(212,175,55,0.12), transparent 70%)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      marginBottom: 20, flexShrink: 0,
-    }}>
-      {children}
-    </div>
-  )
-}
-
-// ─── SVG icons ───────────────────────────────────────────────────────────────
-const iconColor = '#D4AF37'
-
-const IconBrowse = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8">
-    <rect x="3" y="3" width="18" height="18" rx="3"/>
-    <path d="M9 3v18M15 9h3M15 13h3"/>
-  </svg>
-)
-const IconPay = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8">
-    <rect x="2" y="5" width="20" height="14" rx="3"/>
-    <path d="M2 9h20"/>
-    <path d="M6 15h4"/>
-  </svg>
-)
-const IconDeliver = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8">
-    <path d="M22 16.74A10 10 0 0 1 3.55 18M2 7.26A10 10 0 0 1 20.45 6"/>
-    <path d="m9 17-2 3-3-1M18 1l2 3-3 1"/>
-  </svg>
-)
-
-export default function LandingPage() {
-  const isMob = useIsMobile()
+export default function HomePage() {
   const products = useCatalogue()
-  const featured = useMemo(() => products.filter(p => p.featured).slice(0, 4), [products])
 
-  if (isMob) return <MobilePage featured={featured} />
+  const inStock = products.filter(p => !p.stockOut)
+  const featuredFlagged = inStock.filter(p => p.featured)
+  const featured = (featuredFlagged.length > 0
+    ? featuredFlagged
+    : [...inStock].sort((a, b) => {
+        const badgeScore = (p: typeof a) => (p.badge ? 0 : 1)
+        return badgeScore(a) - badgeScore(b)
+      })
+  ).slice(0, 6)
+
+  const categories = CATEGORIES.filter(c => c.id !== 'all')
+    .filter(c => products.some(p => p.category === c.id))
 
   return (
-    <main className="pk-grain" style={{ background: '#000', minHeight: '100vh' }}>
-      <CursorGlow />
+    <div className="pk2">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
 
-      {/* ══════════════════════════════════════════════════
-          HERO SECTION
-      ══════════════════════════════════════════════════ */}
-      <div style={{ position: 'relative', overflow: 'hidden' }}>
-        {/* Background orbs */}
-        <div className="orb-a" style={{ position: 'absolute', top: '-10%', left: '10%', width: '40vw', height: '40vw', background: 'radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%)', filter: 'blur(60px)', zIndex: 1 }} />
-        <div className="orb-b" style={{ position: 'absolute', bottom: '10%', right: '5%', width: '35vw', height: '35vw', background: 'radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%)', filter: 'blur(80px)', zIndex: 1 }} />
-
-        <div style={{
-          position: 'relative', zIndex: 2,
-          maxWidth: 1200, margin: '0 auto',
-          display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center',
-          textAlign: 'center',
-          padding: '120px 24px 80px',
-          boxSizing: 'border-box',
-        }}>
-
-          {/* Gold badge pill */}
-          <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 7,
-              padding: '6px 16px 6px 10px',
-              background: 'rgba(212,175,55,0.08)',
-              border: '1px solid rgba(212,175,55,0.25)',
-              borderRadius: 980, marginBottom: 28,
-            }}
-          >
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#D4AF37', boxShadow: '0 0 6px rgba(212,175,55,0.8)' }} />
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#D4AF37', letterSpacing: '0.18em', textTransform: 'uppercase' }}>S&M Holdings</span>
-          </motion.div>
-
-          {/* Headline — single H1 for SEO, premium copy for humans */}
-          <motion.h1
-            initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            style={{ fontSize: 'clamp(42px, 7.5vw, 96px)', fontWeight: 800, letterSpacing: '-0.045em', lineHeight: 1.05, maxWidth: 980, marginBottom: 28, textAlign: 'center' }}
-          >
-            <span style={{ color: '#f5f5f7', display: 'block' }}>Premium Subscriptions.</span>
-            <span className="pk-shimmer-text">Fraction of the price.</span>
-          </motion.h1>
-
-          {/* Subheadline — speakable for AI assistants */}
-          <p className="speakable" style={{ fontSize: 17, fontWeight: 400, color: '#6e6e73', maxWidth: 480, lineHeight: 1.7, marginBottom: 40 }}>
-            Netflix, Spotify, ChatGPT Plus, Microsoft 365 &amp; more —
-            official accounts at up to{' '}
-            <span style={{ color: '#a8a8b0', fontWeight: 500 }}>80% off retail</span>.
-            Delivered to your WhatsApp in{' '}
-            <span style={{ color: '#a8a8b0', fontWeight: 500 }}>under 5 minutes</span>.
+      {/* ── Hero: one headline, one line, one button ── */}
+      <section className="pk3-hero">
+        <div className="pk2-wrap pk3-hero-inner">
+          <p className="pk3-eyebrow">PrimeKeys</p>
+          <h1 className="pk3-h1">
+            Netflix, Spotify &amp; ChatGPT Plus.
+            <span className="pk3-h1-quiet"> For less.</span>
+          </h1>
+          <p className="pk3-lede">
+            Discounted premium subscriptions, delivered to your WhatsApp in minutes.
           </p>
-
-          {/* CTAs */}
-          <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
-            <Link href="/store" style={{
-              textDecoration: 'none', height: 54, padding: '0 38px',
-              background: 'linear-gradient(135deg, #D4AF37 0%, #C49A20 100%)',
-              color: '#000', borderRadius: 980, fontSize: 16, fontWeight: 700,
-              letterSpacing: '-0.01em',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              boxShadow: '0 0 28px rgba(212,175,55,0.25)',
-            }}>
-              Explore Store
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <div className="pk3-hero-cta">
+            <Link href="/store" className="pk2-btn pk2-btn-primary pk3-btn">
+              Browse subscriptions
             </Link>
-
-            <a href="#how-it-works" style={{
-              textDecoration: 'none', height: 54, padding: '0 38px',
-              background: 'rgba(255,255,255,0.05)',
-              color: '#8a8a90', border: '1px solid rgba(255,255,255,0.10)',
-              borderRadius: 980, fontSize: 16, fontWeight: 500,
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            }}>
-              How it works ↓
+            <a href={WA_LINK} target="_blank" rel="noreferrer" className="pk3-text-link">
+              Ask on WhatsApp <ArrowRight size={15} aria-hidden />
             </a>
           </div>
         </div>
-
-        {/* ── TICKER ─────────────────────────────────────────── */}
-        <div style={{ position: 'relative', zIndex: 3 }}>
-          <Ticker />
-        </div>
-      </div>
-
-      <hr className="pk-divider" />
-
-      {/* ══════════════════════════════════════════════════
-          TRUST STATS STRIP
-      ══════════════════════════════════════════════════ */}
-      <section style={{ padding: '100px 24px' }}>
-        <div style={{ maxWidth: 960, margin: '0 auto' }}>
-          <SectionReveal style={{ marginBottom: 12, textAlign: 'center' }}>
-            <p style={{ fontSize: 11, color: '#D4AF37', letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase' }}>
-              Trusted by thousands
-            </p>
-          </SectionReveal>
-
-          <StaggerReveal style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: 12, marginTop: 28,
-          }}>
-            <StaggerChild>
-              <StatCard value="10K+" label="Happy customers" icon={
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              } />
-            </StaggerChild>
-            <StaggerChild>
-              <StatCard value="&lt;5 min" label="Average delivery time" icon={
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8">
-                  <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-                </svg>
-              } />
-            </StaggerChild>
-            <StaggerChild>
-              <StatCard value="80%" label="Savings vs official price" icon={
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8">
-                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                </svg>
-              } />
-            </StaggerChild>
-            <StaggerChild>
-              <StatCard value="100%" label="Official accounts" icon={
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="1.8">
-                  <path d="m9 12 2 2 4-4"/><path d="M12 1a11 11 0 1 0 0 22A11 11 0 0 0 12 1z"/>
-                </svg>
-              } />
-            </StaggerChild>
-          </StaggerReveal>
-        </div>
       </section>
 
-      <hr className="pk-divider" />
-
-      {/* ══════════════════════════════════════════════════
-          FEATURED PRODUCTS
-      ══════════════════════════════════════════════════ */}
-      <section style={{ padding: '100px 24px', maxWidth: 1080, margin: '0 auto' }}>
-        <SectionReveal style={{ textAlign: 'center', marginBottom: 64 }}>
-          <p style={{ fontSize: 11, color: '#D4AF37', letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 16 }}>
-            Most popular
-          </p>
-          <h2 style={{
-            fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 700,
-            letterSpacing: '-0.04em', color: '#f5f5f7', marginBottom: 14,
-          }}>
-            The platforms you love.
-          </h2>
-          <p style={{ fontSize: 18, color: '#6e6e73', fontWeight: 400 }}>
-            At a price that actually makes sense.
-          </p>
-        </SectionReveal>
-
-        <StaggerReveal style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-          gap: 16,
-        }}>
-          {featured.map(product => (
-            <StaggerChild key={product.id}>
-              <ProductCard product={product} />
-            </StaggerChild>
-          ))}
-        </StaggerReveal>
-
-        <SectionReveal delay={0.1} style={{ textAlign: 'center', marginTop: 52 }}>
-          <Link href="/store" style={{
-            textDecoration: 'none', height: 48, padding: '0 32px',
-            background: 'rgba(255,255,255,0.05)',
-            color: '#8a8a90', border: '1px solid rgba(255,255,255,0.09)',
-            borderRadius: 980, fontSize: 14, fontWeight: 500,
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-          }}>
-            View all subscriptions →
+      {/* ── Products ── */}
+      <section className="pk2-wrap pk3-section" aria-labelledby="popular-heading">
+        <div className="pk3-section-head">
+          <h2 id="popular-heading" className="pk3-h2">Popular</h2>
+          <Link href="/store" className="pk3-text-link">
+            View all {products.length} <ArrowRight size={15} aria-hidden />
           </Link>
-        </SectionReveal>
+        </div>
+        <nav className="pk3-cat-nav" aria-label="Subscription categories">
+          {categories.map(c => (
+            <Link key={c.id} href={`/store/category/${c.id}`}>{c.label}</Link>
+          ))}
+        </nav>
+        <div className="pk2-grid">
+          {featured.map(p => <ProductCard key={p.id} product={p} />)}
+        </div>
+        <p className="pk3-note">
+          Longer plans cost less per month. Every product page states whether you
+          get a shared profile or full access, before you pay.
+        </p>
       </section>
 
-      <hr className="pk-divider" />
-
-      {/* ══════════════════════════════════════════════════
-          HOW IT WORKS
-      ══════════════════════════════════════════════════ */}
-      <section id="how-it-works" style={{ padding: '120px 24px' }}>
-        <div style={{ maxWidth: 1080, margin: '0 auto' }}>
-          <SectionReveal style={{ textAlign: 'center', marginBottom: 72 }}>
-            <p style={{ fontSize: 11, color: '#D4AF37', letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 16 }}>
-              How it works
-            </p>
-            <h2 style={{
-              fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 700,
-              letterSpacing: '-0.04em', color: '#f5f5f7', marginBottom: 14,
-            }}>
-              Dead simple. Three steps.
-            </h2>
-            <p style={{ fontSize: 18, color: '#6e6e73' }}>No accounts needed. No complicated setups.</p>
-          </SectionReveal>
-
-          <StaggerReveal style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
-            {[
-              {
-                n: '01', icon: <IconBrowse />, title: 'Pick your plan',
-                body: 'Browse the catalog and select your subscription and duration. Longer plans save up to 21%.',
-              },
-              {
-                n: '02', icon: <IconPay />, title: 'Pay securely',
-                body: 'Checkout in seconds via UPI (India) or Wise (international). No hidden fees, ever.',
-              },
-              {
-                n: '03', icon: <IconDeliver />, title: 'Get access instantly',
-                body: 'Your official credentials are sent directly to your WhatsApp in under 5 minutes.',
-              },
-            ].map(({ n, icon, title, body }) => (
-              <StaggerChild key={n}>
-                <div style={{
-                  background: '#111',
-                  borderRadius: 22, padding: '32px 28px',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  height: '100%', position: 'relative'
-                }}>
-                  <StepIcon>{icon}</StepIcon>
-                  <h3 style={{ fontSize: 20, fontWeight: 700, color: '#f5f5f7', marginBottom: 12 }}>{title}</h3>
-                  <p style={{ fontSize: 15, color: '#6e6e73', lineHeight: 1.6 }}>{body}</p>
-                </div>
-              </StaggerChild>
-            ))}
-          </StaggerReveal>
+      {/* ── How it works ── */}
+      <section className="pk2-wrap pk3-section" aria-labelledby="how-heading">
+        <h2 id="how-heading" className="pk3-h2">How it works</h2>
+        <div className="pk3-steps">
+          <div className="pk3-step">
+            <p className="pk3-step-num">01</p>
+            <h3>Pick a plan</h3>
+            <p>Choose 1, 3, 6 or 12 months. The price you see is the price you pay.</p>
+          </div>
+          <div className="pk3-step">
+            <p className="pk3-step-num">02</p>
+            <h3>Pay</h3>
+            <p>UPI in India. PayPal or Wise anywhere else.</p>
+          </div>
+          <div className="pk3-step">
+            <p className="pk3-step-num">03</p>
+            <h3>Watch, listen, work</h3>
+            <p>Your login arrives on WhatsApp, usually within 5 minutes.</p>
+          </div>
         </div>
       </section>
-    </main>
+
+      {/* ── The quiet facts ── */}
+      <section className="pk2-wrap pk3-section" aria-labelledby="facts-heading">
+        <div className="pk3-facts">
+          <div>
+            <h2 id="facts-heading" className="pk3-h2">A small store,<br />run from Kerala.</h2>
+            <p className="pk3-facts-lede">
+              No call centre, no fancy office. Support is the WhatsApp number below,
+              every day. If a plan is out of stock, the card says so. If we cannot
+              deliver, we tell you straight. That is the whole pitch.
+            </p>
+            <Link href="/about" className="pk3-text-link">
+              More about PrimeKeys <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+          <dl className="pk3-fact-list">
+            <div>
+              <dt>Delivery</dt>
+              <dd>On WhatsApp, usually within 5 minutes. Up to 24 hours at most. <Link href="/shipping">How delivery works</Link></dd>
+            </div>
+            <div>
+              <dt>Payment</dt>
+              <dd>UPI in India; PayPal or Wise worldwide. Prices in your currency.</dd>
+            </div>
+            <div>
+              <dt>If it stops working</dt>
+              <dd>We fix it and add back the days you lost. No refunds after delivery. <Link href="/refunds">Refund policy</Link></dd>
+            </div>
+            <div>
+              <dt>Support</dt>
+              <dd>10 AM–10 PM IST, every day. <a href={WA_LINK} target="_blank" rel="noreferrer">WhatsApp +91 81119 56481</a> · admin@primekeys.app</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* ── Guides ── */}
+      <section className="pk2-wrap pk3-section" aria-labelledby="guides-heading">
+        <div className="pk3-section-head">
+          <h2 id="guides-heading" className="pk3-h2">Before you buy</h2>
+          <Link href="/guides" className="pk3-text-link">
+            All guides <ArrowRight size={15} aria-hidden />
+          </Link>
+        </div>
+        <p className="pk3-guides-lede">
+          Whoever you buy from: ask if it is a shared profile or your own account,
+          ask what happens if the login stops working, and start with one month if
+          you are unsure. We wrote it all down.
+        </p>
+        <ul className="pk3-guide-list">
+          {GUIDES.map(g => (
+            <li key={g.href}>
+              <Link href={g.href}>
+                <span>{g.label}</span>
+                <ArrowRight size={16} aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── FAQ (matches FAQPage schema above) ── */}
+      <section className="pk2-wrap pk3-section pk3-faq-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="pk3-h2">Questions</h2>
+        <div className="pk2-faq">
+          {FAQS.map(f => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <div className="pk2-faq-body"><p>{f.a}</p></div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Final CTA ── */}
+      <section className="pk3-final">
+        <div className="pk2-wrap pk3-final-inner">
+          <h2 className="pk3-final-h">See the prices first.<br />Decide after.</h2>
+          <Link href="/store" className="pk2-btn pk2-btn-primary pk3-btn">
+            Browse subscriptions
+          </Link>
+          <a href={WA_LINK} target="_blank" rel="noreferrer" className="pk3-text-link">
+            Or ask on WhatsApp <ArrowRight size={15} aria-hidden />
+          </a>
+        </div>
+      </section>
+    </div>
   )
 }

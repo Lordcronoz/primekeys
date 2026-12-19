@@ -1,5 +1,5 @@
 /**
- * Client-side order creation — writes directly to Firestore using the client SDK.
+ * Client-side order creation, writes directly to Firestore using the client SDK.
  * This bypasses the Admin SDK entirely, which requires FIREBASE_SERVICE_ACCOUNT
  * that may not be configured on all deployments.
  */

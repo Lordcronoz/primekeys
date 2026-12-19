@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import crypto from 'crypto'
 import { adminAuth } from './firestore'
 
 const TEAM_ROLES: Record<string, string> = {
@@ -6,6 +7,10 @@ const TEAM_ROLES: Record<string, string> = {
   'nicholsonvargheese81939@gmail.com':  'cofounder',
   'devikaprasannan089@gmail.com':        'team',
   'shayanika7@gmail.com':                'marketing',
+}
+
+export function isTeamEmail(email?: string | null): boolean {
+  return !!email && email in TEAM_ROLES
 }
 
 export interface AuthContext {
@@ -26,7 +31,9 @@ export async function requireAuth(req: NextRequest): Promise<{ ctx: AuthContext;
       ctx: {
         uid:   decoded.uid,
         email: decoded.email,
-        role:  TEAM_ROLES[decoded.email || ''] || 'client',
+        // Team role requires a verified email, otherwise anyone could
+        // pre-register a team address with a password and inherit access.
+        role:  decoded.email_verified ? (TEAM_ROLES[decoded.email || ''] || 'client') : 'client',
       },
     }
   } catch {
@@ -49,8 +56,14 @@ export function requireFounder(ctx: AuthContext) {
 }
 
 export function requireAdmin(req: NextRequest) {
-  const secret = req.headers.get('x-admin-secret')
-  if (secret !== process.env.ADMIN_SECRET) {
+  const secret = req.headers.get('x-admin-secret') || ''
+  const expected = process.env.ADMIN_SECRET
+  if (!expected) {
+    return NextResponse.json({ message: 'Server not configured' }, { status: 500 })
+  }
+  const a = Buffer.from(secret, 'utf8')
+  const b = Buffer.from(expected, 'utf8')
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
     return NextResponse.json({ message: 'Admin access required' }, { status: 403 })
   }
   return null

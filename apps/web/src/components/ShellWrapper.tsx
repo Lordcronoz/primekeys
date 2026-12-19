@@ -3,7 +3,6 @@ import { usePathname } from 'next/navigation'
 import { Nav } from '@/components/Nav'
 import { MobileNav } from '@/components/mobile/MobileNav'
 import Footer from '@/components/Footer'
-import { PreloaderWrapper } from '@/components/PreloaderWrapper'
 import { useState, useEffect } from 'react'
 
 const NO_SHELL_ROUTES = ['/checkout']
@@ -23,14 +22,14 @@ export function ShellWrapper({ children }: { children: React.ReactNode }) {
   }, [])
 
   if (bare) {
-    return <main>{children}</main>
+    return <main style={{ background: 'var(--pk-paper)', color: 'var(--pk-ink)', minHeight: '100vh' }}>{children}</main>
   }
 
   return (
-    <PreloaderWrapper>
+    <>
       {isMobile ? <MobileNav /> : <Nav />}
-      <main className="pt-[48px]">{children}</main>
+      <main className="pt-[60px]" style={{ background: 'var(--pk-paper)', color: 'var(--pk-ink)' }}>{children}</main>
       <Footer />
-    </PreloaderWrapper>
+    </>
   )
 }

@@ -138,35 +138,37 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
     <div ref={dropRef} style={{ position: 'relative' }}>
       <div style={{
         display: 'flex', alignItems: 'center',
-        background: 'rgba(255,255,255,0.04)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        borderRadius: 10, overflow: 'hidden',
+        background: 'var(--pk-card)',
+        border: '1px solid var(--pk-line)',
+        borderRadius: 12, overflow: 'hidden',
         transition: 'border-color 0.15s',
       }}
-        onFocusCapture={e => (e.currentTarget.style.borderColor = 'rgba(212,175,55,0.5)')}
+        onFocusCapture={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
         onBlurCapture={e => {
           if (!dropRef.current?.contains(e.relatedTarget as Node))
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'
+            e.currentTarget.style.borderColor = 'var(--pk-line)'
         }}
       >
         {/* Flag + dial code trigger */}
         <button
           type="button"
+          aria-label="Select country code"
+          aria-expanded={open}
           onClick={() => setOpen(o => !o)}
           style={{
             display: 'flex', alignItems: 'center', gap: 6,
-            padding: '0 10px 0 12px', height: 42, flexShrink: 0,
-            background: 'rgba(255,255,255,0.04)',
-            borderRight: '1px solid rgba(255,255,255,0.08)',
+            padding: '0 10px 0 12px', height: 48, minWidth: 44, flexShrink: 0,
+            background: 'transparent',
+            borderRight: '1px solid var(--pk-line)',
             border: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
           }}
         >
           <span style={{ fontSize: 18, lineHeight: 1 }}>{country.flag}</span>
-          <span style={{ fontSize: 13, fontWeight: 600, color: '#D4AF37', letterSpacing: '0.02em' }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--pk-gold-dark)', letterSpacing: '0.02em' }}>
             {country.dial}
           </span>
           {/* chevron */}
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2.5">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--pk-ink-3)" strokeWidth="2.5">
             <path d={open ? 'M18 15l-6-6-6 6' : 'M6 9l6 6 6-6'} strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
@@ -180,9 +182,9 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
           value={number}
           onChange={e => setNumber(e.target.value.replace(/[^\d\s\-]/g, ''))}
           style={{
-            flex: 1, height: 42, padding: '0 14px',
+            flex: 1, height: 48, padding: '0 14px',
             background: 'transparent', border: 'none', outline: 'none',
-            color: '#f5f5f7', fontSize: 14, fontFamily: 'inherit',
+            color: 'var(--pk-ink)', fontSize: 15, fontFamily: 'inherit',
           }}
         />
       </div>
@@ -191,29 +193,29 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
       {open && (
         <div style={{
           position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, zIndex: 999,
-          background: 'rgba(18,18,20,0.98)',
-          border: '1px solid rgba(255,255,255,0.1)',
+          background: 'var(--pk-card)',
+          border: '1px solid var(--pk-line)',
           borderRadius: 12,
-          backdropFilter: 'blur(16px)',
-          boxShadow: '0 16px 48px rgba(0,0,0,0.6)',
+          boxShadow: '0 12px 32px rgba(23,21,18,0.12)',
           overflow: 'hidden',
           maxHeight: 280,
           display: 'flex', flexDirection: 'column',
         }}>
           {/* Search */}
-          <div style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255,255,255,0.07)', flexShrink: 0 }}>
+          <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--pk-line)', flexShrink: 0 }}>
             <input
               ref={searchRef}
               type="text"
               placeholder="Search country or code..."
+              aria-label="Search country or code"
               value={search}
               onChange={e => setSearch(e.target.value)}
               style={{
-                width: '100%', height: 34, padding: '0 10px',
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: 7, outline: 'none',
-                color: '#f5f5f7', fontSize: 13, fontFamily: 'inherit',
+                width: '100%', height: 44, padding: '0 10px',
+                background: 'var(--pk-card)',
+                border: '1px solid var(--pk-line)',
+                borderRadius: 12, outline: 'none',
+                color: 'var(--pk-ink)', fontSize: 14, fontFamily: 'inherit',
                 boxSizing: 'border-box',
               }}
             />
@@ -222,7 +224,7 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
           {/* List */}
           <div style={{ overflowY: 'auto', flex: 1 }}>
             {filtered.length === 0 ? (
-              <p style={{ padding: '14px 14px', fontSize: 13, color: '#555', textAlign: 'center' }}>
+              <p style={{ padding: '14px 14px', fontSize: 13, color: 'var(--pk-ink-2)', textAlign: 'center' }}>
                 No results
               </p>
             ) : filtered.map(c => (
@@ -232,18 +234,18 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
                 onClick={() => selectCountry(c)}
                 style={{
                   width: '100%', display: 'flex', alignItems: 'center', gap: 10,
-                  padding: '9px 14px', border: 'none', cursor: 'pointer',
-                  background: country.code === c.code ? 'rgba(212,175,55,0.08)' : 'transparent',
+                  padding: '12px 14px', minHeight: 44, border: 'none', cursor: 'pointer',
+                  background: country.code === c.code ? 'var(--pk-paper-2)' : 'transparent',
                   textAlign: 'left', transition: 'background 0.1s',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,0.05)')}
-                onMouseLeave={e => (e.currentTarget.style.background = country.code === c.code ? 'rgba(212,175,55,0.08)' : 'transparent')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--pk-paper-2)')}
+                onMouseLeave={e => (e.currentTarget.style.background = country.code === c.code ? 'var(--pk-paper-2)' : 'transparent')}
               >
                 <span style={{ fontSize: 18, flexShrink: 0 }}>{c.flag}</span>
-                <span style={{ fontSize: 13, color: '#f5f5f7', flex: 1 }}>{c.name}</span>
-                <span style={{ fontSize: 12, color: '#D4AF37', fontWeight: 600, flexShrink: 0 }}>{c.dial}</span>
+                <span style={{ fontSize: 13, color: 'var(--pk-ink)', flex: 1 }}>{c.name}</span>
+                <span style={{ fontSize: 12, color: 'var(--pk-gold-dark)', fontWeight: 600, flexShrink: 0 }}>{c.dial}</span>
                 {country.code === c.code && (
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" strokeWidth="2.5">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--pk-gold-dark)" strokeWidth="2.5">
                     <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 )}

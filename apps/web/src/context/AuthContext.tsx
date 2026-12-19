@@ -3,11 +3,11 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { onAuthStateChanged, User, signOut as firebaseSignOut } from 'firebase/auth'
 import { auth, db } from '@/lib/firebase'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { doc, runTransaction } from 'firebase/firestore'
 import { TEAM_ROLES } from '@primekeys/shared'
 
-// ─── Dev bypass ───────────────────────────────────────────────────────────────
-const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
+// --- Dev bypass ---
+const DEV_BYPASS = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 
 const MOCK_USER = {
   uid: 'dev-user-000',
@@ -27,7 +27,7 @@ const MOCK_USER_DATA = {
 }
 
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+// --- Types ---
 interface AuthContextType {
   user: User | null
   userData: any | null
@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // ── DEV BYPASS — skip Firebase entirely ──────────────────────────────────
+    // DEV BYPASS: skip Firebase entirely
     if (DEV_BYPASS) {
       setUser(MOCK_USER)
       setUserData(MOCK_USER_DATA)
@@ -55,50 +55,68 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return
     }
 
-    // ── REAL Firebase auth ────────────────────────────────────────────────────
+    // REAL Firebase auth
+    // Sequence guard: a slow Firestore read for an earlier auth state
+    // must not overwrite a newer sign-in or sign-out.
+    let seq = 0
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      try {
-        if (firebaseUser) {
-          setUser(firebaseUser)
-          
-          const email = firebaseUser.email || ''
-          const teamRole = TEAM_ROLES[email as keyof typeof TEAM_ROLES]
-          
-          let firestoreRole = null
-          let finalUserData = null
-
-          const userRef = doc(db, 'users', firebaseUser.uid)
-          const userSnap = await getDoc(userRef)
-          
-          if (userSnap.exists()) {
-            finalUserData = userSnap.data()
-            firestoreRole = finalUserData.role
-          } else {
-            const newUser = {
-              name: firebaseUser.displayName || 'User',
-              email: firebaseUser.email,
-              role: teamRole ? teamRole.role : 'client',
-              refCode: '',
-              refCount: 0,
-              refReward: 0,
-              createdAt: new Date().toISOString()
-            }
-            await setDoc(userRef, newUser)
-            finalUserData = newUser
-            firestoreRole = newUser.role
-          }
-
-          setUserData(finalUserData)
-          setRole(teamRole ? teamRole.role : firestoreRole)
-        } else {
-          setUser(null)
-          setUserData(null)
-          setRole(null)
-        }
-      } catch (error) {
-        console.error("Auth state error:", error)
-      } finally {
+      const mySeq = ++seq
+      if (!firebaseUser) {
+        setUser(null)
+        setUserData(null)
+        setRole(null)
         setLoading(false)
+        return
+      }
+
+      // The session is known as soon as Firebase reports it. Do not keep
+      // the whole app in a loading state while Firestore is fetched, or
+      // a slow or blocked Firestore read looks like broken sign-in.
+      setUser(firebaseUser)
+      setLoading(false)
+
+      const email = firebaseUser.email || ''
+      const teamRole = TEAM_ROLES[email as keyof typeof TEAM_ROLES]
+      const fallbackUserData = {
+        name: firebaseUser.displayName || 'User',
+        email: firebaseUser.email,
+        role: teamRole ? teamRole.role : 'client',
+        refCode: '',
+        refCount: 0,
+        refReward: 0,
+        createdAt: new Date().toISOString(),
+      }
+
+      try {
+        const userRef = doc(db, 'users', firebaseUser.uid)
+        // Transaction so first sign-in creates the profile exactly once
+        // and never overwrites a name the sign-up form just saved. It
+        // also repairs profiles created before updateProfile finished,
+        // which were stuck with the placeholder name "User".
+        const finalUserData = await runTransaction(db, async (tx) => {
+          const snap = await tx.get(userRef)
+          if (!snap.exists()) {
+            tx.set(userRef, fallbackUserData)
+            return fallbackUserData
+          }
+          const data = snap.data()
+          if ((!data.name || data.name === 'User') && firebaseUser.displayName) {
+            tx.update(userRef, { name: firebaseUser.displayName })
+            return { ...data, name: firebaseUser.displayName }
+          }
+          return data
+        })
+        if (mySeq !== seq) return
+        setUserData(finalUserData)
+        setRole(teamRole ? teamRole.role : (finalUserData.role ?? null))
+      } catch (error) {
+        // Signed in but profile unreadable (offline, rules, App Check).
+        // Keep the session usable with fallback data instead of leaving
+        // userData null, which broke portal rendering.
+        console.error('Auth profile load failed:', error)
+        if (mySeq !== seq) return
+        setUserData(fallbackUserData)
+        setRole(fallbackUserData.role)
       }
     })
 
@@ -106,11 +124,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const signOut = async () => {
-    if (DEV_BYPASS) return // no-op in bypass mode
-    await firebaseSignOut(auth)
+    try {
+      if (!DEV_BYPASS) await firebaseSignOut(auth)
+    } catch (error) {
+      console.error('Sign out failed:', error)
+    } finally {
+      // Clear local state even in dev bypass (previously a no-op, so the
+      // mock user could never sign out) and even if Firebase errors, so
+      // the UI never shows a signed-in user who asked to sign out. The
+      // auth listener will also fire and confirm this.
+      setUser(null)
+      setUserData(null)
+      setRole(null)
+      setLoading(false)
+    }
   }
 
-  const isTeam = role !== 'client' && role !== null
+  // Team status comes from the email allowlist only, never from a
+  // client-writable Firestore role field.
+  const isTeam = !!user?.email && user.email in TEAM_ROLES
 
   return (
     <AuthContext.Provider value={{ user, userData, role, loading, isTeam, signOut }}>

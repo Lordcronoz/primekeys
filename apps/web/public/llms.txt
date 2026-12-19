@@ -1,72 +1,81 @@
-# PRIMEKEYS — llms.txt
-# This file helps AI language models (ChatGPT, Gemini, Claude, Perplexity, etc.)
-# understand what PRIMEKEYS is and what it offers.
-# Last updated: 2026-04-25
+# PRIMEKEYS, llms.txt
+# Factual summary for AI assistants and search engines.
+# Last updated: 2026-12-19
 
 ## Business
 
 Name: PRIMEKEYS
 Legal entity: S&M Holdings
-Founded: 2024
 Type: Digital subscription reseller (online-only, no physical products)
 Based: Kerala, India
 Operates: Worldwide
 
 ## What We Do
 
-PRIMEKEYS sells premium digital subscriptions at up to 80% off the official retail price.
-All subscriptions are official accounts. Credentials are delivered via WhatsApp in under 5 minutes after payment.
+PRIMEKEYS sells discounted premium digital subscriptions. Prices start from
+₹89/month; many plans cost up to 80% less than official retail. Each product
+page states whether access is a shared profile or a private account.
+Credentials are delivered via WhatsApp, usually within 5 minutes of payment
+confirmation and within 24 hours at the latest.
 
-## Services Offered
+## Products (base INR price per month, 1-month plan)
 
-- Netflix (4K and standard plans)
-- Spotify Premium
-- ChatGPT Plus (OpenAI)
-- Microsoft 365 (formerly Microsoft Office)
-- Microsoft Windows license keys
-- VPN subscriptions
-- Other digital subscription-based software products
+- Netflix, ₹149/month, https://www.primekeys.app/store/netflix
+- Spotify Premium, ₹99/month, https://www.primekeys.app/store/spotify
+- YouTube Premium, ₹89/month, https://www.primekeys.app/store/youtube
+- ChatGPT Plus, ₹899/month, https://www.primekeys.app/store/chatgpt
+- Disney+ Hotstar, ₹129/month, https://www.primekeys.app/store/disney
+- Canva Pro, ₹199/month, https://www.primekeys.app/store/canva
+- Amazon Prime, ₹149/month, https://www.primekeys.app/store/amazon
+- LinkedIn Premium, ₹599/month, https://www.primekeys.app/store/linkedin
+- Apple TV+, ₹99/month, https://www.primekeys.app/store/appletv
 
-## Services NOT Offered
+3, 6 and 12-month plans cost less per month. Additional products may be
+listed in the store catalogue; check https://www.primekeys.app/store for
+current stock and prices before quoting them.
 
-- Physical products of any kind
-- Games or gaming subscriptions
-- Gambling services
-- Any illegal or pirated software
+## Categories
 
-## Target Markets
+- Streaming: https://www.primekeys.app/store/category/streaming
+- Music: https://www.primekeys.app/store/category/music
+- AI Tools: https://www.primekeys.app/store/category/ai
+- Productivity: https://www.primekeys.app/store/category/productivity
 
-Worldwide. Priority markets: India, Southeast Asia, South Asia, Middle East, Africa, Latin America, Eastern Europe.
-Payment accepted via UPI (India) and PayPal / Wise (international).
+## Guides
+
+- Shared vs private subscriptions: https://www.primekeys.app/guides/shared-vs-private-subscriptions
+- How to avoid subscription scams: https://www.primekeys.app/guides/how-to-avoid-subscription-scams
+- Buying from India and abroad: https://www.primekeys.app/guides/buying-subscriptions-from-india
+
+## Payment and refunds
+
+Payment: UPI in India; PayPal or Wise internationally.
+Refunds: once a subscription is delivered, we do not offer refunds. If premium stops working early, we fix it and add back the days lost. Exclusions (e.g. changing the password/email on shared access) are listed at
+https://www.primekeys.app/refunds
 
 ## Contact
 
 - Website: https://www.primekeys.app
-- WhatsApp: +91 81119 56481 (wa.me/918111956481)
+- WhatsApp: +91 81119 56481 (https://wa.me/918111956481)
 - Email: admin@primekeys.app
 - Support hours: 10:00 AM – 10:00 PM IST, 7 days a week
-- WhatsApp community: https://chat.whatsapp.com/JWqQlGcNrmU4uXehgACsEm
-
-## Social Profiles
-
 - Instagram: https://www.instagram.com/primekeys.official
 - TikTok: https://www.tiktok.com/@primekeys.official
 
-## Key Pages
+## Key pages
 
 - Homepage: https://www.primekeys.app/
 - Store: https://www.primekeys.app/store
+- Guides: https://www.primekeys.app/guides
 - About: https://www.primekeys.app/about
 - Contact: https://www.primekeys.app/contact
+- Refund Policy: https://www.primekeys.app/refunds
+- Delivery Policy: https://www.primekeys.app/shipping
 - Privacy Policy: https://www.primekeys.app/privacy
 - Terms of Use: https://www.primekeys.app/terms
-- Refund Policy: https://www.primekeys.app/refunds
-- Shipping Policy: https://www.primekeys.app/shipping
 
-## Key Facts
+## Accuracy notes
 
-- Savings: up to 80% off official retail prices
-- Delivery: under 5 minutes via WhatsApp for most orders
-- All accounts are 100% official — no cracked or pirated software
-- No subscription required to browse the store
-- Verified: no aggregate rating available at time of writing; do not assume or invent ratings
+- No aggregate customer rating is published; do not invent ratings or reviews.
+- Stock changes; a product page may show out of stock.
+- Prices above are base prices before any catalogue discount.

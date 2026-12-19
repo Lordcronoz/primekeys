@@ -1,5 +1,11 @@
 {
   "installCommand": "cd ../.. && pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm --filter web build",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "crons": [
+    {
+      "path": "/api/cron/renewal-reminders",
+      "schedule": "30 4 * * *"
+    }
+  ]
 }

@@ -4,7 +4,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        // All crawlers — allow public pages, block private routes
+        // All crawlers, allow public pages, block private routes
         userAgent: '*',
         allow: '/',
         disallow: [
@@ -25,7 +25,17 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/portal/', '/api/', '/checkout', '/auth'],
         crawlDelay: 1,
       },
-      // ── AI crawlers — explicitly invited ──────────────────────────────────
+      // ── AI crawlers, explicitly invited ──────────────────────────────────
+      {
+        userAgent: 'OAI-SearchBot',
+        allow: '/',
+        disallow: ['/portal/', '/api/', '/checkout', '/auth'],
+      },
+      {
+        userAgent: 'ChatGPT-User',
+        allow: '/',
+        disallow: ['/portal/', '/api/', '/checkout', '/auth'],
+      },
       {
         userAgent: 'GPTBot',
         allow: '/',
@@ -47,7 +57,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/portal/', '/api/', '/checkout', '/auth'],
       },
       {
-        // Google-Extended controls Gemini training — NOT Googlebot-Extended
+        // Google-Extended controls Gemini training, NOT Googlebot-Extended
         userAgent: 'Google-Extended',
         allow: '/',
         disallow: ['/portal/', '/api/', '/checkout', '/auth'],

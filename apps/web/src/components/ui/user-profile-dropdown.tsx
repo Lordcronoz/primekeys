@@ -1,10 +1,7 @@
 "use client";
 
 import * as React from 'react';
-import { MessageSquare, Settings, User, LogOut, ChevronRight, Crown, type LucideIcon } from 'lucide-react';
-import { AnimatePresence, motion, Variants } from 'framer-motion';
-import { cn } from '@/lib/utils';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { MessageSquare, Settings, User, LogOut, ChevronRight, type LucideIcon } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,13 +36,8 @@ interface UserProfileDropdownProps {
   onSignOut?: () => void;
 }
 
-const TIER_COLORS: Record<string, { color: string; glow: string; bg: string; border: string }> = {
-  Bronze:   { color: '#cd7f32', glow: 'rgba(205,127,50,0.2)',   bg: 'rgba(205,127,50,0.07)',  border: 'rgba(205,127,50,0.3)'  },
-  Silver:   { color: '#c0c0c0', glow: 'rgba(192,192,192,0.2)', bg: 'rgba(192,192,192,0.07)', border: 'rgba(192,192,192,0.3)' },
-  Gold:     { color: '#D4AF37', glow: 'rgba(212,175,55,0.2)',  bg: 'rgba(212,175,55,0.07)',  border: 'rgba(212,175,55,0.3)'  },
-  Platinum: { color: '#e5e4e2', glow: 'rgba(229,228,226,0.2)', bg: 'rgba(229,228,226,0.07)', border: 'rgba(229,228,226,0.3)' },
-}
-
+// Calm account menu: white panel, thin dividers, ink text, gold-dark
+// accent only. Tier is stated in words (see DESIGN.md).
 export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
   user,
   actions,
@@ -54,355 +46,194 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
 }) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const tier = user.tier || 'Bronze';
-  const t = TIER_COLORS[tier] || TIER_COLORS.Bronze;
 
-const defaultActions: ActionItem[] = actions || [
-  { icon: MessageSquare, label: 'Support', onClick: () => window.open('https://wa.me/918111956481', '_blank') },
-  { icon: Settings,      label: 'Settings', onClick: () => window.location.href = '/portal?tab=settings' },
-  { icon: User,          label: 'Profile',  onClick: () => window.location.href = '/portal?tab=profile'  },
-]
+  const defaultActions: ActionItem[] = actions || [
+    { icon: MessageSquare, label: 'Support', onClick: () => window.open('https://wa.me/918111956481', '_blank') },
+    { icon: Settings,      label: 'Settings', onClick: () => window.location.href = '/portal?tab=settings' },
+    { icon: User,          label: 'Profile',  onClick: () => window.location.href = '/portal?tab=profile'  },
+  ];
 
-const defaultMenuItems: MenuItem[] = menuItems || [
-  { icon: User,     label: 'Account Settings', hasArrow: true, onClick: () => window.location.href = '/portal?tab=settings' },
-  { icon: Settings, label: 'Preferences',       hasArrow: true, onClick: () => window.location.href = '/portal?tab=preferences' },
-  { icon: LogOut,   label: 'Sign Out', isDestructive: true, onClick: onSignOut },
-]
-  const dropdownVariants: Variants = {
-    hidden: {
-      opacity: 0,
-      scale: 0.94,
-      y: -12,
-      filter: 'blur(8px)',
-    },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      y: 0,
-      filter: 'blur(0px)',
-      transition: {
-        type: 'spring',
-        damping: 28,
-        stiffness: 380,
-        staggerChildren: 0.05,
-        delayChildren: 0.05,
-      },
-    },
-    exit: {
-      opacity: 0,
-      scale: 0.95,
-      y: -8,
-      filter: 'blur(6px)',
-      transition: {
-        duration: 0.16,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
-  const rowVariants: Variants = {
-    hidden:  { opacity: 0, y: 8  },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.22 } },
-  };
+  const defaultMenuItems: MenuItem[] = menuItems || [
+    { icon: User,     label: 'Account Settings', hasArrow: true, onClick: () => window.location.href = '/portal?tab=settings' },
+    { icon: Settings, label: 'Preferences',       hasArrow: true, onClick: () => window.location.href = '/portal?tab=preferences' },
+    { icon: LogOut,   label: 'Sign Out', isDestructive: true, onClick: onSignOut },
+  ];
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-
-      {/* ── Avatar trigger ── */}
       <DropdownMenuTrigger asChild>
         <button
-          className="relative outline-none flex-shrink-0"
+          type="button"
+          aria-label={`Account menu for ${user.name}`}
           style={{
-            width: 36,
-            height: 36,
+            width: 44,
+            height: 44,
             borderRadius: '50%',
-            background: isOpen ? t.bg : 'rgba(212,175,55,0.06)',
-            border: `1.5px solid ${isOpen ? t.color : 'rgba(212,175,55,0.22)'}`,
-            boxShadow: isOpen
-              ? `0 0 0 3px ${t.glow}, 0 0 16px ${t.glow}`
-              : 'none',
-            transition: 'all 0.25s cubic-bezier(0.22,1,0.36,1)',
+            background: 'var(--pk-paper-2)',
+            border: `1px solid ${isOpen ? 'var(--pk-gold-dark)' : 'var(--pk-line)'}`,
             display: 'grid',
             placeItems: 'center',
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+            flexShrink: 0,
           }}
         >
-          <span
-            className="text-xs font-bold"
-            style={{ color: t.color }}
-          >
+          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--pk-ink)' }}>
             {user.name.charAt(0)}
           </span>
-
-          {/* Green live dot */}
-          <span
-            style={{
-              position: 'absolute',
-              bottom: 1,
-              right: 1,
-              width: 8,
-              height: 8,
-              borderRadius: '50%',
-              background: '#2dcc6e',
-              border: '1.5px solid #000',
-              boxShadow: '0 0 6px rgba(45,204,110,0.7)',
-            }}
-          />
         </button>
       </DropdownMenuTrigger>
 
-      {/* ── Panel ── */}
-      <AnimatePresence>
-        {isOpen && (
-          <DropdownMenuContent
-            asChild
-            forceMount
-            align="end"
-            sideOffset={9}
-            collisionPadding={{ top: 60, right: 12 }}
-            className="p-0 border-0 bg-transparent shadow-none"
-            style={{ width: 280, zIndex: 9999 }}
+      {isOpen && (
+        <DropdownMenuContent
+          asChild
+          forceMount
+          align="end"
+          sideOffset={9}
+          collisionPadding={{ top: 60, right: 12 }}
+          className="p-0 border-0 bg-transparent shadow-none"
+          style={{ width: 280, zIndex: 9999 }}
+        >
+          <div
+            style={{
+              width: 280,
+              borderRadius: 16,
+              overflow: 'hidden',
+              background: 'var(--pk-card)',
+              border: '1px solid var(--pk-line)',
+              boxShadow: '0 16px 40px rgba(60,48,20,0.14)',
+            }}
           >
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              variants={dropdownVariants}
+            {/* Header */}
+            <div
               style={{
-                width: 280,
-                borderRadius: 18,
-                overflow: 'hidden',
-                background: 'rgba(10,10,12,0.75)',
-                backdropFilter: 'blur(60px) saturate(180%) brightness(1.1)',
-                WebkitBackdropFilter: 'blur(60px) saturate(180%) brightness(1.1)',
-                border: '1px solid rgba(255,255,255,0.09)',
-                boxShadow: `
-                  0 0 0 0.5px rgba(255,255,255,0.04) inset,
-                  0 24px 64px rgba(0,0,0,0.85),
-                  0 8px 24px rgba(0,0,0,0.6),
-                  0 0 0 1px rgba(0,0,0,0.5),
-                  0 0 60px ${t.glow}
-                `,
+                padding: '20px',
+                borderBottom: '1px solid var(--pk-line)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 14,
               }}
             >
-
-              {/* ── Header ── */}
-              <motion.div
-                variants={rowVariants}
+              <div
+                aria-hidden="true"
                 style={{
-                  padding: '20px 20px 16px',
-                  borderBottom: '1px solid rgba(255,255,255,0.06)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 14,
+                  width: 44,
+                  height: 44,
+                  borderRadius: '50%',
+                  background: 'var(--pk-paper-2)',
+                  border: '1px solid var(--pk-line)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  flexShrink: 0,
                 }}
               >
-                {/* Avatar square */}
-                <div
+                <span style={{ fontSize: 17, fontWeight: 700, color: 'var(--pk-gold-dark)' }}>
+                  {user.name.charAt(0)}
+                </span>
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <p style={{
+                  fontSize: 15,
+                  fontWeight: 700,
+                  color: 'var(--pk-ink)',
+                  letterSpacing: '-0.015em',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  margin: 0,
+                }}>
+                  {user.name}
+                </p>
+                <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '2px 0 0' }}>
+                  {user.handle} · <span style={{ color: 'var(--pk-gold-dark)', fontWeight: 600 }}>{tier}</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Quick actions */}
+            <div
+              style={{
+                padding: '14px',
+                borderBottom: '1px solid var(--pk-line)',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, 1fr)',
+                gap: 8,
+              }}
+            >
+              {defaultActions.map((action) => (
+                <button
+                  key={action.label}
+                  type="button"
+                  onClick={action.onClick}
                   style={{
-                    width: 44,
-                    height: 44,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 6,
+                    minHeight: 56,
+                    padding: '10px 6px',
                     borderRadius: 12,
-                    background: t.bg,
-                    border: `1px solid ${t.border}`,
-                    boxShadow: `0 0 20px ${t.glow}`,
-                    display: 'grid',
-                    placeItems: 'center',
-                    flexShrink: 0,
+                    background: 'var(--pk-card)',
+                    border: '1px solid var(--pk-line)',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.background = 'var(--pk-paper-2)' }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'var(--pk-card)' }}
+                >
+                  <action.icon size={16} color="var(--pk-ink-2)" />
+                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--pk-ink)' }}>
+                    {action.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Menu items */}
+            <div style={{ padding: '8px' }}>
+              {defaultMenuItems.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={item.onClick}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    minHeight: 48,
+                    padding: '10px 12px',
+                    borderRadius: 10,
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.background = item.isDestructive ? 'var(--pk-red-bg)' : 'var(--pk-paper-2)'
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.background = 'transparent'
                   }}
                 >
-                  <span style={{ fontSize: 18, fontWeight: 700, color: t.color }}>
-                    {user.name.charAt(0)}
-                  </span>
-                </div>
-
-                {/* Name block */}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <item.icon size={16} color={item.isDestructive ? 'var(--pk-red)' : 'var(--pk-ink-2)'} />
                     <span style={{
                       fontSize: 14,
-                      fontWeight: 600,
-                      color: '#f0f0f0',
-                      letterSpacing: '-0.015em',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
+                      fontWeight: 500,
+                      color: item.isDestructive ? 'var(--pk-red)' : 'var(--pk-ink)',
                     }}>
-                      {user.name}
+                      {item.label}
                     </span>
-                    {/* Tier pill */}
-                    <span style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 3,
-                      fontSize: 9,
-                      fontWeight: 700,
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
-                      padding: '2px 7px',
-                      borderRadius: 999,
-                      background: t.bg,
-                      color: t.color,
-                      border: `0.5px solid ${t.border}`,
-                      flexShrink: 0,
-                    }}>
-                      <Crown size={7} />
-                      {tier}
-                    </span>
-                  </div>
-                  <span style={{
-                    fontSize: 12,
-                    color: 'rgba(255,255,255,0.28)',
-                    letterSpacing: '-0.01em',
-                  }}>
-                    {user.handle}
                   </span>
-                </div>
-              </motion.div>
-
-              {/* ── Quick actions ── */}
-              <motion.div
-                variants={rowVariants}
-                style={{
-                  padding: '14px 14px',
-                  borderBottom: '1px solid rgba(255,255,255,0.06)',
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  gap: 8,
-                }}
-              >
-                {defaultActions.map((action) => (
-                  <button
-                    key={action.label}
-                    onClick={action.onClick}
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 7,
-                      padding: '14px 8px',
-                      borderRadius: 14,
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease',
-                    }}
-                    onMouseEnter={e => {
-                      const el = e.currentTarget
-                      el.style.background = 'rgba(212,175,55,0.09)'
-                      el.style.borderColor = 'rgba(212,175,55,0.25)'
-                    }}
-                    onMouseLeave={e => {
-                      const el = e.currentTarget
-                      el.style.background = 'rgba(255,255,255,0.03)'
-                      el.style.borderColor = 'rgba(255,255,255,0.07)'
-                    }}
-                  >
-                    <div style={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: 10,
-                      background: 'rgba(212,175,55,0.08)',
-                      border: '1px solid rgba(212,175,55,0.15)',
-                      display: 'grid',
-                      placeItems: 'center',
-                    }}>
-                      <action.icon size={14} color="rgba(212,175,55,0.85)" />
-                    </div>
-                    <span style={{
-                      fontSize: 9,
-                      fontWeight: 700,
-                      letterSpacing: '0.09em',
-                      textTransform: 'uppercase',
-                      color: 'rgba(255,255,255,0.4)',
-                    }}>
-                      {action.label}
-                    </span>
-                  </button>
-                ))}
-              </motion.div>
-
-              {/* ── Menu items ── */}
-              <motion.div
-                variants={rowVariants}
-                style={{ padding: '8px 8px' }}
-              >
-                {defaultMenuItems.map((item, i) => (
-                  <button
-                    key={item.label}
-                    onClick={item.onClick}
-                    style={{
-                      width: '100%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '10px 12px',
-                      borderRadius: 12,
-                      background: 'transparent',
-                      border: 'none',
-                      cursor: 'pointer',
-                      marginBottom: i < defaultMenuItems.length - 1 ? 2 : 0,
-                      transition: 'background 0.15s ease',
-                    }}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.background = item.isDestructive
-                        ? 'rgba(255,68,68,0.08)'
-                        : 'rgba(255,255,255,0.05)'
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.background = 'transparent'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      {/* Icon box */}
-                      <div style={{
-                        width: 30,
-                        height: 30,
-                        borderRadius: 9,
-                        background: item.isDestructive
-                          ? 'rgba(255,68,68,0.1)'
-                          : 'rgba(212,175,55,0.08)',
-                        border: `1px solid ${item.isDestructive
-                          ? 'rgba(255,68,68,0.2)'
-                          : 'rgba(212,175,55,0.15)'}`,
-                        display: 'grid',
-                        placeItems: 'center',
-                        flexShrink: 0,
-                      }}>
-                        <item.icon
-                          size={13}
-                          color={item.isDestructive ? '#ff5555' : '#D4AF37'}
-                        />
-                      </div>
-                      <span style={{
-                        fontSize: 13,
-                        fontWeight: 500,
-                        letterSpacing: '-0.01em',
-                        color: item.isDestructive
-                          ? '#ff6b6b'
-                          : 'rgba(255,255,255,0.75)',
-                      }}>
-                        {item.label}
-                      </span>
-                    </div>
-                    {item.hasArrow && (
-                      <ChevronRight size={13} color="rgba(255,255,255,0.15)" />
-                    )}
-                  </button>
-                ))}
-              </motion.div>
-
-              {/* ── Gold accent line ── */}
-              <div style={{
-                height: 1,
-                margin: '4px 16px 12px',
-                borderRadius: 999,
-                background: `linear-gradient(90deg, transparent, ${t.color}44, transparent)`,
-              }} />
-
-            </motion.div>
-          </DropdownMenuContent>
-        )}
-      </AnimatePresence>
+                  {item.hasArrow && <ChevronRight size={14} color="var(--pk-ink-3)" />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </DropdownMenuContent>
+      )}
     </DropdownMenu>
   );
 };

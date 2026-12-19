@@ -204,5 +204,5 @@ export const TEAM_ROLES: Record<string, {
 export const WA_NUMBER  = '918111956481'
 export const UPI_ID     = 'paytm.slfsmng@pty'
 export const WISE_LINK  = 'https://wise.com/pay/business/aaronjoythomas?utm_source=quick_pay'
-export const INSTAGRAM  = 'https://instagram.com/primekeys_offical'
-export const SITE_URL   = 'https://primekeys.app'
+export const INSTAGRAM  = 'https://instagram.com/primekeys.official'
+export const SITE_URL   = 'https://www.primekeys.app'

@@ -26,7 +26,7 @@ const webPageSchema = {
   '@type': 'AboutPage',
   '@id': `${BASE_URL}/about#webpage`,
   url: `${BASE_URL}/about`,
-  name: 'About PRIMEKEYS — Who We Are & What We Do',
+  name: 'About PRIMEKEYS, Who We Are & What We Do',
   isPartOf: { '@id': `${BASE_URL}/#website` },
   about: { '@id': `${BASE_URL}/#business` },
   inLanguage: 'en',

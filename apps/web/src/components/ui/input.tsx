@@ -6,12 +6,12 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
     return (
       <input
         type={type}
-        className={cn("flex h-10 w-full rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:border-[#D4AF37]/50 focus:ring-2 focus:ring-[#D4AF37]/10 disabled:cursor-not-allowed disabled:opacity-50", className)}
+        className={cn("flex h-11 w-full rounded-xl border border-[var(--pk-line-strong)] bg-[var(--pk-card)] px-3 py-2 text-sm text-[var(--pk-ink)] placeholder:text-[var(--pk-ink-3)] outline-none transition-colors focus:border-[var(--pk-gold-dark)] focus:ring-2 focus:ring-[var(--pk-gold-dark)]/20 disabled:cursor-not-allowed disabled:opacity-50", className)}
         style={{
-          background: 'rgba(255,255,255,0.04)',
-          border: '1px solid rgba(255,255,255,0.09)',
+          background: 'var(--pk-card)',
+          border: '1px solid var(--pk-line-strong)',
           borderRadius: 10,
-          color: '#f5f5f7',
+          color: 'var(--pk-ink)',
           fontSize: 14,
           height: 44,
           padding: '0 14px',
@@ -22,8 +22,8 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
           fontFamily: 'inherit',
           ...style,
         }}
-        onFocus={e => (e.currentTarget.style.borderColor = 'rgba(212,175,55,0.5)')}
-        onBlur={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.09)')}
+        onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
+        onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line-strong)')}
         ref={ref}
         {...props}
       />

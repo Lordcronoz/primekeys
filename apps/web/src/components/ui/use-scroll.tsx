@@ -6,7 +6,7 @@ export function useScroll(threshold: number) {
   const rafRef = React.useRef<number | null>(null);
 
   const onScroll = React.useCallback(() => {
-    // Throttle via rAF — only one React state update per paint frame
+    // Throttle via rAF, only one React state update per paint frame
     if (rafRef.current !== null) return;
     rafRef.current = requestAnimationFrame(() => {
       setScrolled(window.scrollY > threshold);
