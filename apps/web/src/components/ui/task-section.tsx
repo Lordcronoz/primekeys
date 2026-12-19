@@ -61,7 +61,7 @@ function TaskCard({ task, currentEmail, onStatusChange }: { task: Task; currentE
      
       style={{
         background: 'var(--pk-card)',
-        border: `1px solid ${overdue ? '#f0c4c0' : 'var(--pk-line)'}`,
+        border: `1px solid ${overdue ? 'var(--pk-red-line)' : 'var(--pk-line)'}`,
         borderRadius: 12, padding: '12px 14px',
       }}
     >
@@ -87,7 +87,7 @@ function TaskCard({ task, currentEmail, onStatusChange }: { task: Task; currentE
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {STATUS_COLS.map(s => (
                   <button key={s.key} onClick={e => { e.stopPropagation(); onStatusChange(task.id, s.key) }}
-                    style={{ height: 36, padding: '0 12px', borderRadius: 980, fontFamily: 'inherit', border: `1px solid ${task.status === s.key ? s.color : '#c9c0ab'}`, background: task.status === s.key ? `${s.color}18` : 'transparent', color: task.status === s.key ? s.color: 'var(--pk-ink-3)', fontSize: 11, fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s' }}>
+                    style={{ height: 36, padding: '0 12px', borderRadius: 980, fontFamily: 'inherit', border: `1px solid ${task.status === s.key ? s.color : 'var(--pk-line-strong)'}`, background: task.status === s.key ? `${s.color}18` : 'transparent', color: task.status === s.key ? s.color: 'var(--pk-ink-3)', fontSize: 11, fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s' }}>
                     {s.label}
                   </button>
                 ))}

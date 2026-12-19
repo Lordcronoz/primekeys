@@ -88,7 +88,7 @@ export function MaintenanceGate({ children }: { children: React.ReactNode }) {
             width: '100%', maxWidth: 340, justifyContent: 'center',
           }}
           onMouseEnter={e => { const el = e.currentTarget as HTMLButtonElement; el.style.color='var(--pk-ink)'; el.style.borderColor='var(--pk-line)' }}
-          onMouseLeave={e => { const el = e.currentTarget as HTMLButtonElement; el.style.color='var(--pk-ink)'; el.style.borderColor='#c9c0ab' }}>
+          onMouseLeave={e => { const el = e.currentTarget as HTMLButtonElement; el.style.color='var(--pk-ink)'; el.style.borderColor='var(--pk-line-strong)' }}>
             Continue to site anyway
             <ArrowRight size={15} />
           </button>

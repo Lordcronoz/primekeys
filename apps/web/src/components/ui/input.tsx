@@ -6,7 +6,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
     return (
       <input
         type={type}
-        className={cn("flex h-11 w-full rounded-xl border border-[#c9c0ab] bg-white px-3 py-2 text-sm text-[var(--pk-ink)] placeholder:text-[var(--pk-ink-3)] outline-none transition-colors focus:border-[var(--pk-gold-dark)] focus:ring-2 focus:ring-[var(--pk-gold-dark)]/20 disabled:cursor-not-allowed disabled:opacity-50", className)}
+        className={cn("flex h-11 w-full rounded-xl border border-[var(--pk-line-strong)] bg-[var(--pk-card)] px-3 py-2 text-sm text-[var(--pk-ink)] placeholder:text-[var(--pk-ink-3)] outline-none transition-colors focus:border-[var(--pk-gold-dark)] focus:ring-2 focus:ring-[var(--pk-gold-dark)]/20 disabled:cursor-not-allowed disabled:opacity-50", className)}
         style={{
           background: 'var(--pk-card)',
           border: '1px solid var(--pk-line-strong)',
@@ -23,7 +23,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
           ...style,
         }}
         onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
-        onBlur={e => (e.currentTarget.style.borderColor = '#c9c0ab')}
+        onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line-strong)')}
         ref={ref}
         {...props}
       />

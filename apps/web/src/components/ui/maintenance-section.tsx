@@ -153,7 +153,7 @@ export function MaintenanceSection() {
       )}
 
       {/* Banner toggle */}
-      <div style={{ background: bannerOn ? 'var(--pk-amber-bg)' : 'var(--pk-card)', border: `1px solid ${bannerOn ? '#e3d3a8' : 'var(--pk-paper-2)'}`, borderRadius: 14, padding: '16px 20px', marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, transition: 'all 0.25s' }}>
+      <div style={{ background: bannerOn ? 'var(--pk-amber-bg)' : 'var(--pk-card)', border: `1px solid ${bannerOn ? 'var(--pk-line-strong)' : 'var(--pk-paper-2)'}`, borderRadius: 14, padding: '16px 20px', marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, transition: 'all 0.25s' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <AlertTriangle size={18} style={{ color: bannerOn ? 'var(--pk-gold-dark)' : 'var(--pk-ink-3)', flexShrink: 0 }} />
           <div>
@@ -164,7 +164,7 @@ export function MaintenanceSection() {
           </div>
         </div>
         <button type="button" role="switch" aria-checked={bannerOn} aria-label="Site-wide maintenance banner" onClick={toggleBanner} disabled={bannerSaving} style={{ width: 52, height: 32, borderRadius: 980, border: '1px solid var(--pk-line-strong)', cursor: 'pointer', background: bannerOn ? 'var(--pk-ink)' : 'var(--pk-card)', flexShrink: 0, position: 'relative', transition: 'background 0.25s', opacity: bannerSaving ? 0.6 : 1 }}>
-          <div style={{ position: 'absolute', top: 3, left: bannerOn ? 23 : 3, width: 24, height: 24, borderRadius: '50%', background: bannerOn ? 'var(--pk-card)' : '#c9c0ab', transition: 'left 0.25s' }} />
+          <div style={{ position: 'absolute', top: 3, left: bannerOn ? 23 : 3, width: 24, height: 24, borderRadius: '50%', background: bannerOn ? 'var(--pk-card)' : 'var(--pk-line-strong)', transition: 'left 0.25s' }} />
         </button>
       </div>
 
@@ -251,13 +251,13 @@ export function MaintenanceSection() {
                   const isCompany = entry.label === 'Company WA'
                   return (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', background: 'var(--pk-card)', borderRadius: 10, border: '1px solid var(--pk-line)' }}>
-                      <div style={{ width: 32, height: 32, borderRadius: 8, background: isCompany ? 'var(--pk-paper-2)' : '#e8effc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 800, color: isCompany ? 'var(--pk-gold-dark)' : '#1a56db', flexShrink: 0 }}>
+                      <div style={{ width: 32, height: 32, borderRadius: 8, background: isCompany ? 'var(--pk-paper-2)' : 'var(--pk-blue-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 800, color: isCompany ? 'var(--pk-gold-dark)' : '#1a56db', flexShrink: 0 }}>
                         {entry.name.charAt(0)}
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                           <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-ink)' }}>{entry.name}</p>
-                          <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: isCompany ? 'var(--pk-paper-2)' : '#e8effc', color: isCompany ? 'var(--pk-gold-dark)' : '#1a56db', fontWeight: 700 }}>
+                          <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: isCompany ? 'var(--pk-paper-2)' : 'var(--pk-blue-bg)', color: isCompany ? 'var(--pk-gold-dark)' : '#1a56db', fontWeight: 700 }}>
                             {entry.label}
                           </span>
                         </div>
@@ -279,7 +279,7 @@ export function MaintenanceSection() {
                   <button onClick={() => {
                     navigator.clipboard.writeText(buildClientMsg(selected.title, selected.scheduledFor, selected.startTime, selected.endTime)).catch(() => {})
                     setCopied(true); setTimeout(() => setCopied(false), 2000)
-                  }} style={{ display: 'flex', alignItems: 'center', gap: 5, height: 36, padding: '0 12px', borderRadius: 7, background: copied ? '#e6f4ea' : 'var(--pk-paper-2)', border: `1px solid ${copied ? '#bfe0cc' : 'var(--pk-paper-2)'}`, color: copied ? 'var(--pk-green)' : 'var(--pk-ink-2)', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
+                  }} style={{ display: 'flex', alignItems: 'center', gap: 5, height: 36, padding: '0 12px', borderRadius: 7, background: copied ? 'var(--pk-green-bg)' : 'var(--pk-paper-2)', border: `1px solid ${copied ? 'var(--pk-green-line)' : 'var(--pk-paper-2)'}`, color: copied ? 'var(--pk-green)' : 'var(--pk-ink-2)', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
                     {copied ? <><Check size={11} />Copied</> : <><Copy size={11} />Copy</>}
                   </button>
                 </div>

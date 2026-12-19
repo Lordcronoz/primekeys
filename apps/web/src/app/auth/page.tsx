@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Eye, EyeOff, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -10,7 +10,6 @@ import {
   GoogleAuthProvider,
   OAuthProvider,
   signInWithPopup,
-  sendPasswordResetEmail,
   updateProfile,
 } from 'firebase/auth'
 import { doc, setDoc } from 'firebase/firestore'
@@ -84,10 +83,25 @@ function AuthForm() {
   const [done, setDone] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [resetSent, setResetSent] = useState(false)
+  const [view, setView] = useState<'auth' | 'reset'>(
+    searchParams.get('mode') === 'reset' ? 'reset' : 'auth',
+  )
+  const [resetStep, setResetStep] = useState<'email' | 'code' | 'done'>('email')
+  const [otp, setOtp] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [showNewPw, setShowNewPw] = useState(false)
+  const [cooldown, setCooldown] = useState(0)
   const router = useRouter()
   const { user, loading: authLoading, signOut } = useAuth()
 
   const busy = loading || !!socialLoading || resetLoading
+
+  useEffect(() => {
+    if (cooldown <= 0) return
+    const t = setTimeout(() => setCooldown(c => Math.max(0, c - 1)), 1000)
+    return () => clearTimeout(t)
+  }, [cooldown])
 
   const finish = () => {
     setDone(true)
@@ -165,27 +179,93 @@ function AuthForm() {
     }
   }
 
-  const handleForgotPassword = async () => {
-    if (busy) return
+  const openReset = () => {
+    setError(null)
+    setResetSent(false)
+    setResetStep('email')
+    setOtp('')
+    setNewPassword('')
+    setConfirmPassword('')
+    setView('reset')
+  }
+
+  const backToSignIn = () => {
+    setError(null)
+    setResetSent(false)
+    setOtp('')
+    setNewPassword('')
+    setConfirmPassword('')
+    setPassword('')
+    setMode('signin')
+    setView('auth')
+  }
+
+  const requestResetCode = async (e?: React.FormEvent) => {
+    e?.preventDefault()
+    if (busy || cooldown > 0) return
     if (!EMAIL_RE.test(email.trim())) {
-      setError('Enter a valid email address above first, then tap Forgot password.')
-      document.getElementById('auth-email')?.focus()
+      setError('Please enter a valid email address.')
+      document.getElementById('reset-email')?.focus()
       return
     }
     setResetLoading(true)
     setError(null)
-    setResetSent(false)
     try {
-      await sendPasswordResetEmail(auth, email.trim())
-      setResetSent(true)
-    } catch (err) {
-      // Do not reveal whether an account exists for this email.
-      const code = errorCode(err)
-      if (code === 'auth/user-not-found' || code === 'auth/invalid-credential') {
-        setResetSent(true)
-      } else {
-        setError(friendlyError(code))
+      const res = await fetch('/api/security/password-reset/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setError(data.message || 'We could not send a reset code right now. Please try again in a few minutes.')
+        return
       }
+      setResetSent(true)
+      setResetStep('code')
+      setCooldown(60)
+    } catch {
+      setError('Network problem. Please check your connection and try again.')
+    } finally {
+      setResetLoading(false)
+    }
+  }
+
+  const verifyResetCode = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (busy) return
+    if (!/^\d{6}$/.test(otp.trim())) {
+      setError('Enter the 6-digit code from your email.')
+      document.getElementById('reset-otp')?.focus()
+      return
+    }
+    if (newPassword.length < 8) {
+      setError('Password must be at least 8 characters.')
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      setError('The two passwords do not match.')
+      return
+    }
+    setResetLoading(true)
+    setError(null)
+    try {
+      const res = await fetch('/api/security/password-reset/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), otp: otp.trim(), newPassword }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setError(data.message || 'That code is incorrect or has expired. Check the code, or request a new one.')
+        return
+      }
+      setOtp('')
+      setNewPassword('')
+      setConfirmPassword('')
+      setResetStep('done')
+    } catch {
+      setError('Network problem. Please check your connection and try again.')
     } finally {
       setResetLoading(false)
     }
@@ -234,6 +314,110 @@ function AuthForm() {
             <div style={spinnerStyle} aria-hidden="true" />
             Signed in. Taking you to your account.
           </div>
+        ) : view === 'reset' ? (
+          <>
+            <h1 style={h1Style}>Reset your password</h1>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--pk-ink-2)', margin: '0 0 32px' }}>
+              {resetStep === 'done'
+                ? 'Your password has been changed. Sign in with your new password.'
+                : resetStep === 'code'
+                  ? 'Enter the 6-digit code we emailed you, then choose a new password. The code expires in 10 minutes.'
+                  : 'Enter your account email and we will send you a 6-digit reset code.'}
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              {error && (
+                <div id="auth-error" role="alert" style={errorBoxStyle}>
+                  {error}
+                </div>
+              )}
+
+              {resetStep === 'done' ? (
+                <>
+                  <div role="status" style={successBoxStyle}>
+                    Password changed. All other sessions have been signed out.
+                  </div>
+                  <button type="button" onClick={backToSignIn} style={primaryBtnStyle(false)}>
+                    Sign in<ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                </>
+              ) : resetStep === 'email' ? (
+                <form onSubmit={requestResetCode} noValidate aria-busy={resetLoading} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  <div>
+                    <label htmlFor="reset-email" style={labelStyle}>Email</label>
+                    <input id="reset-email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required autoComplete="email" disabled={busy}
+                      style={inputStyle}
+                      onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
+                      onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line)')}
+                    />
+                  </div>
+                  <button type="submit" disabled={busy} aria-busy={resetLoading} style={primaryBtnStyle(busy)}>
+                    {resetLoading ? <div style={spinnerStyle} aria-hidden="true" /> : <>Email me a reset code<ArrowRight size={16} aria-hidden="true" /></>}
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={verifyResetCode} noValidate aria-busy={resetLoading} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  {resetSent && (
+                    <div role="status" style={successBoxStyle}>
+                      If an account exists for {email.trim()}, a reset code is on its way. Check your inbox and spam folder.
+                    </div>
+                  )}
+                  <div>
+                    <label htmlFor="reset-otp" style={labelStyle}>6-digit code</label>
+                    <input id="reset-otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={otp}
+                      onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="123456" required disabled={busy}
+                      style={{ ...inputStyle, textAlign: 'center', fontSize: 22, fontWeight: 700, letterSpacing: '0.35em' }}
+                      onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
+                      onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line)')}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="reset-new-password" style={labelStyle}>New password</label>
+                    <div style={{ position: 'relative' }}>
+                      <input id="reset-new-password" type={showNewPw ? 'text' : 'password'} value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="••••••••" required autoComplete="new-password" disabled={busy}
+                        aria-describedby="reset-password-hint"
+                        style={{ ...inputStyle, paddingRight: 52 }}
+                        onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
+                        onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line)')}
+                      />
+                      <button type="button" onClick={() => setShowNewPw(!showNewPw)} aria-label={showNewPw ? 'Hide password' : 'Show password'} aria-pressed={showNewPw} style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', width: 44, height: 44, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--pk-ink-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, fontFamily: 'inherit' }}>
+                        {showNewPw ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+                      </button>
+                    </div>
+                    <p id="reset-password-hint" style={{ fontSize: 13, color: 'var(--pk-ink-3)', margin: '8px 0 0' }}>
+                      At least 8 characters.
+                    </p>
+                  </div>
+                  <div>
+                    <label htmlFor="reset-confirm-password" style={labelStyle}>Confirm new password</label>
+                    <input id="reset-confirm-password" type={showNewPw ? 'text' : 'password'} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="••••••••" required autoComplete="new-password" disabled={busy}
+                      style={inputStyle}
+                      onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
+                      onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line)')}
+                    />
+                  </div>
+                  <button type="submit" disabled={busy} aria-busy={resetLoading} style={primaryBtnStyle(busy)}>
+                    {resetLoading ? <div style={spinnerStyle} aria-hidden="true" /> : <>Set new password<ArrowRight size={16} aria-hidden="true" /></>}
+                  </button>
+                  <div style={{ textAlign: 'center' }}>
+                    <button type="button" onClick={() => requestResetCode()} disabled={busy || cooldown > 0} style={{ fontSize: 14, fontWeight: 600, color: cooldown > 0 ? 'var(--pk-ink-3)' : 'var(--pk-gold-dark)', background: 'none', border: 'none', cursor: busy || cooldown > 0 ? 'not-allowed' : 'pointer', padding: '0 2px', minHeight: 44, fontFamily: 'inherit' }}>
+                      {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {resetStep !== 'done' && (
+                <p style={{ textAlign: 'center', fontSize: 14, color: 'var(--pk-ink-2)', margin: '8px 0 0' }}>
+                  Remembered it?{' '}
+                  <button type="button" onClick={backToSignIn} style={{ color: 'var(--pk-gold-dark)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: 14, padding: 0, minHeight: 44, fontFamily: 'inherit' }}>
+                    Back to sign in
+                  </button>
+                </p>
+              )}
+            </div>
+          </>
         ) : authLoading ? (
           <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 15, color: 'var(--pk-ink-2)' }}>
             <div style={spinnerStyle} aria-hidden="true" />
@@ -282,7 +466,7 @@ function AuthForm() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {resetSent && (
                 <div role="status" style={successBoxStyle}>
-                  If an account exists for this email, a password reset link is on its way. Check your inbox and spam folder.
+                  If an account exists for this email, a reset code is on its way. Check your inbox and spam folder.
                 </div>
               )}
               {error && (
@@ -363,8 +547,8 @@ function AuthForm() {
 
                 {mode === 'signin' && (
                   <div style={{ textAlign: 'right', marginTop: -6 }}>
-                    <button type="button" onClick={handleForgotPassword} disabled={busy} aria-busy={resetLoading} style={{ fontSize: 14, fontWeight: 600, color: 'var(--pk-gold-dark)', background: 'none', border: 'none', cursor: busy ? 'not-allowed' : 'pointer', padding: '0 2px', minHeight: 44, fontFamily: 'inherit' }}>
-                      {resetLoading ? 'Sending reset email.' : 'Forgot password?'}
+                    <button type="button" onClick={openReset} disabled={busy} aria-busy={resetLoading} style={{ fontSize: 14, fontWeight: 600, color: 'var(--pk-gold-dark)', background: 'none', border: 'none', cursor: busy ? 'not-allowed' : 'pointer', padding: '0 2px', minHeight: 44, fontFamily: 'inherit' }}>
+                      Forgot password?
                     </button>
                   </div>
                 )}

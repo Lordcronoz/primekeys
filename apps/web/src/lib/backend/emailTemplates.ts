@@ -20,6 +20,7 @@ export function emailShell({
   heading,
   intro,
   rows,
+  code,
   actionLabel,
   actionUrl,
   footerNote,
@@ -27,10 +28,14 @@ export function emailShell({
   heading: string
   intro: string
   rows?: { label: string; value: string }[]
+  code?: string
   actionLabel?: string
   actionUrl?: string
   footerNote?: string
 }): string {
+  const codeHtml = code
+    ? `<p style="margin:26px 0 6px;text-align:center"><span style="display:inline-block;background:#f4f1ea;border:1px solid #e7e1d3;border-radius:14px;padding:16px 30px;font-size:32px;font-weight:800;letter-spacing:0.28em;color:#171512">${escapeHtml(code)}</span></p>`
+    : ''
   const rowsHtml = rows?.length
     ? `<table style="width:100%;border-collapse:collapse;margin:20px 0">${rows
         .map(
@@ -48,6 +53,7 @@ export function emailShell({
     <p style="margin:0 0 26px;font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#171512"><span style="color:#8a6d14">PRIME</span>KEYS</p>
     <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;letter-spacing:-0.02em;color:#171512">${escapeHtml(heading)}</h1>
     <p style="margin:0;font-size:15px;line-height:1.65;color:#4c4740">${escapeHtml(intro)}</p>
+    ${codeHtml}
     ${rowsHtml}
     ${actionHtml}
     <p style="margin:26px 0 0;padding-top:18px;border-top:1px solid #e7e1d3;font-size:13px;line-height:1.6;color:#6f6a61">
@@ -133,6 +139,37 @@ export function renewalReminderEmail(data: {
       actionLabel: 'Renew on WhatsApp',
       actionUrl: `${WA}?text=${encodeURIComponent(`Hi! I'd like to renew my ${data.service}.`)}`,
       footerNote: 'Already renewed? Ignore this email, and thank you.',
+    }),
+  }
+}
+
+export function passwordResetOtpEmail(data: {
+  name?: string
+  otp: string
+}) {
+  return {
+    subject: `${data.otp} is your PrimeKeys password reset code`,
+    html: emailShell({
+      heading: 'Reset your password',
+      intro: `Hi${data.name ? ` ${data.name.split(' ')[0]}` : ''}, use this code on the PrimeKeys website to set a new password. It expires in 10 minutes and can be used once.`,
+      code: data.otp,
+      footerNote: 'Did not ask for this? Ignore this email, your password stays unchanged. PrimeKeys will never ask you to share this code by email or WhatsApp.',
+    }),
+  }
+}
+
+export function passwordChangedEmail(data: {
+  name?: string
+  timeIst: string
+}) {
+  return {
+    subject: 'Your PrimeKeys password was changed',
+    html: emailShell({
+      heading: 'Password changed',
+      intro: `Hi${data.name ? ` ${data.name.split(' ')[0]}` : ''}, the password for your PrimeKeys account was changed on ${data.timeIst} IST. All other sessions have been signed out. If this was you, no action is needed. If it was not, reset your password right away and message us on WhatsApp.`,
+      actionLabel: 'Review my account',
+      actionUrl: 'https://www.primekeys.app/portal',
+      footerNote: 'We send this alert for account security. PrimeKeys will never ask for your password by email or WhatsApp.',
     }),
   }
 }

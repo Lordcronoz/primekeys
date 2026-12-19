@@ -109,7 +109,7 @@ function EditProfileModal({ user, onClose, onSaved }: { user: any; onClose: () =
           <input id="pk-display-name" type="text" autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Your name"
             style={{ width: '100%', height: 44, padding: '0 14px', background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line)', borderRadius: 11, color: 'var(--pk-ink)', fontSize: 14, outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s' }}
             onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
-            onBlur={e => (e.currentTarget.style.borderColor = '#c9c0ab')} />
+            onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line-strong)')} />
         </div>
         {error && <p role="alert" style={{ fontSize: 13, color: 'var(--pk-red)', marginBottom: 12 }}>{error}</p>}
         <button onClick={handleSave} disabled={saving || uploading}
@@ -164,7 +164,7 @@ function RenewalModal({ sub, onClose }: { sub: any; onClose: () => void }) {
               <button type="button" aria-pressed={sel} key={dur.months} onClick={() => setSelectedMonths(dur.months)}
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 52, padding: '12px 14px', borderRadius: 12, border: `1px solid ${sel ? 'var(--pk-ink)' : 'var(--pk-line)'}`, background: sel ? 'var(--pk-paper-2)' : 'var(--pk-card)', cursor: 'pointer', width: '100%', fontFamily: 'inherit' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 16, height: 16, borderRadius: '50%', border: `2px solid ${sel ? 'var(--pk-ink)' : '#c9c0ab'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: 16, height: 16, borderRadius: '50%', border: `2px solid ${sel ? 'var(--pk-ink)' : 'var(--pk-line-strong)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     {sel && <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--pk-ink)' }} />}
                   </div>
                   <span style={{ fontSize: 13, color: sel ? 'var(--pk-ink)' : 'var(--pk-ink-2)', fontWeight: sel ? 700 : 400 }}>{dur.label}</span>
@@ -207,7 +207,7 @@ function ReferralButton({ refCode }: { refCode: string }) {
 
   return (
     <button onClick={handleShare}
-      style={{ width: '100%', height: 44, borderRadius: 980, fontFamily: 'inherit', background: copied ? '#e6f4ea' : 'transparent', border: `1px solid ${copied ? '#bfe0cc' : '#c9c0ab'}`, color: copied ? 'var(--pk-green)' : 'var(--pk-ink)', fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, transition: 'all 0.2s' }}>
+      style={{ width: '100%', height: 44, borderRadius: 980, fontFamily: 'inherit', background: copied ? 'var(--pk-green-bg)' : 'transparent', border: `1px solid ${copied ? 'var(--pk-green-line)' : 'var(--pk-line-strong)'}`, color: copied ? 'var(--pk-green)' : 'var(--pk-ink)', fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, transition: 'all 0.2s' }}>
       {copied ? (
         <><Check size={14} /> Link copied</>
       ) : (
@@ -273,7 +273,7 @@ function SubCard({ sub, isMobile }: { sub: typeof MOCK_SUBS[0]; isMobile: boolea
               <div style={{ minWidth: 0 }}>
                 <p style={{ fontWeight: 700, fontSize: 16, color: 'var(--pk-ink)', marginBottom: 4, letterSpacing: '-0.01em' }}>{p?.name || sub.service}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 980, background: isExpired ? '#fdecea' : '#e6f4ea', border: `1px solid ${isExpired ? '#f0c4c0' : '#e6f4ea'}`, fontSize: 10, fontWeight: 700, color: isExpired ? 'var(--pk-red)' : 'var(--pk-green)', letterSpacing: '0.06em' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 980, background: isExpired ? 'var(--pk-red-bg)' : 'var(--pk-green-bg)', border: `1px solid ${isExpired ? 'var(--pk-red-line)' : 'var(--pk-green-bg)'}`, fontSize: 10, fontWeight: 700, color: isExpired ? 'var(--pk-red)' : 'var(--pk-green)', letterSpacing: '0.06em' }}>
                     <span style={{ width: 4, height: 4, borderRadius: '50%', background: isExpired ? 'var(--pk-red)' : 'var(--pk-green)' }} />
                     {isExpired ? 'EXPIRED' : 'ACTIVE'}
                   </span>
@@ -315,7 +315,7 @@ function SubCard({ sub, isMobile }: { sub: typeof MOCK_SUBS[0]; isMobile: boolea
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                             <span style={{ fontSize: 12, color: 'var(--pk-ink-2)', fontFamily: 'monospace', wordBreak: 'break-all', flex: 1 }}>{sub.credentials![f]}</span>
                             <button onClick={() => copy(sub.credentials![f], f)}
-                              style={{ flexShrink: 0, minHeight: 44, padding: '0 14px', borderRadius: 980, fontFamily: 'inherit', background: copied === f ? '#e6f4ea' : 'var(--pk-paper-2)', border: `1px solid ${copied === f ? '#bfe0cc' : 'var(--pk-paper-2)'}`, color: copied === f ? 'var(--pk-green)' : 'var(--pk-gold-dark)', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, transition: 'all 0.15s' }}>
+                              style={{ flexShrink: 0, minHeight: 44, padding: '0 14px', borderRadius: 980, fontFamily: 'inherit', background: copied === f ? 'var(--pk-green-bg)' : 'var(--pk-paper-2)', border: `1px solid ${copied === f ? 'var(--pk-green-line)' : 'var(--pk-paper-2)'}`, color: copied === f ? 'var(--pk-green)' : 'var(--pk-gold-dark)', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, transition: 'all 0.15s' }}>
                               {copied === f ? '✓ Copied' : 'Copy'}
                             </button>
                           </div>

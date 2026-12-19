@@ -56,14 +56,22 @@ classes/tokens; do not invent a parallel system.
 
 **Dark theme:** toggle in nav (desktop and mobile), respects system
 preference first, persists in localStorage (`pk-theme`), set before paint
-by the inline script in `layout.tsx` so there is no flash. Dark tokens
-live under `:root[data-theme='dark']` in globals.css: paper `#14120f`,
-card `#1d1a16`, ink `#f5f1e8`, ink-2 `#d8d2c4`, ink-3 `#a89f8d`,
-line `#353026`, gold `#d9b45b`, on-primary `#171512`. Always use the
-`--pk-*` variables for color in components, never hardcode palette hexes,
-or the surface will not flip. Footer stays dark in both themes. Emails
-stay light. Brand logos are official app-icon PNGs in `public/logos/`
-(sources in `lib/brandLogos.ts`), full-bleed in their tiles.
+by the inline script in `layout.tsx` so there is no flash. Dark is a
+true neutral charcoal, NOT a dark version of the warm light theme:
+Aaron rejected the first warm-brown dark (`#14120f` paper, beige text)
+as cheap on 2026-12-19. Dark tokens live under
+`:root[data-theme='dark']` in globals.css: paper `#0a0a0b`,
+paper-2 `#131315`, card `#17171a`, ink `#f5f5f7`, ink-2 `#d1d1d6`,
+ink-3 `#98989f`, line `#26262a`, line-strong `#3a3a3f`, gold
+`#c9a86a` (muted champagne, tiny accents only: eyebrows, wordmark,
+links), on-primary `#0a0a0b`. Status colors are neutral-dark tints
+(green `#30d158` on `#12291a`, red `#ff8a80` on `#2c1512`). No brown,
+beige, or warm-gray cast anywhere in dark; if a dark surface looks
+sepia, it is wrong. Always use the `--pk-*` variables for color in
+components, never hardcode palette hexes or light tints, or the surface
+will not flip. Footer stays near-black in both themes. Emails stay
+light. Brand logos are official app-icon artwork (sources in
+`lib/brandLogos.ts`), full-bleed in their tiles, fine on dark.
 
 Every surface now uses this system, storefront, product, guides, legal,
 about/contact, cart, checkout, auth, portal, admin (denser, same palette),

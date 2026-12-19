@@ -44,7 +44,7 @@ export function PerformanceSection({ taskStats }: PerformanceSectionProps) {
           return (
             <div key={member.email} style={{
               background: 'var(--pk-card)',
-              border: `1px solid ${isFounder ? '#e3d3a8' : 'var(--pk-line)'}`,
+              border: `1px solid ${isFounder ? 'var(--pk-line-strong)' : 'var(--pk-line)'}`,
               borderRadius: 16, padding: '18px 22px',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
@@ -52,7 +52,7 @@ export function PerformanceSection({ taskStats }: PerformanceSectionProps) {
                 <div style={{
                   width: 40, height: 40, borderRadius: 10, flexShrink: 0,
                   background: isFounder ? 'var(--pk-paper-2)' : 'var(--pk-paper-2)',
-                  border: `1px solid ${isFounder ? '#e3d3a8' : 'var(--pk-line)'}`,
+                  border: `1px solid ${isFounder ? 'var(--pk-line-strong)' : 'var(--pk-line)'}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 15, fontWeight: 800,
                   color: isFounder ? 'var(--pk-gold-dark)' : 'var(--pk-ink-2)',

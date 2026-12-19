@@ -180,7 +180,7 @@ export default function ProductPage() {
                   opacity: durStockOut ? 0.6 : 1,
                 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', minWidth: 0 }}>
-                  <div aria-hidden style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${sel && !durStockOut ? 'var(--pk-ink)' : '#c9c0ab'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div aria-hidden style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${sel && !durStockOut ? 'var(--pk-ink)' : 'var(--pk-line-strong)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     {sel && !durStockOut && <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--pk-ink)' }} />}
                   </div>
                   <span style={{ fontSize: 15, fontWeight: sel ? 700 : 500, color: durStockOut ? 'var(--pk-ink-3)' : 'var(--pk-ink)' }}>{dur.label}</span>
@@ -225,7 +225,7 @@ export default function ProductPage() {
             style={{
               width: '100%', minHeight: 52, borderRadius: 980, marginBottom: 10,
               background: 'transparent',
-              border: `1px solid ${inCart || cartAdded ? 'var(--pk-green)' : '#c9c0ab'}`,
+              border: `1px solid ${inCart || cartAdded ? 'var(--pk-green)' : 'var(--pk-line-strong)'}`,
               color: inCart || cartAdded ? 'var(--pk-green)' : 'var(--pk-ink)',
               fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: inCart ? 'default' : 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,

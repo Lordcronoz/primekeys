@@ -69,8 +69,8 @@ function OrderCard({ order }: { order: any }) {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
                 <div style={{
                   width: 36, height: 36, borderRadius: '50%',
-                  background: step.done ? '#e6f4ea' : 'var(--pk-card)',
-                  border: `1.5px solid ${step.done ? 'var(--pk-green)' : '#c9c0ab'}`,
+                  background: step.done ? 'var(--pk-green-bg)' : 'var(--pk-card)',
+                  border: `1.5px solid ${step.done ? 'var(--pk-green)' : 'var(--pk-line-strong)'}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                 }}>

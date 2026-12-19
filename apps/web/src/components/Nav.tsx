@@ -46,8 +46,8 @@ export function CurrencyPicker() {
         style={{
           display: 'flex', alignItems: 'center', gap: 5,
           height: 44, padding: '0 14px',
-          background: open ? 'rgba(138,109,20,0.08)' : 'transparent',
-          border: open ? '1px solid rgba(138,109,20,0.45)' : '1px solid var(--pk-line)',
+          background: open ? 'color-mix(in srgb, var(--pk-gold-dark) 10%, transparent)' : 'transparent',
+          border: open ? '1px solid color-mix(in srgb, var(--pk-gold-dark) 45%, transparent)' : '1px solid var(--pk-line)',
           borderRadius: 980, color: 'var(--pk-ink)', fontSize: 12, fontWeight: 500,
           cursor: 'pointer', transition: 'all 0.2s', fontFamily: 'inherit',
         }}
@@ -65,7 +65,7 @@ export function CurrencyPicker() {
           width: 230,
           background: 'var(--pk-card)',
           border: '1px solid var(--pk-line)', borderRadius: 14,
-          boxShadow: '0 16px 40px rgba(60,48,20,0.14)', zIndex: 9999,
+          boxShadow: '0 16px 40px rgba(0,0,0,0.18)', zIndex: 9999,
           overflow: 'hidden',
         }}>
           <div style={{
@@ -106,7 +106,7 @@ export function CurrencyPicker() {
                   style={{
                     width: '100%', display: 'flex', alignItems: 'center', gap: 10,
                     minHeight: 44, padding: '8px', borderRadius: 8, border: 'none', fontFamily: 'inherit',
-                    background: isSelected ? 'rgba(138,109,20,0.08)' : 'transparent',
+                    background: isSelected ? 'color-mix(in srgb, var(--pk-gold-dark) 10%, transparent)' : 'transparent',
                     cursor: 'pointer', textAlign: 'left',
                     transition: 'background 0.12s',
                   }}
@@ -228,8 +228,8 @@ export function Nav() {
               position: 'relative',
               width: 44, height: 44,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: totalItems > 0 ? 'rgba(138,109,20,0.08)' : 'transparent',
-              border: totalItems > 0 ? '1px solid rgba(138,109,20,0.45)' : '1px solid var(--pk-line)',
+              background: totalItems > 0 ? 'color-mix(in srgb, var(--pk-gold-dark) 10%, transparent)' : 'transparent',
+              border: totalItems > 0 ? '1px solid color-mix(in srgb, var(--pk-gold-dark) 45%, transparent)' : '1px solid var(--pk-line)',
               borderRadius: 8, cursor: 'pointer',
               color: totalItems > 0 ? 'var(--pk-gold-dark)' : 'var(--pk-ink-2)',
               transition: 'all 0.2s',

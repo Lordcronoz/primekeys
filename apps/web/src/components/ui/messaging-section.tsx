@@ -158,7 +158,7 @@ export function MessagingSection() {
       {/* ── Automation Templates ─────────────────────────────────────────────── */}
       {activeTab === 'automation' && (
         <div>
-          <div style={{ background: 'var(--pk-blue-bg)', border: '1px solid #c3d4f5', borderRadius: 12, padding: '12px 16px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ background: 'var(--pk-blue-bg)', border: '1px solid var(--pk-blue-bg)', borderRadius: 12, padding: '12px 16px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
             <Bell size={14} style={{ color: 'var(--pk-blue)', flexShrink: 0 }} />
             <p style={{ fontSize: 12, color: 'var(--pk-blue)', lineHeight: 1.6 }}>
               These templates fire automatically via a daily Firebase Cloud Function. Variables like{' '}
@@ -236,7 +236,7 @@ export function MessagingSection() {
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-ink)' }}>{t.label}</p>
                 <button
                   onClick={() => copy(t.body, `q${i}`)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 4, height: 36, padding: '0 12px', borderRadius: 980, fontFamily: 'inherit', background: copied === `q${i}` ? '#e6f4ea' : 'var(--pk-paper-2)', border: `1px solid ${copied === `q${i}` ? '#e6f4ea' : 'var(--pk-paper-2)'}`, color: copied === `q${i}` ? 'var(--pk-green)' : 'var(--pk-ink-3)', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ display: 'flex', alignItems: 'center', gap: 4, height: 36, padding: '0 12px', borderRadius: 980, fontFamily: 'inherit', background: copied === `q${i}` ? 'var(--pk-green-bg)' : 'var(--pk-paper-2)', border: `1px solid ${copied === `q${i}` ? 'var(--pk-green-bg)' : 'var(--pk-paper-2)'}`, color: copied === `q${i}` ? 'var(--pk-green)' : 'var(--pk-ink-3)', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
                   {copied === `q${i}` ? <Check size={11} /> : <Copy size={11} />}
                   {copied === `q${i}` ? 'Copied' : 'Copy'}
                 </button>

@@ -211,7 +211,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
                     fontFamily: 'inherit',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.background = item.isDestructive ? '#fdecea' : 'var(--pk-paper-2)'
+                    e.currentTarget.style.background = item.isDestructive ? 'var(--pk-red-bg)' : 'var(--pk-paper-2)'
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.background = 'transparent'

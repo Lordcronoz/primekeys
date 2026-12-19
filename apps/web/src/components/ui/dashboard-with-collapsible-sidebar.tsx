@@ -121,7 +121,7 @@ function Sidebar({ open, setOpen, active, setActive, role, taskBadge, orderBadge
 function StatCard({ label, value, sub, icon: Icon, color }: { label: string; value: string; sub: string; icon: React.ElementType; color: string }) {
   return (
     <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 16, padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}
-      onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.borderColor = '#e3d3a8'}
+      onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--pk-line-strong)'}
       onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--pk-line)'}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -346,7 +346,7 @@ function OrdersSection() {
             const s = STATUS_COLOR[order.status] || STATUS_COLOR.pending
             const isSelected = selected?.id === order.id
             return (
-              <div key={order.id} style={{ background: 'var(--pk-card)', border: `1px solid ${isSelected ? '#c9c0ab' : 'var(--pk-line)'}`, borderRadius: 14, overflow: 'hidden', transition: 'border-color 0.2s' }}>
+              <div key={order.id} style={{ background: 'var(--pk-card)', border: `1px solid ${isSelected ? 'var(--pk-line-strong)' : 'var(--pk-line)'}`, borderRadius: 14, overflow: 'hidden', transition: 'border-color 0.2s' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 18px' }}>
                   <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line-strong)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
                     <Package size={15} style={{ color: 'var(--pk-gold-dark)' }} />

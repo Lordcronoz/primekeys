@@ -84,7 +84,7 @@ const TIER_COLOR: Record<ClientRecord['tier'], { bg: string; text: string; label
   'elite-gold': { bg: 'var(--pk-amber-bg)',  text: 'var(--pk-gold-dark)', label: 'ELITE'     },
   gold:         { bg: 'var(--pk-paper-2)',  text: 'var(--pk-gold-dark)', label: 'GOLD'      },
   silver:       { bg: '#eceef1', text: '#5b6472', label: 'SILVER'    },
-  bronze:       { bg: '#fdf0e2',    text: 'var(--pk-amber)', label: 'BRONZE'    },
+  bronze:       { bg: 'var(--pk-amber-bg)',    text: 'var(--pk-amber)', label: 'BRONZE'    },
 }
 
 // ─── Service dot ──────────────────────────────────────────────────────────────

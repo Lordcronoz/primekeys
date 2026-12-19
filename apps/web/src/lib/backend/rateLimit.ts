@@ -23,9 +23,12 @@ export function rateLimit(
   bucket: string,
   limit: number,
   windowMs: number,
+  extraKey?: string,
 ): NextResponse | null {
   const now = Date.now()
-  const key = `${bucket}:${clientIp(req)}`
+  const key = extraKey
+    ? `${bucket}:${extraKey}`
+    : `${bucket}:${clientIp(req)}`
   const entry = buckets.get(key)
 
   if (!entry || entry.resetAt <= now) {

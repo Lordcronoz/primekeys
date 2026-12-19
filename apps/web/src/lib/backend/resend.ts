@@ -5,6 +5,8 @@ import {
   paymentSubmittedEmail,
   renewalReminderEmail,
   ticketReceivedEmail,
+  passwordResetOtpEmail,
+  passwordChangedEmail,
 } from './emailTemplates'
 
 
@@ -175,4 +177,24 @@ export async function sendTicketReceived(data: {
 }) {
   const { subject, html } = ticketReceivedEmail(data)
   await getResend().emails.send({ from: FROM_NEW, to: data.to, subject, html })
+}
+
+/** Send and throw on Resend API errors (the SDK returns them, not throws). */
+async function sendChecked(payload: { from: string; to: string; subject: string; html: string }) {
+  const { error } = await getResend().emails.send(payload)
+  if (error) throw new Error(`Email send failed: ${error.name || 'unknown error'}`)
+}
+
+export async function sendPasswordResetOtp(data: {
+  to: string; name?: string; otp: string
+}) {
+  const { subject, html } = passwordResetOtpEmail(data)
+  await sendChecked({ from: FROM_NEW, to: data.to, subject, html })
+}
+
+export async function sendPasswordChanged(data: {
+  to: string; name?: string; timeIst: string
+}) {
+  const { subject, html } = passwordChangedEmail(data)
+  await sendChecked({ from: FROM_NEW, to: data.to, subject, html })
 }

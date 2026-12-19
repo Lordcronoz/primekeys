@@ -37,7 +37,7 @@ const ProgressIndicator = ({
               key={dot}
               style={{
                 width: 8, height: 8, borderRadius: '50%',
-                background: dot <= step ? 'var(--pk-card)' : '#c9c0ab',
+                background: dot <= step ? 'var(--pk-card)' : 'var(--pk-line-strong)',
                 position: 'relative', zIndex: 10,
                 transition: 'background 0.3s',
               }}

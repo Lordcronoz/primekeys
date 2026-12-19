@@ -61,7 +61,7 @@ function LinkColumn({ heading, links }: { heading: string; links: typeof SHOP_LI
 
 export default function Footer() {
   return (
-    <footer style={{ background: '#171512', color: '#ffffff', padding: '80px 28px 36px' }}>
+    <footer style={{ background: '#0a0a0b', color: '#ffffff', padding: '80px 28px 36px' }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         <div style={{
           display: 'grid',
@@ -71,7 +71,7 @@ export default function Footer() {
         }}>
           <div>
             <p style={{ fontSize: 17, fontWeight: 800, letterSpacing: '0.04em', marginBottom: 16 }}>
-              <span style={{ color: '#D4AF37' }}>PRIME</span>KEYS
+              <span style={{ color: '#c9a86a' }}>PRIME</span>KEYS
             </p>
             <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.78)', lineHeight: 1.7, maxWidth: 300 }}>
               Discounted premium subscriptions, sold from Kerala, India and delivered

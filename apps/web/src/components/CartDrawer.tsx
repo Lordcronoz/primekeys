@@ -221,7 +221,7 @@ export function CartDrawer() {
                           style={{
                             flex: 1, minWidth: 68,
                             minHeight: 48, borderRadius: 12, fontSize: 12.5, fontWeight: sel ? 700 : 500,
-                            border: `1px solid ${durStockOut ? '#f3c6c2' : sel ? 'var(--pk-ink)' : 'var(--pk-line)'}`,
+                            border: `1px solid ${durStockOut ? 'var(--pk-red-line)' : sel ? 'var(--pk-ink)' : 'var(--pk-line)'}`,
                             background: sel && !durStockOut ? 'var(--pk-ink)' : 'var(--pk-card)',
                             color: durStockOut ? 'var(--pk-red)' : sel ? 'var(--pk-on-primary)' : 'var(--pk-ink-2)',
                             cursor: durStockOut ? 'not-allowed' : 'pointer',
@@ -286,7 +286,7 @@ export function CartDrawer() {
                 fontSize: 16, fontWeight: 600, letterSpacing: '-0.01em',
                 transition: 'background 0.15s',
               }}
-              onMouseEnter={e => (e.currentTarget.style.background = '#2c2822')}
+              onMouseEnter={e => (e.currentTarget.style.opacity = '0.88')}
               onMouseLeave={e => (e.currentTarget.style.background = 'var(--pk-ink)')}
             >
               Checkout <ArrowRight size={16} />

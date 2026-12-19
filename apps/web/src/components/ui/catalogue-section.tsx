@@ -184,7 +184,7 @@ export function CatalogueSection() {
           <h2 style={{ fontSize:22, fontWeight:700, color:'var(--pk-ink)', letterSpacing:'-0.02em', marginBottom:6 }}>Catalogue</h2>
           <p style={{ fontSize:13, color:'var(--pk-ink-3)' }}>Changes reflect live on the store instantly.</p>
         </div>
-        <button onClick={() => setShowAdd(v=>!v)} style={{ display:'flex', alignItems:'center', gap:7, height:40, padding:'0 16px', borderRadius:10, background:showAdd?'var(--pk-line)':'var(--pk-ink)', border:showAdd?'1px solid #e3d3a8':'none', color:showAdd?'var(--pk-gold-dark)':'var(--pk-ink)', fontSize:13, fontWeight:700, cursor:'pointer' }}>
+        <button onClick={() => setShowAdd(v=>!v)} style={{ display:'flex', alignItems:'center', gap:7, height:40, padding:'0 16px', borderRadius:10, background:showAdd?'var(--pk-line)':'var(--pk-ink)', border:showAdd?'1px solid var(--pk-line-strong)':'none', color:showAdd?'var(--pk-gold-dark)':'var(--pk-ink)', fontSize:13, fontWeight:700, cursor:'pointer' }}>
           {showAdd ? <><X size={14}/>Cancel</> : <><Plus size={14}/>Add service</>}
         </button>
       </div>
@@ -237,7 +237,7 @@ export function CatalogueSection() {
           const logo=getLogo(p)
 
           return (
-            <div key={p.id} style={{ background:'var(--pk-card)', border:`1px solid ${p.stockOut?'#f0c4c0':isEdit?'var(--pk-paper-2)':p.featured?'#faf3e0':p.isCustom?'#efeafd':'var(--pk-paper-2)'}`, borderRadius:16, overflow:'hidden', transition:'border-color 0.2s' }}>
+            <div key={p.id} style={{ background:'var(--pk-card)', border:`1px solid ${p.stockOut?'var(--pk-red-line)':isEdit?'var(--pk-paper-2)':p.featured?'var(--pk-amber-bg)':p.isCustom?'var(--pk-purple-bg)':'var(--pk-paper-2)'}`, borderRadius:16, overflow:'hidden', transition:'border-color 0.2s' }}>
 
               <div style={{ display:'flex', alignItems:'center', gap:14, padding:'14px 18px' }}>
                 <div style={{ width:42, height:42, borderRadius:11, background:'var(--pk-paper-2)', border:'1px solid var(--pk-line)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, overflow:'hidden', position:'relative' }}>
@@ -268,12 +268,12 @@ export function CatalogueSection() {
 
                 <div style={{ display:'flex', gap:6, alignItems:'center', flexShrink:0, flexWrap:'wrap', justifyContent:'flex-end' }}>
                   <button onClick={async()=>{const u={...p,featured:!p.featured};setProducts(prev=>prev.map(x=>x.id===p.id?u:x));await save(u)}} title={p.featured?'Unfeature':'Feature'}
-                    style={{ height:30, width:30, borderRadius:7, border:`1px solid ${p.featured?'#e3d3a8':'var(--pk-paper-2)'}`, background:p.featured?'var(--pk-amber-bg)':'transparent', color:p.featured?'var(--pk-gold-dark)':'var(--pk-ink-3)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                    style={{ height:30, width:30, borderRadius:7, border:`1px solid ${p.featured?'var(--pk-line-strong)':'var(--pk-paper-2)'}`, background:p.featured?'var(--pk-amber-bg)':'transparent', color:p.featured?'var(--pk-gold-dark)':'var(--pk-ink-3)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>
                     <Star size={13}/>
                   </button>
 
                   <button onClick={async()=>{const u={...p,stockOut:!p.stockOut};setProducts(prev=>prev.map(x=>x.id===p.id?u:x));await save(u)}} disabled={isSav}
-                    style={{ height:30, padding:'0 10px', borderRadius:7, border:`1px solid ${p.stockOut?'#f0c4c0':'var(--pk-paper-2)'}`, background:p.stockOut?'#fdecea':'transparent', color:p.stockOut?'var(--pk-red)':'var(--pk-ink-3)', fontSize:11, fontWeight:600, cursor:'pointer' }}>
+                    style={{ height:30, padding:'0 10px', borderRadius:7, border:`1px solid ${p.stockOut?'var(--pk-red-line)':'var(--pk-paper-2)'}`, background:p.stockOut?'var(--pk-red-bg)':'transparent', color:p.stockOut?'var(--pk-red)':'var(--pk-ink-3)', fontSize:11, fontWeight:600, cursor:'pointer' }}>
                     {p.stockOut?'✓ In Stock':'Stock Out'}
                   </button>
 
@@ -289,7 +289,7 @@ export function CatalogueSection() {
                     </div>
                   ) : (
                     <button onClick={()=>{ if(isEdit){setEditing(null)}else{setEditing(p.id);setEditValues({basePrice:p.basePrice,customPrice:p.customPrice,discount:p.discount||0,stockOut:p.stockOut||false,featured:p.featured||false,flashSaleHours:0,bulkDiscount:p.bulkDiscount||0,bulkMinMonths:p.bulkMinMonths||3,customLogo:p.customLogo,stockOutDurations:p.stockOutDurations||[],description:p.description||''})} }}
-                      style={{ display:'flex', alignItems:'center', gap:4, height:30, padding:'0 10px', borderRadius:7, background:isEdit?'var(--pk-line)':'var(--pk-paper-2)', border:`1px solid ${isEdit?'#e3d3a8':'var(--pk-paper-2)'}`, color:isEdit?'var(--pk-gold-dark)':'var(--pk-ink-2)', fontSize:11, fontWeight:600, cursor:'pointer' }}>
+                      style={{ display:'flex', alignItems:'center', gap:4, height:30, padding:'0 10px', borderRadius:7, background:isEdit?'var(--pk-line)':'var(--pk-paper-2)', border:`1px solid ${isEdit?'var(--pk-line-strong)':'var(--pk-paper-2)'}`, color:isEdit?'var(--pk-gold-dark)':'var(--pk-ink-2)', fontSize:11, fontWeight:600, cursor:'pointer' }}>
                       {isEdit?<><X size={11}/>Cancel</>:<><Edit3 size={11}/>Edit</>}
                     </button>
                   )}
@@ -319,7 +319,7 @@ export function CatalogueSection() {
                           onChange={e => setEditValues(v => ({ ...v, marketPriceINR: e.target.value ? Number(e.target.value) : undefined }))}
                           placeholder="e.g. 649 for Netflix 4K" aria-label="Official retail price in rupees per month"
                           style={{...fld, paddingLeft:28}}
-                          onFocus={e => (e.currentTarget.style.borderColor='#bfe0cc')}
+                          onFocus={e => (e.currentTarget.style.borderColor='var(--pk-green-line)')}
                           onBlur={e => (e.currentTarget.style.borderColor='var(--pk-line)')}
                         />
                       </div>
@@ -380,7 +380,7 @@ export function CatalogueSection() {
                     <div>
                       <label style={lbl}>Availability</label>
                       <button onClick={()=>setEditValues(v=>({...v,stockOut:!v.stockOut}))}
-                        style={{ width:'100%', height:34, borderRadius:8, border:`1px solid ${editValues.stockOut?'#fdecea':'#e6f4ea'}`, background:editValues.stockOut?'#fdecea':'#e6f4ea', color:editValues.stockOut?'var(--pk-red)':'var(--pk-green)', fontSize:12, fontWeight:700, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:5 }}>
+                        style={{ width:'100%', height:34, borderRadius:8, border:`1px solid ${editValues.stockOut?'var(--pk-red-bg)':'var(--pk-green-bg)'}`, background:editValues.stockOut?'var(--pk-red-bg)':'var(--pk-green-bg)', color:editValues.stockOut?'var(--pk-red)':'var(--pk-green)', fontSize:12, fontWeight:700, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:5 }}>
                         {editValues.stockOut?<><AlertTriangle size={12}/>Out of Stock</>:<><Check size={12}/>Available</>}
                       </button>
                     </div>
@@ -397,7 +397,7 @@ export function CatalogueSection() {
                                 const next = isOut ? current.filter(d => d !== dur) : [...current, dur]
                                 return { ...v, stockOutDurations: next }
                               })}
-                              style={{ height:34, padding:'0 14px', borderRadius:8, fontSize:12, fontWeight:700, cursor:'pointer', border:`1px solid ${isOut?'#f0c4c0':'#e6f4ea'}`, background:isOut?'#fdecea':'#e6f4ea', color:isOut?'var(--pk-red)':'var(--pk-green)', transition:'all 0.15s' }}>
+                              style={{ height:34, padding:'0 14px', borderRadius:8, fontSize:12, fontWeight:700, cursor:'pointer', border:`1px solid ${isOut?'var(--pk-red-line)':'var(--pk-green-bg)'}`, background:isOut?'var(--pk-red-bg)':'var(--pk-green-bg)', color:isOut?'var(--pk-red)':'var(--pk-green)', transition:'all 0.15s' }}>
                               {isOut ? '✗ ' : '✓ '}{dur}
                             </button>
                           )

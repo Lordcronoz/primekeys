@@ -867,37 +867,41 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --pk-paper: #14120f;
-  --pk-paper-2: #211e19;
-  --pk-ink: #f5f1e8;
-  --pk-ink-2: #d8d2c4;
-  --pk-ink-3: #a89f8d;
-  --pk-line: #353026;
-  --pk-line-strong: #554c3a;
-  --pk-card: #1d1a16;
-  --pk-on-primary: #171512;
-  --pk-gold-dark: #d9b45b;
-  --pk-green: #7fd79a;
-  --pk-green-bg: #17301f;
-  --pk-green-line: #2c5c3a;
-  --pk-red: #ff9d94;
-  --pk-red-bg: #3a1d1a;
-  --pk-red-line: #6e3530;
-  --pk-amber: #f0b35e;
-  --pk-amber-bg: #38300f;
-  --pk-blue: #8ab4ff;
-  --pk-blue-bg: #1c2a47;
-  --pk-purple: #c4a8ff;
-  --pk-purple-bg: #2d2347;
-  --gold: #d9b45b;
-  --gold-hover: #e8c97a;
-  --bg: #14120f;
-  --surface: #1d1a16;
-  --surface-2: #211e19;
-  --text-primary: #f5f1e8;
-  --text-secondary: #d8d2c4;
-  --text-tertiary: #a89f8d;
-  --border: #353026;
+  /* Premium neutral dark (Aaron, 2026-12-19: the warm brown dark looked
+     cheap). True charcoal, no brown/beige cast: near-black paper, crisp
+     off-white text, neutral grays, hairline borders. Gold survives only
+     as a muted champagne accent for eyebrows, wordmark, and links. */
+  --pk-paper: #0a0a0b;
+  --pk-paper-2: #131315;
+  --pk-ink: #f5f5f7;
+  --pk-ink-2: #d1d1d6;
+  --pk-ink-3: #98989f;
+  --pk-line: #26262a;
+  --pk-line-strong: #3a3a3f;
+  --pk-card: #17171a;
+  --pk-on-primary: #0a0a0b;
+  --pk-gold-dark: #c9a86a;
+  --pk-green: #30d158;
+  --pk-green-bg: #12291a;
+  --pk-green-line: #1f4d2e;
+  --pk-red: #ff8a80;
+  --pk-red-bg: #2c1512;
+  --pk-red-line: #5c2a24;
+  --pk-amber: #ffb340;
+  --pk-amber-bg: #2b2110;
+  --pk-blue: #64b5ff;
+  --pk-blue-bg: #12263f;
+  --pk-purple: #d8a7ff;
+  --pk-purple-bg: #271a38;
+  --gold: #c9a86a;
+  --gold-hover: #d8bc85;
+  --bg: #0a0a0b;
+  --surface: #17171a;
+  --surface-2: #131315;
+  --text-primary: #f5f5f7;
+  --text-secondary: #d1d1d6;
+  --text-tertiary: #98989f;
+  --border: #26262a;
   color-scheme: dark;
 }
 .pk2 { background: var(--pk-paper); color: var(--pk-ink); }
@@ -921,7 +925,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   border: 1px solid var(--pk-ink); transition: background .15s, color .15s, transform .15s;
 }
 .pk2-btn-primary { background: var(--pk-ink); color: var(--pk-on-primary) !important; }
-.pk2-btn-primary:hover { background: #2c2822; }
+.pk2-btn-primary:hover { opacity: .88; }
 .pk2-btn-ghost { background: transparent; color: var(--pk-ink); border-color: var(--pk-line-strong); }
 .pk2-btn-ghost:hover { background: var(--pk-card); border-color: var(--pk-ink); }
 .pk2-btn-wa { background: #128c4a; border-color: #128c4a; color: var(--pk-on-primary) !important; }
@@ -980,8 +984,8 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   font-family: inherit;
 }
 .pk-card-view { background: var(--pk-ink); color: var(--pk-on-primary) !important; border: 1px solid var(--pk-ink); }
-.pk-card-view:hover { background: #2c2822; }
-.pk-card-add { background: var(--pk-card); color: var(--pk-ink); border: 1px solid #c9c0ab; }
+.pk-card-view:hover { opacity: .88; }
+.pk-card-add { background: var(--pk-card); color: var(--pk-ink); border: 1px solid var(--pk-line-strong); }
 .pk-card-add:hover { border-color: var(--pk-ink); }
 .pk-card-add[disabled] { opacity: .55; cursor: default; }
 .pk-card-out { opacity: .72; }
@@ -1029,25 +1033,25 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk2-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--pk-ink-3); pointer-events: none; }
 .pk2-search input {
   width: 100%; min-height: 46px; border-radius: 10px;
-  border: 1px solid #c9c0ab; background: var(--pk-card); color: var(--pk-ink);
+  border: 1px solid var(--pk-line-strong); background: var(--pk-card); color: var(--pk-ink);
   padding: 0 14px 0 40px; font-size: 15px; font-family: inherit;
 }
 .pk2-select {
-  min-height: 46px; border-radius: 10px; border: 1px solid #c9c0ab;
+  min-height: 46px; border-radius: 10px; border: 1px solid var(--pk-line-strong);
   background: var(--pk-card); color: var(--pk-ink); padding: 0 12px;
   font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer;
 }
 .pk2-toggle {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 46px; padding: 0 14px; border-radius: 10px;
-  border: 1px solid #c9c0ab; background: var(--pk-card);
+  border: 1px solid var(--pk-line-strong); background: var(--pk-card);
   font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--pk-ink);
 }
 .pk2-toggle[aria-pressed='true'] { background: var(--pk-ink); color: var(--pk-on-primary); border-color: var(--pk-ink); }
 .pk2-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .pk2-pill {
   min-height: 40px; padding: 0 16px; border-radius: 999px;
-  border: 1px solid #c9c0ab; background: var(--pk-card); color: var(--pk-ink-2);
+  border: 1px solid var(--pk-line-strong); background: var(--pk-card); color: var(--pk-ink-2);
   font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;
   display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
 }

@@ -188,7 +188,7 @@ function CheckoutContent() {
 
         .co-error {
           padding: 12px 16px; border-radius: 12px; margin-bottom: 20px;
-          background: #fdf3f2; border: 1px solid #f3c6c2;
+          background: var(--pk-red-bg); border: 1px solid var(--pk-red-line);
           color: var(--pk-red); font-size: 14px; line-height: 1.5;
         }
 
@@ -210,7 +210,7 @@ function CheckoutContent() {
         .co-success { padding-top: 8px; }
         .co-success-icon {
           width: 64px; height: 64px; border-radius: 50%; margin-bottom: 24px;
-          background: #e6f4ea;
+          background: var(--pk-green-bg);
           display: flex; align-items: center; justify-content: center;
         }
         .co-success h2 { font-size: 28px; font-weight: 700; color: var(--pk-ink); letter-spacing: -0.025em; margin: 0 0 10px; }
@@ -223,7 +223,7 @@ function CheckoutContent() {
           font-size: 16px; font-weight: 600; font-family: inherit;
           transition: background 0.15s;
         }
-        .co-success-btn:hover { background: #2c2822; }
+        .co-success-btn:hover { opacity: .88; }
 
         @media (max-width: 760px) {
           .co-shell { padding: 40px 22px 72px; }
