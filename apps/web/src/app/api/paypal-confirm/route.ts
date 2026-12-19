@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
     if (!verifyPrice(product, durationNum, currency, Number(total))) {
       const { expectedTotal } = calcServerPrice(product, durationNum, currency)
       console.warn('Price mismatch on PayPal order:', { product, duration: durationNum, currency, submitted: total, expected: expectedTotal })
-      return NextResponse.json({ message: 'Price mismatch — please refresh and try again', expectedTotal, currency }, { status: 400 })
+      return NextResponse.json({ message: 'Price mismatch, please refresh and try again', expectedTotal, currency }, { status: 400 })
     }
 
     let verified = { status: 'UNVERIFIED', amount: '0', currency: currency || 'USD' }
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: `Payment not completed (status: ${verified.status})` }, { status: 402 })
     }
 
-    // The amount actually captured must match the expected price — not
+    // The amount actually captured must match the expected price, not
     // just the total the client claims. (UNVERIFIED only occurs outside
     // production when PayPal credentials are absent.)
     if (verified.status === 'COMPLETED') {

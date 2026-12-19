@@ -14,12 +14,12 @@ const FAQS = [
     a: 'After payment is confirmed, we send your login credentials or profile-access details to your WhatsApp number. Most orders arrive in under 5 minutes; in exceptional cases delivery can take up to 24 hours.',
   },
   {
-    q: 'What exactly am I buying — a private account or shared access?',
+    q: 'What exactly am I buying, a private account or shared access?',
     a: 'It depends on the product, and each product page says which. Some plans are a shared profile on a premium account, others are full account access. Read the description on the product page before you pay, and ask us on WhatsApp if anything is unclear.',
   },
   {
     q: 'How much can I save with PRIMEKEYS?',
-    a: 'Prices start from ₹89/month and many plans cost up to 80% less than official retail. Where we show a saving on a product card, it is calculated against the official monthly price set for that product — check the card for the exact numbers.',
+    a: 'Prices start from ₹89/month and many plans cost up to 80% less than official retail. Where we show a saving on a product card, it is calculated against the official monthly price set for that product, check the card for the exact numbers.',
   },
   {
     q: 'What subscriptions does PRIMEKEYS offer?',
@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: 'What is the PRIMEKEYS refund policy?',
-    a: 'If we cannot deliver within 24 hours of payment confirmation, you get a full refund. If credentials stop working and we cannot replace or restore them, the refund policy covers a replacement first, then a pro-rated refund for the remaining days. The full terms and exclusions are on the refund policy page.',
+    a: 'Once your subscription is delivered, we do not offer refunds. If your premium stops working early, message us on WhatsApp. We will fix it and add back the days you lost. The full terms are on the refund policy page.',
   },
   {
     q: 'How do I contact PRIMEKEYS support?',
@@ -55,7 +55,7 @@ const faqSchema = {
 }
 
 const GUIDES = [
-  { href: '/guides/shared-vs-private-subscriptions', label: 'Shared profile or private account — what is the difference?' },
+  { href: '/guides/shared-vs-private-subscriptions', label: 'Shared profile or private account, what is the difference?' },
   { href: '/guides/how-to-avoid-subscription-scams', label: 'How to avoid subscription scams' },
   { href: '/guides/buying-subscriptions-from-india', label: 'Buying discounted subscriptions from India (and abroad)' },
 ]
@@ -123,7 +123,7 @@ export default function HomePage() {
         </div>
         <p className="pk3-note">
           Longer plans cost less per month. Every product page states whether you
-          get a shared profile or full access — before you pay.
+          get a shared profile or full access, before you pay.
         </p>
       </section>
 
@@ -157,7 +157,7 @@ export default function HomePage() {
             <p className="pk3-facts-lede">
               No call centre, no fancy office. Support is the WhatsApp number below,
               every day. If a plan is out of stock, the card says so. If we cannot
-              deliver, you get your money back. That is the whole pitch.
+              deliver, we tell you straight. That is the whole pitch.
             </p>
             <Link href="/about" className="pk3-text-link">
               More about PrimeKeys <ArrowRight size={15} aria-hidden />
@@ -174,7 +174,7 @@ export default function HomePage() {
             </div>
             <div>
               <dt>If it stops working</dt>
-              <dd>We replace it, or refund you. <Link href="/refunds">Refund policy</Link></dd>
+              <dd>We fix it and add back the days you lost. No refunds after delivery. <Link href="/refunds">Refund policy</Link></dd>
             </div>
             <div>
               <dt>Support</dt>

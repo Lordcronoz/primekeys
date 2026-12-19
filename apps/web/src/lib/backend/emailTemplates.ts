@@ -1,6 +1,6 @@
 /**
  * Plain, human email templates for PrimeKeys transactional mail.
- * Light background, real sentences, one clear action — closer to a
+ * Light background, real sentences, one clear action, closer to a
  * Vercel/Stripe receipt than a marketing blast. All user-supplied
  * values must pass through escapeHtml before interpolation.
  */
@@ -95,10 +95,10 @@ export function paymentSubmittedEmail(data: {
   orderId: string
 }) {
   return {
-    subject: `Payment details received — ${data.product} | PrimeKeys`,
+    subject: `Payment details received, ${data.product} | PrimeKeys`,
     html: emailShell({
       heading: 'We received your payment details',
-      intro: `Thanks ${data.name.split(' ')[0]} — we have your UTR for ${data.product} and are verifying it against our bank records. Once confirmed, your login details arrive on WhatsApp, usually within 5 minutes.`,
+      intro: `Thanks ${data.name.split(' ')[0]}, we have your UTR for ${data.product} and are verifying it against our bank records. Once confirmed, your login details arrive on WhatsApp, usually within 5 minutes.`,
       rows: [
         { label: 'Product', value: data.product },
         { label: 'Order', value: data.orderId.slice(-8).toUpperCase() },
@@ -122,17 +122,17 @@ export function renewalReminderEmail(data: {
       ? 'expires tomorrow'
       : `expires in ${data.daysLeft} days`
   return {
-    subject: `Your ${data.service} ${when} — renew with PrimeKeys`,
+    subject: `Your ${data.service} ${when}, renew with PrimeKeys`,
     html: emailShell({
       heading: `Your ${data.service} ${when}`,
-      intro: `Hi ${data.name.split(' ')[0]}, your ${data.service} plan with PrimeKeys ${when} (${data.expiryDate}). Renew now and we will keep your access running without a break — same WhatsApp delivery as last time.`,
+      intro: `Hi ${data.name.split(' ')[0]}, your ${data.service} plan with PrimeKeys ${when} (${data.expiryDate}). Renew now and we will keep your access running without a break, same WhatsApp delivery as last time.`,
       rows: [
         { label: 'Plan', value: data.service },
         { label: 'Expiry date', value: data.expiryDate },
       ],
       actionLabel: 'Renew on WhatsApp',
       actionUrl: `${WA}?text=${encodeURIComponent(`Hi! I'd like to renew my ${data.service}.`)}`,
-      footerNote: 'Already renewed? Ignore this email — and thank you.',
+      footerNote: 'Already renewed? Ignore this email, and thank you.',
     }),
   }
 }
@@ -145,7 +145,7 @@ export function ticketReceivedEmail(data: {
     subject: 'We received your support message | PrimeKeys',
     html: emailShell({
       heading: 'Support message received',
-      intro: `Thanks ${data.name.split(' ')[0]} — your message is with us. We reply during support hours, 10 AM to 10 PM IST, every day. For anything urgent about a live order, WhatsApp is faster.`,
+      intro: `Thanks ${data.name.split(' ')[0]}, your message is with us. We reply during support hours, 10 AM to 10 PM IST, every day. For anything urgent about a live order, WhatsApp is faster.`,
       rows: [{ label: 'Ticket', value: data.ticketId.slice(-8).toUpperCase() }],
       actionLabel: 'Chat on WhatsApp',
       actionUrl: WA,

@@ -5,7 +5,7 @@ const BASE_URL = 'https://www.primekeys.app'
 export const metadata: Metadata = {
   title: 'Refund Policy | PRIMEKEYS',
   description:
-    'Read the PRIMEKEYS Refund Policy. If your subscription is not delivered within 24 hours, you are entitled to a full refund.',
+    'Read the PRIMEKEYS Refund Policy. Once a subscription is delivered, we do not offer refunds. If premium stops working early, we fix it and add back the days you lost.',
   alternates: { canonical: `${BASE_URL}/refunds` },
   robots: {
     index: true,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Refund Policy | PRIMEKEYS',
     description:
-      'PRIMEKEYS offers full refunds for undelivered orders and pro-rated refunds for service interruptions. Read the full refund policy.',
+      'Once a subscription is delivered, PRIMEKEYS does not offer refunds. If premium stops working early, we fix it and add back the days you lost.',
     url: `${BASE_URL}/refunds`,
     siteName: 'PRIMEKEYS',
     type: 'website',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Refund Policy | PRIMEKEYS',
-    description: 'PRIMEKEYS offers full refunds for undelivered orders and pro-rated refunds for service interruptions.',
+    description: 'Once a subscription is delivered, PRIMEKEYS does not offer refunds. Early termination is fixed with remaining days added back.',
     images: [`${BASE_URL}/opengraph-image`],
   },
 }

@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
     const errMsg = err?.message || String(err)
     console.error(`[order] FAILED at stage="${stage}" orderId=${orderId}:`, errMsg, err)
 
-    // Order was saved — don't block the customer
+    // Order was saved, don't block the customer
     if (orderId) {
       return NextResponse.json({ message: 'Order created', orderId }, { status: 201 })
     }
@@ -113,7 +113,7 @@ export async function GET(req: NextRequest) {
     const order = await getOrder(searchParams.get('id') || '')
     if (!order) return NextResponse.json({ message: 'Order not found' }, { status: 404 })
     // Only the customer who placed the order (same email) or team members
-    // may read it — previously any signed-in user could read any order.
+    // may read it, previously any signed-in user could read any order.
     const { isTeamEmail } = await import('@/lib/backend/auth')
     const allowed = isTeamEmail(decoded.email)
       || (decoded.email && order.email

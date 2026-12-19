@@ -166,7 +166,7 @@ export function StoreBrowser({
         {visible.length === 0 ? (
           <div className="pk2-empty">
             <h2 style={{ fontSize: 22, letterSpacing: '-.02em', marginBottom: 10 }}>
-              Nothing matches that — yet.
+              Nothing matches that, yet.
             </h2>
             <p className="pk2-small" style={{ maxWidth: 460, margin: '0 auto 22px' }}>
               Try a shorter search, or ask us on WhatsApp. We add products through the

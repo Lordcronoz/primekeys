@@ -11,6 +11,7 @@ import { useScroll } from '@/components/ui/use-scroll'
 import { UserProfileDropdown } from '@/components/ui/user-profile-dropdown'
 import { MessageSquare, Settings, LogOut, User, ShoppingBag } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 export function CurrencyPicker() {
   const { region, currencyCode, setRegion } = useCurrency()
@@ -46,12 +47,12 @@ export function CurrencyPicker() {
           display: 'flex', alignItems: 'center', gap: 5,
           height: 44, padding: '0 14px',
           background: open ? 'rgba(138,109,20,0.08)' : 'transparent',
-          border: open ? '1px solid rgba(138,109,20,0.45)' : '1px solid #e7e1d3',
-          borderRadius: 980, color: '#171512', fontSize: 12, fontWeight: 500,
+          border: open ? '1px solid rgba(138,109,20,0.45)' : '1px solid var(--pk-line)',
+          borderRadius: 980, color: 'var(--pk-ink)', fontSize: 12, fontWeight: 500,
           cursor: 'pointer', transition: 'all 0.2s', fontFamily: 'inherit',
         }}
       >
-        <span style={{ color: '#8a6d14', fontWeight: 700 }}>{currentCurrency?.flag} {currencyCode}</span>
+        <span style={{ color: 'var(--pk-gold-dark)', fontWeight: 700 }}>{currentCurrency?.flag} {currencyCode}</span>
         <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
           style={{ opacity: 0.4, transform: open ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.2s' }}>
           <path d="M6 9l6 6 6-6"/>
@@ -62,16 +63,16 @@ export function CurrencyPicker() {
         <div style={{
           position: 'absolute', top: 'calc(100% + 8px)', right: 0,
           width: 230,
-          background: '#ffffff',
-          border: '1px solid #e7e1d3', borderRadius: 14,
+          background: 'var(--pk-card)',
+          border: '1px solid var(--pk-line)', borderRadius: 14,
           boxShadow: '0 16px 40px rgba(60,48,20,0.14)', zIndex: 9999,
           overflow: 'hidden',
         }}>
           <div style={{
             padding: '10px 10px 6px',
             position: 'sticky', top: 0,
-            background: '#ffffff',
-            borderBottom: '1px solid #efe9db',
+            background: 'var(--pk-card)',
+            borderBottom: '1px solid var(--pk-line)',
             zIndex: 1,
           }}>
             <input
@@ -83,9 +84,9 @@ export function CurrencyPicker() {
               placeholder="Search country..."
               style={{
                 width: '100%', height: 44, padding: '0 12px',
-                background: '#fbfaf7',
-                border: '1px solid #e7e1d3',
-                borderRadius: 8, color: '#171512', fontSize: 13,
+                background: 'var(--pk-paper)',
+                border: '1px solid var(--pk-line)',
+                borderRadius: 8, color: 'var(--pk-ink)', fontSize: 13,
                 outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit',
               }}
             />
@@ -93,7 +94,7 @@ export function CurrencyPicker() {
 
           <div style={{ maxHeight: 240, overflowY: 'auto', overflowX: 'hidden', padding: '4px 6px 8px' }}>
             {filtered.length === 0 ? (
-              <div style={{ padding: 16, textAlign: 'center', color: '#6f6a61', fontSize: 12 }}>No results</div>
+              <div style={{ padding: 16, textAlign: 'center', color: 'var(--pk-ink-3)', fontSize: 12 }}>No results</div>
             ) : filtered.map(r => {
               const currCode = REGION_TO_CURRENCY[r.code] || 'INR'
               const curr = CURRENCIES[currCode]
@@ -109,16 +110,16 @@ export function CurrencyPicker() {
                     cursor: 'pointer', textAlign: 'left',
                     transition: 'background 0.12s',
                   }}
-                  onMouseEnter={e => { if (!isSelected) (e.currentTarget as HTMLButtonElement).style.background = '#f4f1ea' }}
+                  onMouseEnter={e => { if (!isSelected) (e.currentTarget as HTMLButtonElement).style.background = 'var(--pk-paper-2)' }}
                   onMouseLeave={e => { if (!isSelected) (e.currentTarget as HTMLButtonElement).style.background = 'transparent' }}
                 >
                   <span style={{ fontSize: 14 }}>{curr?.flag}</span>
-                  <span style={{ flex: 1, fontSize: 12, color: isSelected ? '#171512' : '#4c4740', fontWeight: isSelected ? 600 : 400 }}>
+                  <span style={{ flex: 1, fontSize: 12, color: isSelected ? 'var(--pk-ink)' : 'var(--pk-ink-2)', fontWeight: isSelected ? 600 : 400 }}>
                     {r.name}
                   </span>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: isSelected ? '#8a6d14' : '#6f6a61' }}>{currCode}</span>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: isSelected ? 'var(--pk-gold-dark)' : 'var(--pk-ink-3)' }}>{currCode}</span>
                   {isSelected && (
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8a6d14" strokeWidth="3">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--pk-gold-dark)" strokeWidth="3">
                       <path d="M20 6L9 17l-5-5"/>
                     </svg>
                   )}
@@ -188,14 +189,14 @@ export function Nav() {
       <div className="pk-nav-inner" style={{
         width: '100%',
         height: 60,
-        background: '#fbfaf7',
-        borderBottom: '1px solid #e7e1d3',
+        background: 'var(--pk-paper)',
+        borderBottom: '1px solid var(--pk-line)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '0 28px', boxSizing: 'border-box',
       }}>
         <Link href="/" aria-label="PrimeKeys home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0, minHeight: 44 }}>
-          <span style={{ color: '#8a6d14', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>PRIME</span>
-          <span style={{ color: '#171512', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>KEYS</span>
+          <span style={{ color: 'var(--pk-gold-dark)', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>PRIME</span>
+          <span style={{ color: 'var(--pk-ink)', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>KEYS</span>
         </Link>
 
         {/* Desktop center links */}
@@ -204,7 +205,7 @@ export function Nav() {
           {links.map(link => (
             <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} style={{
               textDecoration: 'none', fontSize: 14, padding: '12px 2px', display: 'inline-flex', alignItems: 'center', minHeight: 44,
-              color: isActive(link.href) ? '#171512' : '#4c4740', fontWeight: isActive(link.href) ? 700 : 500,
+              color: isActive(link.href) ? 'var(--pk-ink)' : 'var(--pk-ink-2)', fontWeight: isActive(link.href) ? 700 : 500,
               transition: 'color 0.2s', letterSpacing: '-0.01em',
             }}>
               {link.label}
@@ -215,6 +216,7 @@ export function Nav() {
         {/* Right side */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
           <CurrencyPicker />
+          <ThemeToggle />
 
           {/* Cart bag icon */}
           <button
@@ -227,9 +229,9 @@ export function Nav() {
               width: 44, height: 44,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: totalItems > 0 ? 'rgba(138,109,20,0.08)' : 'transparent',
-              border: totalItems > 0 ? '1px solid rgba(138,109,20,0.45)' : '1px solid #e7e1d3',
+              border: totalItems > 0 ? '1px solid rgba(138,109,20,0.45)' : '1px solid var(--pk-line)',
               borderRadius: 8, cursor: 'pointer',
-              color: totalItems > 0 ? '#8a6d14' : '#4c4740',
+              color: totalItems > 0 ? 'var(--pk-gold-dark)' : 'var(--pk-ink-2)',
               transition: 'all 0.2s',
               flexShrink: 0,
             }}
@@ -240,10 +242,10 @@ export function Nav() {
                 position: 'absolute', top: -5, right: -5,
                 minWidth: 16, height: 16,
                 borderRadius: '50%',
-                background: '#171512',
-                color: '#fff', fontSize: 9, fontWeight: 800,
+                background: 'var(--pk-ink)',
+                color: 'var(--pk-on-primary)', fontSize: 9, fontWeight: 800,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                border: '1.5px solid #fbfaf7',
+                border: '1.5px solid var(--pk-paper)',
                 lineHeight: 1, padding: '0 3px',
                 animation: 'pkBadgePop 0.3s cubic-bezier(0.34,1.56,0.64,1)',
               }}>
@@ -257,7 +259,7 @@ export function Nav() {
             {!user ? (
               <Link href="/auth" style={{
                 textDecoration: 'none', fontSize: 14, fontWeight: 500,
-                color: '#171512', letterSpacing: '-0.01em', padding: '10px 2px', display: 'inline-flex', alignItems: 'center', minHeight: 44,
+                color: 'var(--pk-ink)', letterSpacing: '-0.01em', padding: '10px 2px', display: 'inline-flex', alignItems: 'center', minHeight: 44,
               }}>
                 Sign In
               </Link>
@@ -284,8 +286,8 @@ export function Nav() {
               display: 'none', width: 44, height: 44,
               alignItems: 'center', justifyContent: 'center',
               background: 'transparent',
-              border: '1px solid #e7e1d3',
-              borderRadius: 8, cursor: 'pointer', color: '#171512',
+              border: '1px solid var(--pk-line)',
+              borderRadius: 8, cursor: 'pointer', color: 'var(--pk-ink)',
             }}
             className="show-mobile"
           >
@@ -311,7 +313,7 @@ export function Nav() {
       {/* Mobile menu */}
       <div style={{
         position: 'fixed', top: 60, left: 0, right: 0, bottom: 0, zIndex: 99,
-        background: '#fbfaf7',
+        background: 'var(--pk-paper)',
         display: 'flex', flexDirection: 'column',
         overflowY: 'auto',
         padding: '24px 28px 48px',
@@ -328,9 +330,9 @@ export function Nav() {
           {links.map(link => (
             <Link key={link.href} href={link.href} style={{
               textDecoration: 'none', fontSize: 22, fontWeight: 600,
-              color: isActive(link.href) ? '#171512' : '#4c4740',
+              color: isActive(link.href) ? 'var(--pk-ink)' : 'var(--pk-ink-2)',
               padding: '14px 0',
-              borderBottom: '1px solid #e7e1d3',
+              borderBottom: '1px solid var(--pk-line)',
               letterSpacing: '-0.02em',
               transition: 'color 0.2s',
             }}
@@ -346,7 +348,7 @@ export function Nav() {
           {!user ? (
             <Link href="/auth" style={{
               textDecoration: 'none', fontSize: 14, fontWeight: 500,
-              color: '#171512', letterSpacing: '-0.01em',
+              color: 'var(--pk-ink)', letterSpacing: '-0.01em',
             }}
               onClick={() => setMobileOpen(false)}
             >

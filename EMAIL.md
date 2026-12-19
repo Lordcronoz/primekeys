@@ -48,7 +48,7 @@ cycle. No bulk/marketing mail is sent from this system.
 ## Free-tier limits to remember
 
 - Resend free: 100 emails/day. If orders grow past that, the first
-  paid step is Resend Pro — not needed now.
+  paid step is Resend Pro, not needed now.
 - Vercel Hobby cron: daily runs only, which is all renewals need.
 - Never send marketing blasts from the transactional domain; it risks
   the domain's reputation and the free quota.

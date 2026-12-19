@@ -8,6 +8,9 @@ export function notifySignIn(user: User) {
       fetch('/api/security/signin-alert', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
+        // Survive the immediate redirect to /portal (or a tab close)
+        // instead of being cancelled with the page.
+        keepalive: true,
       }),
     )
     .catch(() => {

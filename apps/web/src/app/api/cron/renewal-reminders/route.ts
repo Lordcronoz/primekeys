@@ -5,7 +5,7 @@ import { sendRenewalReminder } from '@/lib/backend/resend'
 
 /**
  * Daily renewal reminders (Vercel Cron, free on Hobby: 1 run/day).
- * Protected by CRON_SECRET — Vercel sends it as a Bearer token.
+ * Protected by CRON_SECRET, Vercel sends it as a Bearer token.
  * Sends at most one reminder per client per expiry cycle by stamping
  * lastRenewalReminderFor with the expiry date it reminded about.
  * Resend free tier is 100 emails/day, so cap each run at 80 sends.

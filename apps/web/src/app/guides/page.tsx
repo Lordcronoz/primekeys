@@ -4,12 +4,12 @@ import Link from 'next/link'
 const BASE_URL = 'https://www.primekeys.app'
 
 export const metadata: Metadata = {
-  title: 'Buying Guides — Discounted Subscriptions Explained',
+  title: 'Buying Guides, Discounted Subscriptions Explained',
   description:
     'Plain-language guides to buying discounted Netflix, Spotify, ChatGPT Plus and other subscriptions: shared vs private access, avoiding scams, and paying from India or abroad.',
   alternates: { canonical: `${BASE_URL}/guides` },
   openGraph: {
-    title: 'Buying Guides — Discounted Subscriptions Explained | PRIMEKEYS',
+    title: 'Buying Guides, Discounted Subscriptions Explained | PRIMEKEYS',
     description:
       'Shared vs private access, avoiding subscription scams, and how payment and WhatsApp delivery work at PrimeKeys.',
     url: `${BASE_URL}/guides`,
@@ -30,7 +30,7 @@ const GUIDES = [
     href: '/guides/how-to-avoid-subscription-scams',
     meta: 'Safety · 4 min read',
     title: 'How to avoid subscription scams',
-    body: 'The red flags that separate a real reseller from someone who will disappear after your UPI payment — and how to test a seller with a 1-month plan.',
+    body: 'The red flags that separate a real reseller from someone who will disappear after your UPI payment, and how to test a seller with a 1-month plan.',
   },
   {
     href: '/guides/buying-subscriptions-from-india',
@@ -71,7 +71,7 @@ export default function GuidesPage() {
           <Link href="/store" style={{ fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
             Browse the store
           </Link>{' '}
-          — every plan states its access type and price upfront. Still unsure?{' '}
+. Every plan states its access type and price upfront. Still unsure?{' '}
           <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
             Ask on WhatsApp
           </a>{' '}

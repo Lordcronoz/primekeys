@@ -17,14 +17,14 @@ export async function POST(req: NextRequest) {
     if (!email || !name || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ message: 'Missing required fields' }, { status: 400 })
     }
-    // Bound payload size/shape — this route sends email, so it is a spam
+    // Bound payload size/shape, this route sends email, so it is a spam
     // vector if left unbounded. Rate limiting above is the first layer.
     const emailOk = typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254
     if (!emailOk || String(name).length > 100 || items.length > 20) {
       return NextResponse.json({ message: 'Invalid fields' }, { status: 400 })
     }
 
-    // Fire both in parallel — non-blocking from the client's perspective
+    // Fire both in parallel, non-blocking from the client's perspective
     Promise.allSettled([
       sendCartOrderConfirmation({ to: email, name, currency, paymentMethod: paymentMethod || 'manual', items }),
       sendCartAdminAlert({ name, email, phone: phone || '', currency, paymentMethod: paymentMethod || 'manual', items }),

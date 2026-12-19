@@ -9,7 +9,7 @@ import { TEAM_ROLES } from '@primekeys/shared'
 const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 
 // ── Phone numbers ─────────────────────────────────────────
-// Each person can have multiple numbers — all will appear in the notify list
+// Each person can have multiple numbers, all will appear in the notify list
 // Aaron has 2: company WA (customer-facing) + personal (internal)
 // Format: 91 + 10 digit number, no spaces
 const TEAM_PHONES: Record<string, Array<{ phone: string; label: string }>> = {
@@ -45,24 +45,24 @@ const MOCK_MAINTENANCE: MaintenanceWindow[] = [
 ]
 
 function buildTeamMsg(name: string, title: string, date: string, start: string, end: string) {
-  return `Hey ${name.split(' ')[0]}!\n\nPlanned Maintenance Notice from PRIMEKEYS:\n\n*${title}*\nDate: ${date}\nTime: ${start} – ${end} IST\n\nPlease be aware during this window. Thanks!\n\n— ${SENDER_SHORT}`
+  return `Hey ${name.split(' ')[0]}!\n\nPlanned Maintenance Notice from PRIMEKEYS:\n\n*${title}*\nDate: ${date}\nTime: ${start} – ${end} IST\n\nPlease be aware during this window. Thanks!\n\n,  ${SENDER_SHORT}`
 }
 
 function buildClientMsg(title: string, date: string, start: string, end: string) {
-  return `Hi!\n\nWe're scheduling a brief maintenance window:\n\n*${title}*\n${date} · ${start} – ${end} IST\n\nSome services may be briefly unavailable. We apologise for any inconvenience and will be back soon!\n\nThank you for your patience!\n\n— ${SENDER}`
+  return `Hi!\n\nWe're scheduling a brief maintenance window:\n\n*${title}*\n${date} · ${start} – ${end} IST\n\nSome services may be briefly unavailable. We apologise for any inconvenience and will be back soon!\n\nThank you for your patience!\n\n,  ${SENDER}`
 }
 
 const STATUS_STYLE: Record<MaintenanceWindow['status'], { color: string; bg: string }> = {
-  scheduled: { color: '#1a56db', bg: '#e8effc'  },
-  active:    { color: '#8a6d14', bg: '#faf3e0'  },
-  completed: { color: '#137333', bg: '#e6f4ea'  },
-  cancelled: { color: '#b3261e', bg: '#fdecea' },
+  scheduled: { color: 'var(--pk-blue)', bg: 'var(--pk-blue-bg)'  },
+  active:    { color: 'var(--pk-gold-dark)', bg: 'var(--pk-amber-bg)'  },
+  completed: { color: 'var(--pk-green)', bg: 'var(--pk-green-bg)'  },
+  cancelled: { color: 'var(--pk-red)', bg: 'var(--pk-red-bg)' },
 }
 
 const inputStyle: React.CSSProperties = {
-  height: 40, padding: '0 12px', background: '#ffffff',
-  border: '1px solid #e7e1d3', borderRadius: 9,
-  color: '#171512', fontSize: 13, outline: 'none', fontFamily: 'inherit',
+  height: 40, padding: '0 12px', background: 'var(--pk-card)',
+  border: '1px solid var(--pk-line)', borderRadius: 9,
+  color: 'var(--pk-ink)', fontSize: 13, outline: 'none', fontFamily: 'inherit',
   width: '100%', boxSizing: 'border-box',
 }
 
@@ -120,7 +120,7 @@ export function MaintenanceSection() {
 
   const selected = windows.find(w => w.id === showNotify)
 
-  // Build flat notify list — each number = one row
+  // Build flat notify list, each number = one row
   const notifyList = Object.entries(TEAM_ROLES).flatMap(([email, info]) =>
     (TEAM_PHONES[email] || [])
       .filter(e => isReal(e.phone))
@@ -137,54 +137,54 @@ export function MaintenanceSection() {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
         <div>
-          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em' }}>Maintenance</h2>
-          <p style={{ fontSize: 12, color: '#6f6a61', marginTop: 3 }}>Schedule downtime windows and notify the team.</p>
+          <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em' }}>Maintenance</h2>
+          <p style={{ fontSize: 12, color: 'var(--pk-ink-3)', marginTop: 3 }}>Schedule downtime windows and notify the team.</p>
         </div>
-        <button onClick={() => setShowForm(o => !o)} style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 16px', borderRadius: 10, background: '#171512', border: 'none', color: '#fbfaf7', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+        <button onClick={() => setShowForm(o => !o)} style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 16px', borderRadius: 10, background: 'var(--pk-ink)', border: 'none', color: 'var(--pk-paper)', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
           <Plus size={14} />New window
         </button>
       </div>
 
       {/* Numbers missing warning */}
       {pendingList.length > 0 && (
-        <div style={{ padding: '10px 14px', background: '#faf3e0', border: '1px solid #e3d3a8', borderRadius: 10, marginBottom: 16, fontSize: 12, color: '#8a6d14' }}>
-          Phone numbers missing for: {pendingList.map(p => p.name.split(' ')[0]).join(', ')} — update TEAM_PHONES in maintenance-section.tsx
+        <div style={{ padding: '10px 14px', background: 'var(--pk-amber-bg)', border: '1px solid var(--pk-line-strong)', borderRadius: 10, marginBottom: 16, fontSize: 12, color: 'var(--pk-gold-dark)' }}>
+          Phone numbers missing for: {pendingList.map(p => p.name.split(' ')[0]).join(', ')}, update TEAM_PHONES in maintenance-section.tsx
         </div>
       )}
 
       {/* Banner toggle */}
-      <div style={{ background: bannerOn ? '#faf3e0' : '#ffffff', border: `1px solid ${bannerOn ? '#e3d3a8' : '#f4f1ea'}`, borderRadius: 14, padding: '16px 20px', marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, transition: 'all 0.25s' }}>
+      <div style={{ background: bannerOn ? 'var(--pk-amber-bg)' : 'var(--pk-card)', border: `1px solid ${bannerOn ? '#e3d3a8' : 'var(--pk-paper-2)'}`, borderRadius: 14, padding: '16px 20px', marginBottom: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, transition: 'all 0.25s' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <AlertTriangle size={18} style={{ color: bannerOn ? '#8a6d14' : '#6f6a61', flexShrink: 0 }} />
+          <AlertTriangle size={18} style={{ color: bannerOn ? 'var(--pk-gold-dark)' : 'var(--pk-ink-3)', flexShrink: 0 }} />
           <div>
-            <p style={{ fontSize: 14, fontWeight: 700, color: bannerOn ? '#8a6d14' : '#171512' }}>Site-wide maintenance banner</p>
-            <p style={{ fontSize: 11, color: '#6f6a61', marginTop: 2 }}>
-              {bannerOn ? 'On — visitors see the maintenance page now.' : 'Off — visitors see the site normally.'}
+            <p style={{ fontSize: 14, fontWeight: 700, color: bannerOn ? 'var(--pk-gold-dark)' : 'var(--pk-ink)' }}>Site-wide maintenance banner</p>
+            <p style={{ fontSize: 11, color: 'var(--pk-ink-3)', marginTop: 2 }}>
+              {bannerOn ? 'On, visitors see the maintenance page now.' : 'Off, visitors see the site normally.'}
             </p>
           </div>
         </div>
-        <button type="button" role="switch" aria-checked={bannerOn} aria-label="Site-wide maintenance banner" onClick={toggleBanner} disabled={bannerSaving} style={{ width: 52, height: 32, borderRadius: 980, border: '1px solid #c9c0ab', cursor: 'pointer', background: bannerOn ? '#171512' : '#ffffff', flexShrink: 0, position: 'relative', transition: 'background 0.25s', opacity: bannerSaving ? 0.6 : 1 }}>
-          <div style={{ position: 'absolute', top: 3, left: bannerOn ? 23 : 3, width: 24, height: 24, borderRadius: '50%', background: bannerOn ? '#ffffff' : '#c9c0ab', transition: 'left 0.25s' }} />
+        <button type="button" role="switch" aria-checked={bannerOn} aria-label="Site-wide maintenance banner" onClick={toggleBanner} disabled={bannerSaving} style={{ width: 52, height: 32, borderRadius: 980, border: '1px solid var(--pk-line-strong)', cursor: 'pointer', background: bannerOn ? 'var(--pk-ink)' : 'var(--pk-card)', flexShrink: 0, position: 'relative', transition: 'background 0.25s', opacity: bannerSaving ? 0.6 : 1 }}>
+          <div style={{ position: 'absolute', top: 3, left: bannerOn ? 23 : 3, width: 24, height: 24, borderRadius: '50%', background: bannerOn ? 'var(--pk-card)' : '#c9c0ab', transition: 'left 0.25s' }} />
         </button>
       </div>
 
       {/* Add form */}
         {showForm && (
           <div style={{ overflow: 'hidden', marginBottom: 20 }}>
-            <div style={{ background: '#f4f1ea', border: '1px solid #e3d3a8', borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line-strong)', borderRadius: 14, padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))} placeholder="Maintenance title *" aria-label="Maintenance title" style={inputStyle} />
               <textarea value={form.desc} onChange={e => setForm(p => ({ ...p, desc: e.target.value }))} placeholder="What's changing? Brief description." aria-label="What's changing? Brief description." rows={2} style={{ ...inputStyle, height: 'auto', padding: '8px 12px', resize: 'none' }} />
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
-                <input type="date" aria-label="Maintenance date" value={form.scheduledFor} onChange={e => setForm(p => ({ ...p, scheduledFor: e.target.value }))} style={{ ...inputStyle, colorScheme: 'light' }} />
-                <input type="time" aria-label="Start time" value={form.startTime} onChange={e => setForm(p => ({ ...p, startTime: e.target.value }))} style={{ ...inputStyle, colorScheme: 'light' }} />
-                <input type="time" aria-label="End time" value={form.endTime} onChange={e => setForm(p => ({ ...p, endTime: e.target.value }))} style={{ ...inputStyle, colorScheme: 'light' }} />
+                <input type="date" aria-label="Maintenance date" value={form.scheduledFor} onChange={e => setForm(p => ({ ...p, scheduledFor: e.target.value }))} style={{ ...inputStyle }} />
+                <input type="time" aria-label="Start time" value={form.startTime} onChange={e => setForm(p => ({ ...p, startTime: e.target.value }))} style={{ ...inputStyle }} />
+                <input type="time" aria-label="End time" value={form.endTime} onChange={e => setForm(p => ({ ...p, endTime: e.target.value }))} style={{ ...inputStyle }} />
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
                 <button onClick={handleAdd} disabled={adding || !form.title.trim() || !form.scheduledFor}
-                  style={{ height: 40, padding: '0 18px', background: '#171512', border: 'none', color: '#fbfaf7', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  {adding ? <div style={{ width: 13, height: 13, border: '2px solid rgba(255,255,255,0.35)', borderTopColor: '#ffffff', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} /> : <><Check size={13} />Schedule</>}
+                  style={{ height: 40, padding: '0 18px', background: 'var(--pk-ink)', border: 'none', color: 'var(--pk-paper)', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  {adding ? <div style={{ width: 13, height: 13, border: '2px solid rgba(255,255,255,0.35)', borderTopColor: 'var(--pk-card)', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} /> : <><Check size={13} />Schedule</>}
                 </button>
-                <button onClick={() => setShowForm(false)} style={{ height: 40, padding: '0 14px', background: 'transparent', border: '1px solid #e7e1d3', color: '#4c4740', borderRadius: 9, fontSize: 12, cursor: 'pointer' }}>Cancel</button>
+                <button onClick={() => setShowForm(false)} style={{ height: 40, padding: '0 14px', background: 'transparent', border: '1px solid var(--pk-line)', color: 'var(--pk-ink-2)', borderRadius: 9, fontSize: 12, cursor: 'pointer' }}>Cancel</button>
               </div>
             </div>
           </div>
@@ -192,7 +192,7 @@ export function MaintenanceSection() {
 
       {/* Windows list */}
       {windows.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '48px 0', color: '#4c4740' }}>
+        <div style={{ textAlign: 'center', padding: '48px 0', color: 'var(--pk-ink-2)' }}>
           <AlertTriangle size={28} style={{ marginBottom: 12, opacity: 0.3 }} />
           <p style={{ fontSize: 14 }}>No maintenance windows yet.</p>
         </div>
@@ -201,21 +201,21 @@ export function MaintenanceSection() {
           {windows.map(w => {
             const s = STATUS_STYLE[w.status]
             return (
-              <div key={w.id} style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 14, padding: '16px 20px' }}>
+              <div key={w.id} style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 14, padding: '16px 20px' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 6, flexWrap: 'wrap' }}>
-                      <p style={{ fontSize: 14, fontWeight: 700, color: '#171512' }}>{w.title}</p>
+                      <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--pk-ink)' }}>{w.title}</p>
                       <span style={{ fontSize: 9, padding: '1px 7px', borderRadius: 4, background: s.bg, color: s.color, fontWeight: 700, letterSpacing: '0.06em' }}>{w.status.toUpperCase()}</span>
                     </div>
-                    {w.desc && <p style={{ fontSize: 12, color: '#4c4740', lineHeight: 1.5, marginBottom: 8 }}>{w.desc}</p>}
-                    <div style={{ display: 'flex', gap: 16, fontSize: 11, color: '#6f6a61', flexWrap: 'wrap' }}>
+                    {w.desc && <p style={{ fontSize: 12, color: 'var(--pk-ink-2)', lineHeight: 1.5, marginBottom: 8 }}>{w.desc}</p>}
+                    <div style={{ display: 'flex', gap: 16, fontSize: 11, color: 'var(--pk-ink-3)', flexWrap: 'wrap' }}>
                       <span>{new Date(w.scheduledFor + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       <span>{w.startTime} – {w.endTime} IST</span>
                     </div>
                   </div>
                   {w.status === 'scheduled' && (
-                    <button onClick={() => setShowNotify(w.id)} style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 14px', borderRadius: 8, background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontSize: 11, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                    <button onClick={() => setShowNotify(w.id)} style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 14px', borderRadius: 8, background: 'var(--pk-green-bg)', border: '1px solid var(--pk-green-line)', color: 'var(--pk-green)', fontSize: 11, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}>
                       <MessageCircle size={12} />Notify team
                     </button>
                   )}
@@ -233,38 +233,38 @@ export function MaintenanceSection() {
             onClick={() => setShowNotify(null)}>
             <div
               onClick={e => e.stopPropagation()}
-              style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 20, padding: 24, maxWidth: 500, width: '100%', maxHeight: '85vh', overflowY: 'auto' }}>
+              style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 20, padding: 24, maxWidth: 500, width: '100%', maxHeight: '85vh', overflowY: 'auto' }}>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                <p style={{ fontSize: 15, fontWeight: 700, color: '#171512' }}>Notify team</p>
-                <button type="button" aria-label="Close" onClick={() => setShowNotify(null)} style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4c4740', background: 'none', border: 'none', cursor: 'pointer' }}><X size={16} /></button>
+                <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--pk-ink)' }}>Notify team</p>
+                <button type="button" aria-label="Close" onClick={() => setShowNotify(null)} style={{ width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--pk-ink-2)', background: 'none', border: 'none', cursor: 'pointer' }}><X size={16} /></button>
               </div>
-              <p style={{ fontSize: 12, color: '#8a6d14', fontWeight: 600, marginBottom: 4 }}>{selected.title}</p>
-              <p style={{ fontSize: 11, color: '#6f6a61', marginBottom: 16 }}>Messages are pre-filled. Tap WhatsApp to send directly.</p>
+              <p style={{ fontSize: 12, color: 'var(--pk-gold-dark)', fontWeight: 600, marginBottom: 4 }}>{selected.title}</p>
+              <p style={{ fontSize: 11, color: 'var(--pk-ink-3)', marginBottom: 16 }}>Messages are pre-filled. Tap WhatsApp to send directly.</p>
 
               {/* Team WA rows */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
                 {notifyList.length === 0 ? (
-                  <p style={{ fontSize: 12, color: '#6f6a61', fontStyle: 'italic' }}>No valid phone numbers set yet.</p>
+                  <p style={{ fontSize: 12, color: 'var(--pk-ink-3)', fontStyle: 'italic' }}>No valid phone numbers set yet.</p>
                 ) : notifyList.map((entry, i) => {
                   const waLink = `https://wa.me/${entry.phone}?text=${encodeURIComponent(buildTeamMsg(entry.name, selected.title, selected.scheduledFor, selected.startTime, selected.endTime))}`
                   const isCompany = entry.label === 'Company WA'
                   return (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', background: '#ffffff', borderRadius: 10, border: '1px solid #e7e1d3' }}>
-                      <div style={{ width: 32, height: 32, borderRadius: 8, background: isCompany ? '#f4f1ea' : '#e8effc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 800, color: isCompany ? '#8a6d14' : '#1a56db', flexShrink: 0 }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', background: 'var(--pk-card)', borderRadius: 10, border: '1px solid var(--pk-line)' }}>
+                      <div style={{ width: 32, height: 32, borderRadius: 8, background: isCompany ? 'var(--pk-paper-2)' : '#e8effc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 800, color: isCompany ? 'var(--pk-gold-dark)' : '#1a56db', flexShrink: 0 }}>
                         {entry.name.charAt(0)}
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                          <p style={{ fontSize: 12, fontWeight: 700, color: '#171512' }}>{entry.name}</p>
-                          <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: isCompany ? '#f4f1ea' : '#e8effc', color: isCompany ? '#8a6d14' : '#1a56db', fontWeight: 700 }}>
+                          <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-ink)' }}>{entry.name}</p>
+                          <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: isCompany ? 'var(--pk-paper-2)' : '#e8effc', color: isCompany ? 'var(--pk-gold-dark)' : '#1a56db', fontWeight: 700 }}>
                             {entry.label}
                           </span>
                         </div>
-                        <p style={{ fontSize: 10, color: '#6f6a61' }}>{entry.title}</p>
+                        <p style={{ fontSize: 10, color: 'var(--pk-ink-3)' }}>{entry.title}</p>
                       </div>
                       <a href={waLink} target="_blank" rel="noreferrer"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 36, padding: '0 12px', borderRadius: 7, textDecoration: 'none', background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}>
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 36, padding: '0 12px', borderRadius: 7, textDecoration: 'none', background: 'var(--pk-green-bg)', border: '1px solid var(--pk-green-line)', color: 'var(--pk-green)', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}>
                         <MessageCircle size={11} />WhatsApp
                       </a>
                     </div>
@@ -273,17 +273,17 @@ export function MaintenanceSection() {
               </div>
 
               {/* Client broadcast */}
-              <div style={{ borderTop: '1px solid #e7e1d3', paddingTop: 16 }}>
+              <div style={{ borderTop: '1px solid var(--pk-line)', paddingTop: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                  <p style={{ fontSize: 11, fontWeight: 700, color: '#4c4740', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Client broadcast message</p>
+                  <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--pk-ink-2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Client broadcast message</p>
                   <button onClick={() => {
                     navigator.clipboard.writeText(buildClientMsg(selected.title, selected.scheduledFor, selected.startTime, selected.endTime)).catch(() => {})
                     setCopied(true); setTimeout(() => setCopied(false), 2000)
-                  }} style={{ display: 'flex', alignItems: 'center', gap: 5, height: 36, padding: '0 12px', borderRadius: 7, background: copied ? '#e6f4ea' : '#f4f1ea', border: `1px solid ${copied ? '#bfe0cc' : '#f4f1ea'}`, color: copied ? '#137333' : '#4c4740', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
+                  }} style={{ display: 'flex', alignItems: 'center', gap: 5, height: 36, padding: '0 12px', borderRadius: 7, background: copied ? '#e6f4ea' : 'var(--pk-paper-2)', border: `1px solid ${copied ? '#bfe0cc' : 'var(--pk-paper-2)'}`, color: copied ? 'var(--pk-green)' : 'var(--pk-ink-2)', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
                     {copied ? <><Check size={11} />Copied</> : <><Copy size={11} />Copy</>}
                   </button>
                 </div>
-                <pre style={{ fontFamily: 'inherit', fontSize: 11, color: '#4c4740', background: '#ffffff', borderRadius: 9, padding: '12px 14px', whiteSpace: 'pre-wrap', lineHeight: 1.7, border: '1px solid #e7e1d3', margin: 0 }}>
+                <pre style={{ fontFamily: 'inherit', fontSize: 11, color: 'var(--pk-ink-2)', background: 'var(--pk-card)', borderRadius: 9, padding: '12px 14px', whiteSpace: 'pre-wrap', lineHeight: 1.7, border: '1px solid var(--pk-line)', margin: 0 }}>
                   {buildClientMsg(selected.title, selected.scheduledFor, selected.startTime, selected.endTime)}
                 </pre>
               </div>

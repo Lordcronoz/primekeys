@@ -7,7 +7,7 @@ import { signInAnonymously } from 'firebase/auth'
 import { sendCredentials, sendCredentialsAlert } from '@/lib/backend/resend'
 import { getCredentialsDeliveryLink } from '@/lib/backend/whatsapp'
 
-/** Inline secret check — no firebase-admin dependency */
+/** Inline secret check, no firebase-admin dependency */
 function checkSecret(req: NextRequest) {
   const secret = req.headers.get('x-admin-secret') || ''
   const expected = process.env.ADMIN_SECRET
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
       await signInAnonymously(auth)
     }
 
-    // 1. Read order (client SDK — no Admin needed)
+    // 1. Read order (client SDK, no Admin needed)
     const orderSnap = await getDoc(doc(db, 'orders', orderId))
     if (!orderSnap.exists()) {
       return NextResponse.json({ message: 'Order not found' }, { status: 404 })

@@ -31,7 +31,7 @@ export async function requireAuth(req: NextRequest): Promise<{ ctx: AuthContext;
       ctx: {
         uid:   decoded.uid,
         email: decoded.email,
-        // Team role requires a verified email — otherwise anyone could
+        // Team role requires a verified email, otherwise anyone could
         // pre-register a team address with a password and inherit access.
         role:  decoded.email_verified ? (TEAM_ROLES[decoded.email || ''] || 'client') : 'client',
       },

@@ -31,42 +31,42 @@ const DEFAULT_TEMPLATES: Template[] = [
   {
     id: 'birthday',
     trigger: 'Birthday',
-    color: '#b3261e',
-    body: `Hey {{name}}! The whole PRIMEKEYS team wishes you a very Happy Birthday! We hope your day is as amazing as you are. As a little gift from us, use code *{{ref_code}}* for 10% off your next renewal.\n\n— Team PRIMEKEYS`,
+    color: 'var(--pk-red)',
+    body: `Hey {{name}}! The whole PRIMEKEYS team wishes you a very Happy Birthday! We hope your day is as amazing as you are. As a little gift from us, use code *{{ref_code}}* for 10% off your next renewal.\n\n,  Team PRIMEKEYS`,
   },
   {
     id: 'renewal_7d',
     trigger: '7-Day Renewal Reminder',
-    color: '#8a6d14',
-    body: `Hi {{name}},\n\nYour *{{service}}* subscription is expiring in *7 days* ({{expiry_date}}).\n\nRenew now to keep enjoying uninterrupted access! Drop us a message here or visit primekeys.in\n\n— Team PRIMEKEYS`,
+    color: 'var(--pk-gold-dark)',
+    body: `Hi {{name}},\n\nYour *{{service}}* subscription is expiring in *7 days* ({{expiry_date}}).\n\nRenew now to keep enjoying uninterrupted access! Drop us a message here or visit primekeys.in\n\n,  Team PRIMEKEYS`,
   },
   {
     id: 'renewal_1d',
     trigger: '1-Day Renewal Reminder',
-    color: '#b3261e',
-    body: `Hi {{name}},\n\nLast reminder — your *{{service}}* subscription expires *tomorrow*.\n\nReply here or visit primekeys.in to renew instantly. Don't lose access!\n\n— Team PRIMEKEYS`,
+    color: 'var(--pk-red)',
+    body: `Hi {{name}},\n\nLast reminder, your *{{service}}* subscription expires *tomorrow*.\n\nReply here or visit primekeys.in to renew instantly. Don't lose access!\n\n,  Team PRIMEKEYS`,
   },
   {
     id: 'welcome',
     trigger: 'Welcome Message',
-    color: '#137333',
-    body: `Welcome to PRIMEKEYS {{name}}!\n\nYour *{{service}}* subscription is now active and ready to use.\n\nYour referral code is *{{ref_code}}* — share it with friends and get 10% off every renewal they make. No limits!\n\nNeed help? Just message us here anytime.\n\n— Team PRIMEKEYS`,
+    color: 'var(--pk-green)',
+    body: `Welcome to PRIMEKEYS {{name}}!\n\nYour *{{service}}* subscription is now active and ready to use.\n\nYour referral code is *{{ref_code}}*, share it with friends and get 10% off every renewal they make. No limits!\n\nNeed help? Just message us here anytime.\n\n,  Team PRIMEKEYS`,
   },
   {
     id: 'festival',
     trigger: 'Festival Greeting',
-    color: '#8a6d14',
-    body: `{{festival_message}}\n\nFrom all of us at PRIMEKEYS — thank you for being part of our family {{name}}!\n\n— Team PRIMEKEYS`,
+    color: 'var(--pk-gold-dark)',
+    body: `{{festival_message}}\n\nFrom all of us at PRIMEKEYS, thank you for being part of our family {{name}}!\n\n,  Team PRIMEKEYS`,
   },
   {
     id: 'maintenance',
     trigger: 'Maintenance Notice',
-    color: '#1a56db',
-    body: `Hi {{name}},\n\nWe're scheduling a brief maintenance window on *{{maintenance_date}}* from *{{start_time}}* to *{{end_time}}*.\n\nDuring this time, some services may be briefly unavailable. We apologise for the inconvenience and will be back better than ever!\n\n— Team PRIMEKEYS`,
+    color: 'var(--pk-blue)',
+    body: `Hi {{name}},\n\nWe're scheduling a brief maintenance window on *{{maintenance_date}}* from *{{start_time}}* to *{{end_time}}*.\n\nDuring this time, some services may be briefly unavailable. We apologise for the inconvenience and will be back better than ever!\n\n,  Team PRIMEKEYS`,
   },
 ]
 
-// Lucide icon map — no emojis on the UI
+// Lucide icon map, no emojis on the UI
 const TEMPLATE_ICONS: Record<string, React.ElementType> = {
   birthday:    Gift,
   renewal_7d:  Clock,
@@ -78,10 +78,10 @@ const TEMPLATE_ICONS: Record<string, React.ElementType> = {
 
 // ─── Quick WA Templates ───────────────────────────────────────────────────────
 const QUICK_TEMPLATES = [
-  { label: 'Credentials Delivered', body: `Hi! Your {{service}} credentials have been delivered to this chat. Enjoy! — PRIMEKEYS` },
-  { label: 'Payment Received',      body: `Hi! We've received your payment for {{service}}. Your subscription is now active. — PRIMEKEYS` },
-  { label: 'Custom Order Ready',    body: `Hi! Your custom order is ready. Please check your email or reply here for details. — PRIMEKEYS` },
-  { label: 'Referral Credited',     body: `Hi! A referral discount has been applied to your account. Your next renewal gets 10% off! — PRIMEKEYS` },
+  { label: 'Credentials Delivered', body: `Hi! Your {{service}} credentials have been delivered to this chat. Enjoy!, PRIMEKEYS` },
+  { label: 'Payment Received',      body: `Hi! We've received your payment for {{service}}. Your subscription is now active., PRIMEKEYS` },
+  { label: 'Custom Order Ready',    body: `Hi! Your custom order is ready. Please check your email or reply here for details., PRIMEKEYS` },
+  { label: 'Referral Credited',     body: `Hi! A referral discount has been applied to your account. Your next renewal gets 10% off!, PRIMEKEYS` },
 ]
 
 export function MessagingSection() {
@@ -141,15 +141,15 @@ export function MessagingSection() {
   return (
     <div>
       <div style={{ marginBottom: 24 }}>
-        <h2 style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em' }}>Messaging &amp; automation</h2>
-        <p style={{ fontSize: 12, color: '#6f6a61', marginTop: 3 }}>WhatsApp templates that send when their trigger condition is met.</p>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em' }}>Messaging &amp; automation</h2>
+        <p style={{ fontSize: 12, color: 'var(--pk-ink-3)', marginTop: 3 }}>WhatsApp templates that send when their trigger condition is met.</p>
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: 4, marginBottom: 24, background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 980, padding: 4, width: 'fit-content', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 4, marginBottom: 24, background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 980, padding: 4, width: 'fit-content', flexWrap: 'wrap' }}>
         {TABS.map(tab => (
           <button type="button" aria-pressed={activeTab === tab.key} key={tab.key} onClick={() => setActiveTab(tab.key)}
-            style={{ height: 40, padding: '0 16px', borderRadius: 980, border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600, fontFamily: 'inherit', background: activeTab === tab.key ? '#171512' : 'transparent', color: activeTab === tab.key ? '#ffffff' : '#6f6a61', transition: 'all 0.15s' }}>
+            style={{ height: 40, padding: '0 16px', borderRadius: 980, border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600, fontFamily: 'inherit', background: activeTab === tab.key ? 'var(--pk-ink)' : 'transparent', color: activeTab === tab.key ? 'var(--pk-on-primary)' : 'var(--pk-ink-3)', transition: 'all 0.15s' }}>
             {tab.label}
           </button>
         ))}
@@ -158,11 +158,11 @@ export function MessagingSection() {
       {/* ── Automation Templates ─────────────────────────────────────────────── */}
       {activeTab === 'automation' && (
         <div>
-          <div style={{ background: '#e8effc', border: '1px solid #c3d4f5', borderRadius: 12, padding: '12px 16px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Bell size={14} style={{ color: '#1a56db', flexShrink: 0 }} />
-            <p style={{ fontSize: 12, color: '#1a56db', lineHeight: 1.6 }}>
+          <div style={{ background: 'var(--pk-blue-bg)', border: '1px solid #c3d4f5', borderRadius: 12, padding: '12px 16px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Bell size={14} style={{ color: 'var(--pk-blue)', flexShrink: 0 }} />
+            <p style={{ fontSize: 12, color: 'var(--pk-blue)', lineHeight: 1.6 }}>
               These templates fire automatically via a daily Firebase Cloud Function. Variables like{' '}
-              <code style={{ background: '#f4f1ea', padding: '0 4px', borderRadius: 3, fontSize: 11 }}>{'{{name}}'}</code>{' '}
+              <code style={{ background: 'var(--pk-paper-2)', padding: '0 4px', borderRadius: 3, fontSize: 11 }}>{'{{name}}'}</code>{' '}
               are replaced with real client data. Connect your WhatsApp API key in Settings to activate.
             </p>
           </div>
@@ -171,24 +171,24 @@ export function MessagingSection() {
             {templates.map(t => {
               const IconComp = TEMPLATE_ICONS[t.id] || Bell
               return (
-                <div key={t.id} style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 14, overflow: 'hidden' }}>
+                <div key={t.id} style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 14, overflow: 'hidden' }}>
                   {/* Card header */}
-                  <div style={{ padding: '12px 16px', borderBottom: '1px solid #e7e1d3', display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'space-between' }}>
+                  <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--pk-line)', display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                       <div style={{ width: 28, height: 28, borderRadius: 8, background: `${t.color}18`, border: `1px solid ${t.color}33`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <IconComp size={13} style={{ color: t.color }} />
                       </div>
-                      <p style={{ fontSize: 13, fontWeight: 700, color: '#171512' }}>{t.trigger}</p>
-                      <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: '#e6f4ea', border: '1px solid #bfe0cc', color: '#137333', fontWeight: 700 }}>ACTIVE</span>
+                      <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-ink)' }}>{t.trigger}</p>
+                      <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: 'var(--pk-green-bg)', border: '1px solid var(--pk-green-line)', color: 'var(--pk-green)', fontWeight: 700 }}>ACTIVE</span>
                     </div>
                     <div style={{ display: 'flex', gap: 6 }}>
                       <button
                         onClick={() => { if (editId === t.id) { setEditId(null) } else { setEditId(t.id); setEditBody(t.body) } }}
-                        style={{ fontSize: 11, color: '#8a6d14', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                        style={{ fontSize: 11, color: 'var(--pk-gold-dark)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                         {editId === t.id ? 'Cancel' : 'Edit'}
                       </button>
                       <button onClick={() => copy(t.body, t.id)}
-                        style={{ fontSize: 11, color: copied === t.id ? '#137333' : '#6f6a61', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}>
+                        style={{ fontSize: 11, color: copied === t.id ? 'var(--pk-green)' : 'var(--pk-ink-3)', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}>
                         {copied === t.id ? <Check size={11} /> : <Copy size={11} />}
                         {copied === t.id ? 'Copied' : 'Copy'}
                       </button>
@@ -203,21 +203,21 @@ export function MessagingSection() {
                           value={editBody}
                           onChange={e => setEditBody(e.target.value)}
                           rows={6}
-                          style={{ width: '100%', padding: '10px 12px', background: '#ffffff', border: '1px solid #c9c0ab', borderRadius: 9, color: '#171512', fontSize: 13, lineHeight: 1.7, outline: 'none', fontFamily: 'inherit', resize: 'vertical', boxSizing: 'border-box' }}
+                          style={{ width: '100%', padding: '10px 12px', background: 'var(--pk-card)', border: '1px solid var(--pk-line-strong)', borderRadius: 9, color: 'var(--pk-ink)', fontSize: 13, lineHeight: 1.7, outline: 'none', fontFamily: 'inherit', resize: 'vertical', boxSizing: 'border-box' }}
                         />
                         <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                           <button onClick={saveEdit} disabled={saving}
-                            style={{ height: 40, padding: '0 18px', background: '#171512', border: '1px solid #171512', color: '#ffffff', borderRadius: 980, fontSize: 12, fontWeight: 700, fontFamily: 'inherit', cursor: saving ? 'not-allowed' : 'pointer' }}>
+                            style={{ height: 40, padding: '0 18px', background: 'var(--pk-ink)', border: '1px solid var(--pk-ink)', color: 'var(--pk-on-primary)', borderRadius: 980, fontSize: 12, fontWeight: 700, fontFamily: 'inherit', cursor: saving ? 'not-allowed' : 'pointer' }}>
                             {saving ? 'Saving…' : 'Save template'}
                           </button>
                           <button onClick={() => setEditId(null)}
-                            style={{ height: 40, padding: '0 14px', background: 'transparent', fontFamily: 'inherit', border: '1px solid #e7e1d3', color: '#4c4740', borderRadius: 7, fontSize: 11, cursor: 'pointer' }}>
+                            style={{ height: 40, padding: '0 14px', background: 'transparent', fontFamily: 'inherit', border: '1px solid var(--pk-line)', color: 'var(--pk-ink-2)', borderRadius: 7, fontSize: 11, cursor: 'pointer' }}>
                             Discard
                           </button>
                         </div>
                       </div>
                     ) : (
-                      <pre style={{ fontFamily: 'inherit', fontSize: 12, color: '#4c4740', whiteSpace: 'pre-wrap', lineHeight: 1.7, margin: 0 }}>{t.body}</pre>
+                      <pre style={{ fontFamily: 'inherit', fontSize: 12, color: 'var(--pk-ink-2)', whiteSpace: 'pre-wrap', lineHeight: 1.7, margin: 0 }}>{t.body}</pre>
                     )}
                   </div>
                 </div>
@@ -231,17 +231,17 @@ export function MessagingSection() {
       {activeTab === 'quick' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
           {QUICK_TEMPLATES.map((t, i) => (
-            <div key={i} style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 14, padding: 16 }}>
+            <div key={i} style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 14, padding: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                <p style={{ fontSize: 13, fontWeight: 700, color: '#171512' }}>{t.label}</p>
+                <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-ink)' }}>{t.label}</p>
                 <button
                   onClick={() => copy(t.body, `q${i}`)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 4, height: 36, padding: '0 12px', borderRadius: 980, fontFamily: 'inherit', background: copied === `q${i}` ? '#e6f4ea' : '#f4f1ea', border: `1px solid ${copied === `q${i}` ? '#e6f4ea' : '#f4f1ea'}`, color: copied === `q${i}` ? '#137333' : '#6f6a61', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ display: 'flex', alignItems: 'center', gap: 4, height: 36, padding: '0 12px', borderRadius: 980, fontFamily: 'inherit', background: copied === `q${i}` ? '#e6f4ea' : 'var(--pk-paper-2)', border: `1px solid ${copied === `q${i}` ? '#e6f4ea' : 'var(--pk-paper-2)'}`, color: copied === `q${i}` ? 'var(--pk-green)' : 'var(--pk-ink-3)', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>
                   {copied === `q${i}` ? <Check size={11} /> : <Copy size={11} />}
                   {copied === `q${i}` ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <p style={{ fontSize: 12, color: '#4c4740', lineHeight: 1.6 }}>{t.body}</p>
+              <p style={{ fontSize: 12, color: 'var(--pk-ink-2)', lineHeight: 1.6 }}>{t.body}</p>
             </div>
           ))}
         </div>
@@ -249,23 +249,23 @@ export function MessagingSection() {
 
       {/* ── Message Log ──────────────────────────────────────────────────────── */}
       {activeTab === 'log' && (
-        <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16, overflow: 'hidden' }}>
-          <div style={{ padding: '12px 20px', borderBottom: '1px solid #e7e1d3' }}>
-            <p style={{ fontSize: 13, fontWeight: 700, color: '#171512' }}>Sent messages</p>
+        <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 16, overflow: 'hidden' }}>
+          <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--pk-line)' }}>
+            <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-ink)' }}>Sent messages</p>
           </div>
           {messageLogs.map((log, i) => (
-            <div key={log.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', borderBottom: i < messageLogs.length - 1 ? '1px solid #f4f1ea' : 'none' }}>
-              <div style={{ width: 32, height: 32, borderRadius: 9, background: '#e6f4ea', border: '1px solid #bfe0cc', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <MessageCircle size={14} style={{ color: '#137333' }} />
+            <div key={log.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', borderBottom: i < messageLogs.length - 1 ? '1px solid var(--pk-paper-2)' : 'none' }}>
+              <div style={{ width: 32, height: 32, borderRadius: 9, background: 'var(--pk-green-bg)', border: '1px solid var(--pk-green-line)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <MessageCircle size={14} style={{ color: 'var(--pk-green)' }} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 2 }}>
-                  <p style={{ fontSize: 13, fontWeight: 600, color: '#171512' }}>{log.client}</p>
-                  <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: '#e8effc', color: '#1a56db', fontWeight: 700 }}>{log.type.toUpperCase()}</span>
+                  <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--pk-ink)' }}>{log.client}</p>
+                  <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: 'var(--pk-blue-bg)', color: 'var(--pk-blue)', fontWeight: 700 }}>{log.type.toUpperCase()}</span>
                 </div>
-                <p style={{ fontSize: 11, color: '#6f6a61' }}>{log.preview}</p>
+                <p style={{ fontSize: 11, color: 'var(--pk-ink-3)' }}>{log.preview}</p>
               </div>
-              <p style={{ fontSize: 10, color: '#4c4740' }}>{new Date(log.sentAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p>
+              <p style={{ fontSize: 10, color: 'var(--pk-ink-2)' }}>{new Date(log.sentAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p>
             </div>
           ))}
         </div>
@@ -275,19 +275,19 @@ export function MessagingSection() {
       {activeTab === 'festivals' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
           {FESTIVAL_CALENDAR.map((f, i) => (
-            <div key={i} style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 12, padding: '14px 16px' }}>
+            <div key={i} style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 12, padding: '14px 16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
-                <p style={{ fontSize: 13, fontWeight: 700, color: '#171512' }}>{f.name}</p>
-                <span style={{ fontSize: 10, color: '#8a6d14', fontWeight: 600, whiteSpace: 'nowrap', marginLeft: 6 }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-ink)' }}>{f.name}</p>
+                <span style={{ fontSize: 10, color: 'var(--pk-gold-dark)', fontWeight: 600, whiteSpace: 'nowrap', marginLeft: 6 }}>
                   {new Date(2026, f.month - 1, f.day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                 </span>
               </div>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
                 {f.regions.map(r => (
-                  <span key={r} style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: r === 'ALL' ? '#f4f1ea' : '#f4f1ea', color: r === 'ALL' ? '#8a6d14' : '#6f6a61', fontWeight: 700 }}>{r}</span>
+                  <span key={r} style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: r === 'ALL' ? 'var(--pk-paper-2)' : 'var(--pk-paper-2)', color: r === 'ALL' ? 'var(--pk-gold-dark)' : 'var(--pk-ink-3)', fontWeight: 700 }}>{r}</span>
                 ))}
               </div>
-              <p style={{ fontSize: 11, color: '#6f6a61', lineHeight: 1.5 }}>{f.desc}</p>
+              <p style={{ fontSize: 11, color: 'var(--pk-ink-3)', lineHeight: 1.5 }}>{f.desc}</p>
             </div>
           ))}
         </div>

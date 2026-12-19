@@ -68,7 +68,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
           {pricing.displayOriginal && <s>{pricing.displayOriginal}</s>}
         </p>
         {pricing.displayMarket && pricing.displaySavings && (
-          <p className="pk-card-save">Officially {pricing.displayMarket}/mo — you save {pricing.displaySavings}</p>
+          <p className="pk-card-save">Officially {pricing.displayMarket}/mo, you save {pricing.displaySavings}</p>
         )}
         <div className="pk-card-actions">
           <Link href={`/store/${product.id}`} className="pk-card-view">

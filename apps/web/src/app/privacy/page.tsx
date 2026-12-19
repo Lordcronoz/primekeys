@@ -7,20 +7,20 @@ export default function PrivacyPolicy() {
 
         {/* Header */}
         <div style={{ marginBottom: 56 }}>
-          <p style={{ fontSize: 12, color: '#8a6d14', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
-          <h1 style={{ fontSize: 'clamp(34px, 5vw, 48px)', fontWeight: 700, color: '#171512', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 16 }}>Privacy Policy</h1>
-          <p style={{ fontSize: 13.5, color: '#6f6a61' }}>Last updated: March 2026</p>
-          <div style={{ height: 1, background: '#e7e1d3', marginTop: 32 }} />
+          <p style={{ fontSize: 12, color: 'var(--pk-gold-dark)', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
+          <h1 style={{ fontSize: 'clamp(34px, 5vw, 48px)', fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 16 }}>Privacy Policy</h1>
+          <p style={{ fontSize: 13.5, color: 'var(--pk-ink-3)' }}>Last updated: March 2026</p>
+          <div style={{ height: 1, background: 'var(--pk-line)', marginTop: 32 }} />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
 
           <Section title="1. Who We Are">
-            PRIMEKEYS is a digital subscription reselling service operated under S&M Holdings, based in India. We sell access to premium digital platforms including Netflix, Spotify, YouTube Premium, ChatGPT Plus, and others at discounted prices. You can reach us at <a href="https://wa.me/918111956481" style={{ color: '#8a6d14', fontWeight: 600, textUnderlineOffset: 3 }}>+91 8111956481</a> or <a href="mailto:admin@primekeys.app" style={{ color: '#8a6d14', fontWeight: 600, textUnderlineOffset: 3 }}>admin@primekeys.app</a>.
+            PRIMEKEYS is a digital subscription reselling service operated under S&M Holdings, based in India. We sell access to premium digital platforms including Netflix, Spotify, YouTube Premium, ChatGPT Plus, and others at discounted prices. You can reach us at <a href="https://wa.me/918111956481" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600, textUnderlineOffset: 3 }}>+91 8111956481</a> or <a href="mailto:admin@primekeys.app" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600, textUnderlineOffset: 3 }}>admin@primekeys.app</a>.
           </Section>
 
           <Section title="2. Information We Collect">
-            When you place an order or create an account with us, we collect the following information: your full name, email address, WhatsApp number, and payment reference details such as UPI transaction IDs. We do not collect or store your payment card details — all payments are processed directly via UPI or Wise. We also collect basic usage data such as pages visited and browser type to improve our service.
+            When you place an order or create an account with us, we collect the following information: your full name, email address, WhatsApp number, and payment reference details such as UPI transaction IDs. We do not collect or store your payment card details, all payments are processed directly via UPI or Wise. We also collect basic usage data such as pages visited and browser type to improve our service.
           </Section>
 
           <Section title="3. How We Use Your Information">
@@ -66,16 +66,16 @@ export default function PrivacyPolicy() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 style={{ fontSize: 17, fontWeight: 700, color: '#171512', marginBottom: 10, letterSpacing: '-0.02em' }}>{title}</h2>
-      <p style={{ fontSize: 15.5, color: '#4c4740', lineHeight: 1.75 }}>{children}</p>
+      <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 10, letterSpacing: '-0.02em' }}>{title}</h2>
+      <p style={{ fontSize: 15.5, color: 'var(--pk-ink-2)', lineHeight: 1.75 }}>{children}</p>
     </div>
   )
 }
 
 function BackToHome() {
   return (
-    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid #e7e1d3' }}>
-      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 14, fontWeight: 600, color: '#8a6d14', textDecoration: 'none' }}>← Back to Home</Link>
+    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid var(--pk-line)' }}>
+      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 14, fontWeight: 600, color: 'var(--pk-gold-dark)', textDecoration: 'none' }}>← Back to Home</Link>
     </div>
   )
 }

@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     })),
 
-    // Product pages — these are the pages buyers search for by name.
+    // Product pages, these are the pages buyers search for by name.
     // Admin-added custom products are not known at build time; they are
     // still reachable and indexable via store internal links.
     ...PRODUCTS.map(p => ({

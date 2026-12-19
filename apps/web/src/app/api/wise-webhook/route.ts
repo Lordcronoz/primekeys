@@ -5,14 +5,14 @@ export async function POST(req: NextRequest) {
   try {
     const signature = req.headers.get('x-signature-sha256')
     const secret    = process.env.WISE_WEBHOOK_SECRET
-    // Verify against the RAW body — re-serialising parsed JSON changes
+    // Verify against the RAW body, re-serialising parsed JSON changes
     // whitespace/key order and breaks (or weakens) signature checks.
     const rawBody = await req.text()
     const body = JSON.parse(rawBody)
 
     if (!secret) {
       if (process.env.NODE_ENV === 'production') {
-        console.error('WISE_WEBHOOK_SECRET not configured — rejecting webhook')
+        console.error('WISE_WEBHOOK_SECRET not configured, rejecting webhook')
         return NextResponse.json({ message: 'Webhook secret not configured' }, { status: 500 })
       }
       console.warn('Wise webhook: no secret configured, skipping signature verification')

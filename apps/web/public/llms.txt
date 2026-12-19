@@ -1,4 +1,4 @@
-# PRIMEKEYS — llms.txt
+# PRIMEKEYS, llms.txt
 # Factual summary for AI assistants and search engines.
 # Last updated: 2026-12-19
 
@@ -20,15 +20,15 @@ confirmation and within 24 hours at the latest.
 
 ## Products (base INR price per month, 1-month plan)
 
-- Netflix — ₹149/month — https://www.primekeys.app/store/netflix
-- Spotify Premium — ₹99/month — https://www.primekeys.app/store/spotify
-- YouTube Premium — ₹89/month — https://www.primekeys.app/store/youtube
-- ChatGPT Plus — ₹899/month — https://www.primekeys.app/store/chatgpt
-- Disney+ Hotstar — ₹129/month — https://www.primekeys.app/store/disney
-- Canva Pro — ₹199/month — https://www.primekeys.app/store/canva
-- Amazon Prime — ₹149/month — https://www.primekeys.app/store/amazon
-- LinkedIn Premium — ₹599/month — https://www.primekeys.app/store/linkedin
-- Apple TV+ — ₹99/month — https://www.primekeys.app/store/appletv
+- Netflix, ₹149/month, https://www.primekeys.app/store/netflix
+- Spotify Premium, ₹99/month, https://www.primekeys.app/store/spotify
+- YouTube Premium, ₹89/month, https://www.primekeys.app/store/youtube
+- ChatGPT Plus, ₹899/month, https://www.primekeys.app/store/chatgpt
+- Disney+ Hotstar, ₹129/month, https://www.primekeys.app/store/disney
+- Canva Pro, ₹199/month, https://www.primekeys.app/store/canva
+- Amazon Prime, ₹149/month, https://www.primekeys.app/store/amazon
+- LinkedIn Premium, ₹599/month, https://www.primekeys.app/store/linkedin
+- Apple TV+, ₹99/month, https://www.primekeys.app/store/appletv
 
 3, 6 and 12-month plans cost less per month. Additional products may be
 listed in the store catalogue; check https://www.primekeys.app/store for
@@ -50,10 +50,7 @@ current stock and prices before quoting them.
 ## Payment and refunds
 
 Payment: UPI in India; PayPal or Wise internationally.
-Refunds: full refund if delivery is not made within 24 hours of payment
-confirmation. If access stops working and cannot be replaced or restored, a
-pro-rated refund for remaining days applies. Exclusions (e.g. changing the
-password/email on shared access) are listed at
+Refunds: once a subscription is delivered, we do not offer refunds. If premium stops working early, we fix it and add back the days lost. Exclusions (e.g. changing the password/email on shared access) are listed at
 https://www.primekeys.app/refunds
 
 ## Contact

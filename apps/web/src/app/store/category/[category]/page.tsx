@@ -117,8 +117,7 @@ export default async function CategoryPage({
           <li>
             <span aria-hidden style={{ color: 'var(--pk-green)', fontWeight: 800 }}>✓</span>
             <span>
-              Delivery is on WhatsApp, usually within 5 minutes of payment. If we
-              cannot deliver within 24 hours, you get a full refund — see the{' '}
+              Delivery is on WhatsApp, usually within 5 minutes of payment. Once delivered, we do not offer refunds. If premium stops working early, we fix it and add back lost days. See the{' '}
               <Link href="/refunds" style={{ fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
                 refund policy
               </Link>.

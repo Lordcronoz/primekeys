@@ -1,7 +1,7 @@
 'use client'
 
 // Calm member card: white surface, thin divider, ink text, one gold-dark
-// accent. Tier is stated in words — no holographic/3D/glow effects
+// accent. Tier is stated in words, no holographic/3D/glow effects
 // (see DESIGN.md). Props and tier thresholds are unchanged.
 
 export type CardTier =
@@ -43,8 +43,8 @@ export function IdentityCard({ name, title, tier, accentColor }: IdentityCardPro
   return (
     <div
       style={{
-        background: '#ffffff',
-        border: '1px solid #e7e1d3',
+        background: 'var(--pk-card)',
+        border: '1px solid var(--pk-line)',
         borderRadius: 20,
         padding: '22px 24px',
         width: '100%',
@@ -52,31 +52,31 @@ export function IdentityCard({ name, title, tier, accentColor }: IdentityCardPro
       }}
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
-        <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#8a6d14', margin: 0 }}>
+        <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--pk-gold-dark)', margin: 0 }}>
           {TIER_LABEL[tier]}
         </p>
-        <p style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.04em', color: '#171512', margin: 0, whiteSpace: 'nowrap' }}>
-          <span style={{ color: '#8a6d14' }}>PRIME</span>KEYS
+        <p style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.04em', color: 'var(--pk-ink)', margin: 0, whiteSpace: 'nowrap' }}>
+          <span style={{ color: 'var(--pk-gold-dark)' }}>PRIME</span>KEYS
         </p>
       </div>
 
-      <div style={{ borderTop: '1px solid #e7e1d3', margin: '18px 0', paddingTop: 18, display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div style={{ borderTop: '1px solid var(--pk-line)', margin: '18px 0', paddingTop: 18, display: 'flex', alignItems: 'center', gap: 14 }}>
         <div
           aria-hidden="true"
           style={{
             width: 44, height: 44, borderRadius: '50%', flexShrink: 0,
-            background: '#f4f1ea', border: '1px solid #e7e1d3',
+            background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 17, fontWeight: 800, color: accentColor && tier === 'team' ? accentColor : '#8a6d14',
+            fontSize: 17, fontWeight: 800, color: accentColor && tier === 'team' ? accentColor : 'var(--pk-gold-dark)',
           }}
         >
           {name.charAt(0).toUpperCase()}
         </div>
         <div style={{ minWidth: 0 }}>
-          <p style={{ fontSize: 17, fontWeight: 700, letterSpacing: '-0.02em', color: '#171512', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <p style={{ fontSize: 17, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--pk-ink)', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {displayName}
           </p>
-          <p style={{ fontSize: 13, color: '#4c4740', margin: '2px 0 0' }}>{title}</p>
+          <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '2px 0 0' }}>{title}</p>
         </div>
       </div>
     </div>
@@ -105,7 +105,7 @@ export function TierProgressBar({ refCount }: { refCount: number }) {
             style={{
               fontSize: 11,
               margin: 0,
-              color: i === idx ? '#171512' : '#6f6a61',
+              color: i === idx ? 'var(--pk-ink)' : 'var(--pk-ink-3)',
               fontWeight: i === idx ? 700 : 500,
             }}
           >
@@ -119,11 +119,11 @@ export function TierProgressBar({ refCount }: { refCount: number }) {
         aria-valuemax={100}
         aria-valuenow={Math.round(pct)}
         aria-label={`Referral tier progress: ${curr.label}`}
-        style={{ height: 4, background: '#e7e1d3', borderRadius: 980, overflow: 'hidden' }}
+        style={{ height: 4, background: 'var(--pk-line)', borderRadius: 980, overflow: 'hidden' }}
       >
-        <div style={{ height: '100%', borderRadius: 980, background: '#8a6d14', width: `${pct}%` }} />
+        <div style={{ height: '100%', borderRadius: 980, background: 'var(--pk-gold-dark)', width: `${pct}%` }} />
       </div>
-      <p style={{ fontSize: 12, color: '#4c4740', marginTop: 8 }}>
+      <p style={{ fontSize: 12, color: 'var(--pk-ink-2)', marginTop: 8 }}>
         {refCount} referral{refCount === 1 ? '' : 's'}
         {idx < 3 ? ` · ${next.min - refCount} more to reach ${next.label}` : ' · Highest tier reached'}
       </p>

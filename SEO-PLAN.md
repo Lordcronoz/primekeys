@@ -1,4 +1,4 @@
-# PrimeKeys SEO plan — ₹0 budget
+# PrimeKeys SEO plan, ₹0 budget
 
 Goal: show up when people search for cheap subscriptions, and turn those
 visits into WhatsApp/checkout orders. Everything here is free. Steps marked
@@ -7,9 +7,9 @@ visits into WhatsApp/checkout orders. Everything here is free. Steps marked
 Honest expectations: brand searches ("primekeys") and long-tail searches
 ("ChatGPT Plus cheap India UPI") can move in weeks. Generic terms ("cheap
 premium subscriptions india") take months of reviews, content, and links.
-Nobody can guarantee #1 — anyone who promises that is selling something.
+Nobody can guarantee #1, anyone who promises that is selling something.
 
-## Week 1 — get indexed properly
+## Week 1, get indexed properly
 
 1. **[Aaron] Google Search Console** (free): go to
    search.google.com/search-console → Add property → Domain →
@@ -21,7 +21,7 @@ Nobody can guarantee #1 — anyone who promises that is selling something.
    Bing also feeds ChatGPT search, so this matters for AI answers too.
 3. **[Aaron] Check the canonical domain:** `primekeys.app` should redirect
    to `www.primekeys.app` (Vercel → Project → Settings → Domains). One
-   address everywhere — site, Instagram bio, emails.
+   address everywhere, site, Instagram bio, emails.
 4. In Search Console → URL Inspection, request indexing for: `/`, `/store`,
    each category page, and your 3 best product pages. (Daily quota is
    small; spread over a few days.)
@@ -56,11 +56,11 @@ Nobody can guarantee #1 — anyone who promises that is selling something.
 ## Reviews & trust (free, biggest ranking lever you control)
 
 - **[Aaron] Trustpilot free profile** for primekeys.app. After every
-  delivery, ask the buyer for an honest review — every buyer, not just
+  delivery, ask the buyer for an honest review, every buyer, not just
   happy ones (selective asking is against Trustpilot/Google rules).
 - Link the Trustpilot page from the footer once it has real reviews.
   Do not add star ratings to the site/schema until they are real.
-- Do **not** create a Google Business Profile — purely online businesses
+- Do **not** create a Google Business Profile, purely online businesses
   are not eligible and a fake address can get the listing suspended.
 
 ## Instagram → website (free traffic you already have)
@@ -68,7 +68,7 @@ Nobody can guarantee #1 — anyone who promises that is selling something.
 - Price posts/Reels link to the exact product page
   (`www.primekeys.app/store/netflix`), not just the homepage.
 - Bio link → `/store`. Story highlights: Prices, How it works, Reviews,
-  Refunds — each ending with the matching website page.
+  Refunds, each ending with the matching website page.
 - 3–4 short Reels/week answering one objection each ("is shared profile
   safe?", "how fast is delivery?"), repurposed to YouTube Shorts.
 
@@ -87,4 +87,4 @@ Nobody can guarantee #1 — anyone who promises that is selling something.
 Paid SEO tools (Semrush/Ahrefs), paid backlinks, a second "reviews"
 domain, AI content spinners, or ads before organic basics + reviews are
 in place. If money ever appears, spend it on stock/delivery reliability
-first — repeat buyers beat rankings.
+first, repeat buyers beat rankings.

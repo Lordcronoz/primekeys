@@ -37,7 +37,7 @@ const ProgressIndicator = ({
               key={dot}
               style={{
                 width: 8, height: 8, borderRadius: '50%',
-                background: dot <= step ? '#ffffff' : '#c9c0ab',
+                background: dot <= step ? 'var(--pk-card)' : '#c9c0ab',
                 position: 'relative', zIndex: 10,
                 transition: 'background 0.3s',
               }}
@@ -52,7 +52,7 @@ const ProgressIndicator = ({
               left: -8, top: '50%', transform: 'translateY(-50%)',
               width: pillWidths[step],
               height: 12,
-              background: '#171512',
+              background: 'var(--pk-ink)',
               borderRadius: 980,
               transition: 'width 0.3s ease',
               zIndex: 5,
@@ -67,7 +67,7 @@ const ProgressIndicator = ({
             return (
               <span key={label} style={{
                 fontSize: 11, fontWeight: step === s ? 700 : 500,
-                color: step === s ? '#171512' : step > s ? '#4c4740' : '#6f6a61',
+                color: step === s ? 'var(--pk-ink)' : step > s ? 'var(--pk-ink-2)' : 'var(--pk-ink-3)',
                 letterSpacing: '0.03em',
                 width: 8, textAlign: 'center', whiteSpace: 'nowrap',
                 transition: 'color 0.3s',
@@ -94,9 +94,9 @@ const ProgressIndicator = ({
                 onClick={onBack}
                 style={{
                   minHeight: 48, padding: '12px 20px', fontFamily: 'inherit',
-                  background: '#ffffff',
-                  border: '1px solid #e7e1d3',
-                  borderRadius: 980, color: '#4c4740',
+                  background: 'var(--pk-card)',
+                  border: '1px solid var(--pk-line)',
+                  borderRadius: 980, color: 'var(--pk-ink-2)',
                   fontWeight: 600, fontSize: 14, cursor: 'pointer',
                   whiteSpace: 'nowrap',
                 }}
@@ -110,9 +110,9 @@ const ProgressIndicator = ({
              
               style={{
                 padding: '12px 24px',
-                background: loading ? '#6f6a61' : '#171512',
+                background: loading ? 'var(--pk-ink-3)' : 'var(--pk-ink)',
                 border: 'none', borderRadius: 980,
-                color: '#ffffff', fontWeight: 700, fontSize: 14, fontFamily: 'inherit', minHeight: 48,
+                color: 'var(--pk-on-primary)', fontWeight: 700, fontSize: 14, fontFamily: 'inherit', minHeight: 48,
                 cursor: loading ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                 flex: isExpanded ? 1 : undefined,

@@ -9,9 +9,9 @@ import { PRODUCTS } from '@primekeys/shared'
 import { formatPrice } from '@primekeys/shared'
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: React.ElementType; desc: string }> = {
-  pending:       { label: 'Awaiting Payment',  color: '#8a6d14', icon: Clock,       desc: 'Your order is waiting for payment confirmation.' },
-  utr_submitted: { label: 'Verifying Payment', color: '#1a56db', icon: Loader2,     desc: 'We received your UTR and are manually verifying it.' },
-  activated:     { label: 'Delivered',          color: '#137333', icon: CheckCircle2, desc: 'Your credentials are on the way to your WhatsApp.' },
+  pending:       { label: 'Awaiting Payment',  color: 'var(--pk-gold-dark)', icon: Clock,       desc: 'Your order is waiting for payment confirmation.' },
+  utr_submitted: { label: 'Verifying Payment', color: 'var(--pk-blue)', icon: Loader2,     desc: 'We received your UTR and are manually verifying it.' },
+  activated:     { label: 'Delivered',          color: 'var(--pk-green)', icon: CheckCircle2, desc: 'Your credentials are on the way to your WhatsApp.' },
 }
 
 function OrderCard({ order }: { order: any }) {
@@ -30,11 +30,11 @@ function OrderCard({ order }: { order: any }) {
     <div>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
-        <button type="button" onClick={() => router.push('/store')} style={{ minHeight: 44, background: 'none', border: 'none', cursor: 'pointer', color: '#4c4740', display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, fontFamily: 'inherit', padding: 0 }}>
+        <button type="button" onClick={() => router.push('/store')} style={{ minHeight: 44, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--pk-ink-2)', display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, fontFamily: 'inherit', padding: 0 }}>
           <ArrowLeft size={14} /> Back
         </button>
-        <span style={{ color: '#4c4740', fontSize: 13 }}>·</span>
-        <span style={{ color: '#6f6a61', fontSize: 13 }}>Order #{order.id?.slice(-8).toUpperCase()}</span>
+        <span style={{ color: 'var(--pk-ink-2)', fontSize: 13 }}>·</span>
+        <span style={{ color: 'var(--pk-ink-3)', fontSize: 13 }}>Order #{order.id?.slice(-8).toUpperCase()}</span>
       </div>
 
       {/* Status hero */}
@@ -48,19 +48,19 @@ function OrderCard({ order }: { order: any }) {
       >
         <div style={{
           width: 56, height: 56, borderRadius: '50%',
-          background: '#f4f1ea',
-          border: '1px solid #e7e1d3',
+          background: 'var(--pk-paper-2)',
+          border: '1px solid var(--pk-line)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           margin: '0 auto 16px',
         }}>
           <StatusIcon size={24} style={{ color: status.color }} />
         </div>
-        <h1 style={{ fontSize: 26, fontWeight: 700, color: '#171512', letterSpacing: '-0.025em', marginBottom: 8 }}>{status.label}</h1>
-        <p style={{ fontSize: 15, color: '#4c4740', lineHeight: 1.65 }}>{status.desc}</p>
+        <h1 style={{ fontSize: 26, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.025em', marginBottom: 8 }}>{status.label}</h1>
+        <p style={{ fontSize: 15, color: 'var(--pk-ink-2)', lineHeight: 1.65 }}>{status.desc}</p>
       </div>
 
       {/* Progress steps */}
-      <div style={{ borderTop: '1px solid #e7e1d3', padding: '28px 0 8px' }}>
+      <div style={{ borderTop: '1px solid var(--pk-line)', padding: '28px 0 8px' }}>
         {steps.map((step, i) => {
           const cfg = STATUS_CONFIG[step.key]
           const StepIcon = cfg.icon
@@ -69,23 +69,23 @@ function OrderCard({ order }: { order: any }) {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
                 <div style={{
                   width: 36, height: 36, borderRadius: '50%',
-                  background: step.done ? '#e6f4ea' : '#ffffff',
-                  border: `1.5px solid ${step.done ? '#137333' : '#c9c0ab'}`,
+                  background: step.done ? '#e6f4ea' : 'var(--pk-card)',
+                  border: `1.5px solid ${step.done ? 'var(--pk-green)' : '#c9c0ab'}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                 }}>
                   {step.done ? (
-                    <CheckCircle2 size={16} style={{ color: '#137333' }} />
+                    <CheckCircle2 size={16} style={{ color: 'var(--pk-green)' }} />
                   ) : (
-                    <StepIcon size={14} style={{ color: '#6f6a61' }} />
+                    <StepIcon size={14} style={{ color: 'var(--pk-ink-3)' }} />
                   )}
                 </div>
                 {i < steps.length - 1 && (
-                  <div style={{ width: 1.5, height: 24, background: step.done ? '#137333' : '#e7e1d3', marginTop: 4 }} />
+                  <div style={{ width: 1.5, height: 24, background: step.done ? 'var(--pk-green)' : 'var(--pk-line)', marginTop: 4 }} />
                 )}
               </div>
               <div>
-                <p style={{ fontSize: 14, fontWeight: 600, color: step.done ? '#171512' : '#6f6a61' }}>{step.label}</p>
+                <p style={{ fontSize: 14, fontWeight: 600, color: step.done ? 'var(--pk-ink)' : 'var(--pk-ink-3)' }}>{step.label}</p>
               </div>
             </div>
           )
@@ -93,19 +93,19 @@ function OrderCard({ order }: { order: any }) {
       </div>
 
       {/* Order details */}
-      <div style={{ borderTop: '1px solid #e7e1d3', padding: '28px 0 8px', marginTop: 20 }}>
-        <h2 style={{ fontSize: 12, fontWeight: 700, color: '#8a6d14', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12 }}>Order details</h2>
+      <div style={{ borderTop: '1px solid var(--pk-line)', padding: '28px 0 8px', marginTop: 20 }}>
+        <h2 style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-gold-dark)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 12 }}>Order details</h2>
         {[
           { label: 'Service', value: p?.name || order.product },
           { label: 'Duration', value: `${order.duration} month${order.duration > 1 ? 's' : ''}` },
           { label: 'Total Paid', value: formatPrice(order.total, order.currency) },
           { label: 'Payment', value: order.paymentMethod === 'paypal' ? 'PayPal' : order.currency === 'INR' ? 'UPI' : 'Wise' },
-          { label: 'UTR', value: order.utrNumber || '—' },
-          { label: 'Date', value: order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—' },
+          { label: 'UTR', value: order.utrNumber || ', ' },
+          { label: 'Date', value: order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ', ' },
         ].map(({ label, value }) => (
-          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid #e7e1d3' }}>
-            <span style={{ fontSize: 13, color: '#4c4740' }}>{label}</span>
-            <span style={{ fontSize: 13, color: '#171512', fontWeight: 600 }}>{value}</span>
+          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--pk-line)' }}>
+            <span style={{ fontSize: 13, color: 'var(--pk-ink-2)' }}>{label}</span>
+            <span style={{ fontSize: 13, color: 'var(--pk-ink)', fontWeight: 600 }}>{value}</span>
           </div>
         ))}
       </div>
@@ -113,7 +113,7 @@ function OrderCard({ order }: { order: any }) {
       {/* Help */}
       {order.status !== 'activated' && (
         <div style={{ textAlign: 'center', padding: '20px 0' }}>
-          <p style={{ fontSize: 14, color: '#4c4740', marginBottom: 16 }}>Need help? Message us on WhatsApp (10 AM–10 PM IST).</p>
+          <p style={{ fontSize: 14, color: 'var(--pk-ink-2)', marginBottom: 16 }}>Need help? Message us on WhatsApp (10 AM–10 PM IST).</p>
           <a
             href="https://wa.me/918111956481"
             target="_blank"
@@ -121,7 +121,7 @@ function OrderCard({ order }: { order: any }) {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
               minHeight: 48, padding: '12px 24px', borderRadius: 980,
-              background: '#171512', color: '#ffffff',
+              background: 'var(--pk-ink)', color: 'var(--pk-on-primary)',
               fontWeight: 700, fontSize: 14, textDecoration: 'none',
             }}
           >
@@ -165,8 +165,8 @@ export default function TrackOrderPage() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', background: '#fbfaf7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Loader2 size={32} role="status" aria-label="Loading order" style={{ color: '#8a6d14', animation: 'spin 1s linear infinite' }} />
+      <div style={{ minHeight: '100vh', background: 'var(--pk-paper)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Loader2 size={32} role="status" aria-label="Loading order" style={{ color: 'var(--pk-gold-dark)', animation: 'spin 1s linear infinite' }} />
         <style>{`@keyframes spin { to { transform: rotate(360deg) }}`}</style>
       </div>
     )
@@ -174,20 +174,20 @@ export default function TrackOrderPage() {
 
   if (notFound || !order) {
     return (
-      <div style={{ minHeight: '100vh', background: '#fbfaf7', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center' }}>
-        <AlertCircle size={48} style={{ color: '#6f6a61', marginBottom: 16 }} />
-        <h1 style={{ fontSize: 24, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em', marginBottom: 8 }}>Order not found</h1>
-        <p style={{ fontSize: 14, color: '#6f6a61', marginBottom: 32 }}>Check your order ID and try again, or contact WhatsApp support.</p>
+      <div style={{ minHeight: '100vh', background: 'var(--pk-paper)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center' }}>
+        <AlertCircle size={48} style={{ color: 'var(--pk-ink-3)', marginBottom: 16 }} />
+        <h1 style={{ fontSize: 24, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em', marginBottom: 8 }}>Order not found</h1>
+        <p style={{ fontSize: 14, color: 'var(--pk-ink-3)', marginBottom: 32 }}>Check your order ID and try again, or contact WhatsApp support.</p>
         <div style={{ display: 'flex', gap: 12 }}>
-          <button type="button" onClick={() => router.push('/store')} style={{ minHeight: 48, padding: '12px 22px', borderRadius: 980, background: '#ffffff', border: '1px solid #c9c0ab', color: '#171512', cursor: 'pointer', fontSize: 14, fontWeight: 600, fontFamily: 'inherit' }}>Back to store</button>
-          <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '12px 22px', borderRadius: 980, background: '#171512', color: '#ffffff', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>WhatsApp support</a>
+          <button type="button" onClick={() => router.push('/store')} style={{ minHeight: 48, padding: '12px 22px', borderRadius: 980, background: 'var(--pk-card)', border: '1px solid var(--pk-line-strong)', color: 'var(--pk-ink)', cursor: 'pointer', fontSize: 14, fontWeight: 600, fontFamily: 'inherit' }}>Back to store</button>
+          <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '12px 22px', borderRadius: 980, background: 'var(--pk-ink)', color: 'var(--pk-on-primary)', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>WhatsApp support</a>
         </div>
       </div>
     )
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fbfaf7' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--pk-paper)' }}>
       <div style={{ maxWidth: 480, margin: '0 auto', padding: '64px 22px 96px' }}>
         <OrderCard order={order} />
       </div>

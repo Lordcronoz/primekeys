@@ -138,15 +138,15 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
     <div ref={dropRef} style={{ position: 'relative' }}>
       <div style={{
         display: 'flex', alignItems: 'center',
-        background: '#ffffff',
-        border: '1px solid #e7e1d3',
+        background: 'var(--pk-card)',
+        border: '1px solid var(--pk-line)',
         borderRadius: 12, overflow: 'hidden',
         transition: 'border-color 0.15s',
       }}
-        onFocusCapture={e => (e.currentTarget.style.borderColor = '#8a6d14')}
+        onFocusCapture={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
         onBlurCapture={e => {
           if (!dropRef.current?.contains(e.relatedTarget as Node))
-            e.currentTarget.style.borderColor = '#e7e1d3'
+            e.currentTarget.style.borderColor = 'var(--pk-line)'
         }}
       >
         {/* Flag + dial code trigger */}
@@ -159,16 +159,16 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
             display: 'flex', alignItems: 'center', gap: 6,
             padding: '0 10px 0 12px', height: 48, minWidth: 44, flexShrink: 0,
             background: 'transparent',
-            borderRight: '1px solid #e7e1d3',
+            borderRight: '1px solid var(--pk-line)',
             border: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
           }}
         >
           <span style={{ fontSize: 18, lineHeight: 1 }}>{country.flag}</span>
-          <span style={{ fontSize: 13, fontWeight: 600, color: '#8a6d14', letterSpacing: '0.02em' }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--pk-gold-dark)', letterSpacing: '0.02em' }}>
             {country.dial}
           </span>
           {/* chevron */}
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#6f6a61" strokeWidth="2.5">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--pk-ink-3)" strokeWidth="2.5">
             <path d={open ? 'M18 15l-6-6-6 6' : 'M6 9l6 6 6-6'} strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
@@ -184,7 +184,7 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
           style={{
             flex: 1, height: 48, padding: '0 14px',
             background: 'transparent', border: 'none', outline: 'none',
-            color: '#171512', fontSize: 15, fontFamily: 'inherit',
+            color: 'var(--pk-ink)', fontSize: 15, fontFamily: 'inherit',
           }}
         />
       </div>
@@ -193,8 +193,8 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
       {open && (
         <div style={{
           position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, zIndex: 999,
-          background: '#ffffff',
-          border: '1px solid #e7e1d3',
+          background: 'var(--pk-card)',
+          border: '1px solid var(--pk-line)',
           borderRadius: 12,
           boxShadow: '0 12px 32px rgba(23,21,18,0.12)',
           overflow: 'hidden',
@@ -202,7 +202,7 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
           display: 'flex', flexDirection: 'column',
         }}>
           {/* Search */}
-          <div style={{ padding: '8px 10px', borderBottom: '1px solid #e7e1d3', flexShrink: 0 }}>
+          <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--pk-line)', flexShrink: 0 }}>
             <input
               ref={searchRef}
               type="text"
@@ -212,10 +212,10 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
               onChange={e => setSearch(e.target.value)}
               style={{
                 width: '100%', height: 44, padding: '0 10px',
-                background: '#ffffff',
-                border: '1px solid #e7e1d3',
+                background: 'var(--pk-card)',
+                border: '1px solid var(--pk-line)',
                 borderRadius: 12, outline: 'none',
-                color: '#171512', fontSize: 14, fontFamily: 'inherit',
+                color: 'var(--pk-ink)', fontSize: 14, fontFamily: 'inherit',
                 boxSizing: 'border-box',
               }}
             />
@@ -224,7 +224,7 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
           {/* List */}
           <div style={{ overflowY: 'auto', flex: 1 }}>
             {filtered.length === 0 ? (
-              <p style={{ padding: '14px 14px', fontSize: 13, color: '#4c4740', textAlign: 'center' }}>
+              <p style={{ padding: '14px 14px', fontSize: 13, color: 'var(--pk-ink-2)', textAlign: 'center' }}>
                 No results
               </p>
             ) : filtered.map(c => (
@@ -235,17 +235,17 @@ export function PhoneInput({ value, onChange, placeholder = 'Phone number', requ
                 style={{
                   width: '100%', display: 'flex', alignItems: 'center', gap: 10,
                   padding: '12px 14px', minHeight: 44, border: 'none', cursor: 'pointer',
-                  background: country.code === c.code ? '#f4f1ea' : 'transparent',
+                  background: country.code === c.code ? 'var(--pk-paper-2)' : 'transparent',
                   textAlign: 'left', transition: 'background 0.1s',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#f4f1ea')}
-                onMouseLeave={e => (e.currentTarget.style.background = country.code === c.code ? '#f4f1ea' : 'transparent')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--pk-paper-2)')}
+                onMouseLeave={e => (e.currentTarget.style.background = country.code === c.code ? 'var(--pk-paper-2)' : 'transparent')}
               >
                 <span style={{ fontSize: 18, flexShrink: 0 }}>{c.flag}</span>
-                <span style={{ fontSize: 13, color: '#171512', flex: 1 }}>{c.name}</span>
-                <span style={{ fontSize: 12, color: '#8a6d14', fontWeight: 600, flexShrink: 0 }}>{c.dial}</span>
+                <span style={{ fontSize: 13, color: 'var(--pk-ink)', flex: 1 }}>{c.name}</span>
+                <span style={{ fontSize: 12, color: 'var(--pk-gold-dark)', fontWeight: 600, flexShrink: 0 }}>{c.dial}</span>
                 {country.code === c.code && (
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8a6d14" strokeWidth="2.5">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--pk-gold-dark)" strokeWidth="2.5">
                     <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 )}

@@ -19,10 +19,10 @@ export interface CalendarEvent {
 }
 
 const EVENT_COLORS: Record<CalendarEvent['type'], { bg: string; border: string; text: string; label: string }> = {
-  meeting:     { bg: '#e8effc',  border: '#1a56db', text: '#1a56db', label: 'Meeting'     },
-  review:      { bg: '#efeafd', border: '#6d4fc2', text: '#6d4fc2', label: 'Review'      },
-  maintenance: { bg: '#faf3e0',  border: '#8a6d14', text: '#8a6d14', label: 'Maintenance' },
-  personal:    { bg: '#e6f4ea',  border: '#137333', text: '#137333', label: 'Personal'    },
+  meeting:     { bg: 'var(--pk-blue-bg)',  border: 'var(--pk-blue)', text: 'var(--pk-blue)', label: 'Meeting'     },
+  review:      { bg: 'var(--pk-purple-bg)', border: '#6d4fc2', text: 'var(--pk-purple)', label: 'Review'      },
+  maintenance: { bg: 'var(--pk-amber-bg)',  border: 'var(--pk-gold-dark)', text: 'var(--pk-gold-dark)', label: 'Maintenance' },
+  personal:    { bg: 'var(--pk-green-bg)',  border: 'var(--pk-green)', text: 'var(--pk-green)', label: 'Personal'    },
 }
 
 const MOCK_EVENTS: CalendarEvent[] = [
@@ -85,12 +85,12 @@ export function CalendarSection({ currentEmail }: { currentEmail: string }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-        <h2 style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em' }}>Shared calendar</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em' }}>Shared calendar</h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {Object.entries(EVENT_COLORS).map(([k, v]) => (
             <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <div style={{ width: 6, height: 6, borderRadius: '50%', background: v.border }} />
-              <span style={{ fontSize: 10, color: '#6f6a61' }}>{v.label}</span>
+              <span style={{ fontSize: 10, color: 'var(--pk-ink-3)' }}>{v.label}</span>
             </div>
           ))}
         </div>
@@ -98,35 +98,35 @@ export function CalendarSection({ currentEmail }: { currentEmail: string }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 20 }}>
         {/* Calendar grid */}
-        <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16, overflow: 'hidden' }}>
+        <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 16, overflow: 'hidden' }}>
           {/* Nav */}
-          <div style={{ padding: '14px 20px', borderBottom: '1px solid #e7e1d3', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <button type="button" aria-label="Previous month" onClick={() => setMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))} style={{ width: 40, height: 40, borderRadius: 8, background: '#f4f1ea', border: '1px solid #e7e1d3', color: '#4c4740', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ChevronLeft size={14} /></button>
-            <span style={{ fontSize: 14, fontWeight: 600, color: '#171512' }}>{MONTHS[month.getMonth()]} {month.getFullYear()}</span>
-            <button type="button" aria-label="Next month" onClick={() => setMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))} style={{ width: 40, height: 40, borderRadius: 8, background: '#f4f1ea', border: '1px solid #e7e1d3', color: '#4c4740', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ChevronRight size={14} /></button>
+          <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--pk-line)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <button type="button" aria-label="Previous month" onClick={() => setMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))} style={{ width: 40, height: 40, borderRadius: 8, background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line)', color: 'var(--pk-ink-2)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ChevronLeft size={14} /></button>
+            <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--pk-ink)' }}>{MONTHS[month.getMonth()]} {month.getFullYear()}</span>
+            <button type="button" aria-label="Next month" onClick={() => setMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))} style={{ width: 40, height: 40, borderRadius: 8, background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line)', color: 'var(--pk-ink-2)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ChevronRight size={14} /></button>
           </div>
           {/* Day headers */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', borderBottom: '1px solid #e7e1d3' }}>
-            {DAYS.map(d => <div key={d} style={{ padding: '8px 0', textAlign: 'center', fontSize: 10, fontWeight: 700, color: '#6f6a61', letterSpacing: '0.08em' }}>{d}</div>)}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', borderBottom: '1px solid var(--pk-line)' }}>
+            {DAYS.map(d => <div key={d} style={{ padding: '8px 0', textAlign: 'center', fontSize: 10, fontWeight: 700, color: 'var(--pk-ink-3)', letterSpacing: '0.08em' }}>{d}</div>)}
           </div>
           {/* Cells */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)' }}>
             {cells.map((date, i) => {
-              if (!date) return <div key={i} style={{ minHeight: 68, borderRight: '1px solid #e7e1d3', borderBottom: '1px solid #e7e1d3' }} />
+              if (!date) return <div key={i} style={{ minHeight: 68, borderRight: '1px solid var(--pk-line)', borderBottom: '1px solid var(--pk-line)' }} />
               const evs = dayEvents(date)
               const isToday = isSameDay(date.toISOString().split('T')[0], today)
               const isSelected = selectedDate && isSameDay(date.toISOString().split('T')[0], selectedDate)
               return (
                 <div key={i} role="button" tabIndex={0} aria-label={date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} aria-pressed={!!isSelected} onClick={() => setSelectedDate(date)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedDate(date) } }}
-                  style={{ minHeight: 68, padding: 6, borderRight: '1px solid #e7e1d3', borderBottom: '1px solid #e7e1d3', cursor: 'pointer', background: isSelected ? '#f4f1ea' : 'transparent', transition: 'background 0.15s', position: 'relative' }}>
-                  <div style={{ width: 22, height: 22, borderRadius: 6, background: isToday ? '#171512' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 3 }}>
-                    <span style={{ fontSize: 11, fontWeight: isToday ? 800 : 400, color: isToday ? '#ffffff' : date.getMonth() === month.getMonth() ? '#171512' : '#6f6a61' }}>{date.getDate()}</span>
+                  style={{ minHeight: 68, padding: 6, borderRight: '1px solid var(--pk-line)', borderBottom: '1px solid var(--pk-line)', cursor: 'pointer', background: isSelected ? 'var(--pk-paper-2)' : 'transparent', transition: 'background 0.15s', position: 'relative' }}>
+                  <div style={{ width: 22, height: 22, borderRadius: 6, background: isToday ? 'var(--pk-ink)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 3 }}>
+                    <span style={{ fontSize: 11, fontWeight: isToday ? 800 : 400, color: isToday ? 'var(--pk-on-primary)' : date.getMonth() === month.getMonth() ? 'var(--pk-ink)' : 'var(--pk-ink-3)' }}>{date.getDate()}</span>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                     {evs.slice(0, 2).map(e => (
                       <div key={e.id} style={{ height: 4, borderRadius: 2, background: EVENT_COLORS[e.type].border, opacity: 0.85 }} />
                     ))}
-                    {evs.length > 2 && <span style={{ fontSize: 8, color: '#6f6a61' }}>+{evs.length - 2}</span>}
+                    {evs.length > 2 && <span style={{ fontSize: 8, color: 'var(--pk-ink-3)' }}>+{evs.length - 2}</span>}
                   </div>
                 </div>
               )
@@ -136,37 +136,37 @@ export function CalendarSection({ currentEmail }: { currentEmail: string }) {
 
         {/* Sidebar: selected day */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 14, padding: 16 }}>
+          <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 14, padding: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-              <p style={{ fontSize: 13, fontWeight: 600, color: '#171512' }}>
+              <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--pk-ink)' }}>
                 {selectedDate ? selectedDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long' }) : 'Select a day'}
               </p>
               {selectedDate && (
-                <button type="button" aria-label={showForm ? 'Close add event form' : 'Add event'} aria-expanded={showForm} onClick={() => setShowForm(o => !o)} style={{ width: 40, height: 40, borderRadius: 7, background: '#f4f1ea', border: '1px solid #e3d3a8', color: '#8a6d14', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Plus size={13} /></button>
+                <button type="button" aria-label={showForm ? 'Close add event form' : 'Add event'} aria-expanded={showForm} onClick={() => setShowForm(o => !o)} style={{ width: 40, height: 40, borderRadius: 7, background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line-strong)', color: 'var(--pk-gold-dark)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Plus size={13} /></button>
               )}
             </div>
 
               {showForm && selectedDate && (
                 <div style={{ overflow: 'hidden', marginBottom: 12 }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 7, padding: 12, background: '#f4f1ea', borderRadius: 10, border: '1px solid #e3d3a8' }}>
-                    <input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))} placeholder="Event title *" aria-label="Event title" style={{ height: 40, padding: '0 10px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 7, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 7, padding: 12, background: 'var(--pk-paper-2)', borderRadius: 10, border: '1px solid var(--pk-line-strong)' }}>
+                    <input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))} placeholder="Event title *" aria-label="Event title" style={{ height: 40, padding: '0 10px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 7, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 7 }}>
-                      <select aria-label="Event type" value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value as any }))} style={{ height: 40, padding: '0 8px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 7, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'inherit' }}>
-                        {Object.entries(EVENT_COLORS).map(([k, v]) => <option key={k} value={k} style={{ background: '#ffffff' }}>{v.label}</option>)}
+                      <select aria-label="Event type" value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value as any }))} style={{ height: 40, padding: '0 8px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 7, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'inherit' }}>
+                        {Object.entries(EVENT_COLORS).map(([k, v]) => <option key={k} value={k} style={{ background: 'var(--pk-card)' }}>{v.label}</option>)}
                       </select>
-                      <input type="time" aria-label="Event time" value={form.time} onChange={e => setForm(p => ({ ...p, time: e.target.value }))} style={{ height: 40, padding: '0 8px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 7, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'inherit', colorScheme: 'light' }} />
+                      <input type="time" aria-label="Event time" value={form.time} onChange={e => setForm(p => ({ ...p, time: e.target.value }))} style={{ height: 40, padding: '0 8px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 7, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
                     </div>
-                    <textarea value={form.desc} onChange={e => setForm(p => ({ ...p, desc: e.target.value }))} placeholder="Notes (optional)" aria-label="Notes (optional)" rows={2} style={{ padding: '6px 10px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 7, color: '#171512', fontSize: 11, outline: 'none', fontFamily: 'inherit', resize: 'none' }} />
+                    <textarea value={form.desc} onChange={e => setForm(p => ({ ...p, desc: e.target.value }))} placeholder="Notes (optional)" aria-label="Notes (optional)" rows={2} style={{ padding: '6px 10px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 7, color: 'var(--pk-ink)', fontSize: 11, outline: 'none', fontFamily: 'inherit', resize: 'none' }} />
                     <div style={{ display: 'flex', gap: 7 }}>
-                      <button onClick={handleAdd} style={{ flex: 1, height: 40, background: '#171512', border: '1px solid #171512', color: '#ffffff', borderRadius: 980, fontSize: 12, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' }}>Add</button>
-                      <button onClick={() => setShowForm(false)} style={{ height: 40, padding: '0 14px', background: 'transparent', fontFamily: 'inherit', border: '1px solid #e7e1d3', color: '#4c4740', borderRadius: 7, fontSize: 11, cursor: 'pointer' }}>Cancel</button>
+                      <button onClick={handleAdd} style={{ flex: 1, height: 40, background: 'var(--pk-ink)', border: '1px solid var(--pk-ink)', color: 'var(--pk-on-primary)', borderRadius: 980, fontSize: 12, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' }}>Add</button>
+                      <button onClick={() => setShowForm(false)} style={{ height: 40, padding: '0 14px', background: 'transparent', fontFamily: 'inherit', border: '1px solid var(--pk-line)', color: 'var(--pk-ink-2)', borderRadius: 7, fontSize: 11, cursor: 'pointer' }}>Cancel</button>
                     </div>
                   </div>
                 </div>
               )}
 
             {selectedDate && selectedEvents.length === 0 && !showForm && (
-              <p style={{ fontSize: 12, color: '#4c4740', textAlign: 'center', padding: '12px 0' }}>No events on this day.</p>
+              <p style={{ fontSize: 12, color: 'var(--pk-ink-2)', textAlign: 'center', padding: '12px 0' }}>No events on this day.</p>
             )}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {selectedEvents.map(e => {
@@ -177,15 +177,15 @@ export function CalendarSection({ currentEmail }: { currentEmail: string }) {
                   <div key={e.id} style={{ padding: '10px 12px', borderRadius: 10, background: meta.bg, border: `1px solid ${meta.border}33`, position: 'relative' }}>
                     <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
                       <div>
-                        <p style={{ fontSize: 13, fontWeight: 600, color: '#171512', marginBottom: 3 }}>{e.title}</p>
-                        <div style={{ display: 'flex', gap: 6, fontSize: 10, color: '#6f6a61' }}>
+                        <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--pk-ink)', marginBottom: 3 }}>{e.title}</p>
+                        <div style={{ display: 'flex', gap: 6, fontSize: 10, color: 'var(--pk-ink-3)' }}>
                           <span style={{ color: meta.text, fontWeight: 600 }}>{meta.label}</span>
                           {e.time && <span>· {e.time}</span>}
                         </div>
-                        {e.desc && <p style={{ fontSize: 11, color: '#6f6a61', marginTop: 4 }}>{e.desc}</p>}
-                        <p style={{ fontSize: 9, color: '#4c4740', marginTop: 4 }}>by {creator?.name || e.createdBy.split('@')[0]}</p>
+                        {e.desc && <p style={{ fontSize: 11, color: 'var(--pk-ink-3)', marginTop: 4 }}>{e.desc}</p>}
+                        <p style={{ fontSize: 9, color: 'var(--pk-ink-2)', marginTop: 4 }}>by {creator?.name || e.createdBy.split('@')[0]}</p>
                       </div>
-                      {canDelete && <button type="button" aria-label={`Delete event ${e.title}`} onClick={() => handleDelete(e.id, e.createdBy)} style={{ width: 36, height: 36, borderRadius: 5, background: '#f4f1ea', border: 'none', color: '#4c4740', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><X size={10} /></button>}
+                      {canDelete && <button type="button" aria-label={`Delete event ${e.title}`} onClick={() => handleDelete(e.id, e.createdBy)} style={{ width: 36, height: 36, borderRadius: 5, background: 'var(--pk-paper-2)', border: 'none', color: 'var(--pk-ink-2)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><X size={10} /></button>}
                     </div>
                   </div>
                 )
@@ -194,8 +194,8 @@ export function CalendarSection({ currentEmail }: { currentEmail: string }) {
           </div>
 
           {/* Upcoming events */}
-          <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 14, padding: 16 }}>
-            <p style={{ fontSize: 12, fontWeight: 700, color: '#171512', marginBottom: 12 }}>Upcoming (7 days)</p>
+          <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 14, padding: 16 }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 12 }}>Upcoming (7 days)</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {events
                 .filter(e => { const d = new Date(e.date); const n = new Date(); return d >= n && (d.getTime() - n.getTime()) <= 7 * 86400000 })
@@ -204,13 +204,13 @@ export function CalendarSection({ currentEmail }: { currentEmail: string }) {
                   <div key={e.id} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <div style={{ width: 3, height: 28, borderRadius: 2, background: EVENT_COLORS[e.type].border, flexShrink: 0 }} />
                     <div>
-                      <p style={{ fontSize: 12, fontWeight: 600, color: '#171512' }}>{e.title}</p>
-                      <p style={{ fontSize: 10, color: '#6f6a61' }}>{new Date(e.date).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}{e.time ? ` · ${e.time}` : ''}</p>
+                      <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--pk-ink)' }}>{e.title}</p>
+                      <p style={{ fontSize: 10, color: 'var(--pk-ink-3)' }}>{new Date(e.date).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}{e.time ? ` · ${e.time}` : ''}</p>
                     </div>
                   </div>
                 ))}
               {events.filter(e => { const d = new Date(e.date); const n = new Date(); return d >= n && (d.getTime() - n.getTime()) <= 7 * 86400000 }).length === 0 && (
-                <p style={{ fontSize: 12, color: '#4c4740' }}>Nothing in the next 7 days</p>
+                <p style={{ fontSize: 12, color: 'var(--pk-ink-2)' }}>Nothing in the next 7 days</p>
               )}
             </div>
           </div>

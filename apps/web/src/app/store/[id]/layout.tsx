@@ -33,7 +33,7 @@ export async function generateMetadata({
     }
   }
 
-  const title = `Buy ${product.name} Cheap — from ₹${product.baseINR}/month`
+  const title = `Buy ${product.name} Cheap, from ₹${product.baseINR}/month`
   const description = `${product.description}. Get ${product.name} from ₹${product.baseINR}/month at PrimeKeys instead of full retail. 1, 3, 6 and 12-month plans, UPI in India, PayPal/Wise worldwide, login delivered on WhatsApp usually within 5 minutes.`
 
   return {
@@ -152,7 +152,7 @@ export default async function ProductLayout({
                       <td>{d.label}</td>
                       <td>₹{total.toLocaleString('en-IN')}</td>
                       <td>₹{Math.round(total / d.months).toLocaleString('en-IN')}/month</td>
-                      <td>{d.saveLabel || '—'}</td>
+                      <td>{d.saveLabel || ', '}</td>
                     </tr>
                   )
                 })}
@@ -176,15 +176,12 @@ export default async function ProductLayout({
             <p>
               Pay by UPI in India, or PayPal/Wise outside India. After payment is
               confirmed we send your login credentials or profile-access details to
-              your WhatsApp number — usually within 5 minutes, and within 24 hours at
-              the latest. If we cannot deliver in 24 hours you receive a full refund.
-              If access stops working during your plan and we cannot replace or
-              restore it, the <Link href="/refunds">refund policy</Link> covers a
-              pro-rated refund for the remaining days. Please do not change the
+              your WhatsApp number, usually within 5 minutes, and within 24 hours at
+              the latest. Once your subscription is delivered, we do not offer refunds. If access stops working during your plan, message us. We will fix it and add back the days you lost, as set out in the <Link href="/refunds">refund policy</Link>. Please do not change the
               password or email on shared access, as that voids replacement.
             </p>
             <p>
-              Questions before paying are welcome — message{' '}
+              Questions before paying are welcome, message{' '}
               <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer">
                 WhatsApp +91 81119 56481
               </a>{' '}

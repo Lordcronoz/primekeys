@@ -89,10 +89,10 @@ export function ProfitSection() {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
         <div>
-          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em' }}>Profit tracker</h2>
-          <p style={{ fontSize: 12, color: '#8a6d14', marginTop: 2 }}>Founder access only</p>
+          <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em' }}>Profit tracker</h2>
+          <p style={{ fontSize: 12, color: 'var(--pk-gold-dark)', marginTop: 2 }}>Founder access only</p>
         </div>
-        <button onClick={() => setShowForm(o => !o)} style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 16px', borderRadius: 9, background: '#f4f1ea', border: '1px solid #e3d3a8', color: '#8a6d14', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+        <button onClick={() => setShowForm(o => !o)} style={{ display: 'flex', alignItems: 'center', gap: 6, height: 40, padding: '0 16px', borderRadius: 9, background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line-strong)', color: 'var(--pk-gold-dark)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
           <Plus size={14} />Log Payment
         </button>
       </div>
@@ -100,17 +100,17 @@ export function ProfitSection() {
       {/* Quick stats */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 24 }}>
         {[
-          { label: "Today",      value: `₹${today.reduce((s,p) => s + p.amount, 0).toLocaleString('en-IN')}`,    icon: Calendar,    color: '#1a56db' },
-          { label: "This Week",  value: `₹${thisWeek.reduce((s,p) => s + p.amount, 0).toLocaleString('en-IN')}`,  icon: TrendingUp,  color: '#137333' },
-          { label: "This Month", value: `₹${monthTotal.toLocaleString('en-IN')}`,                                   icon: DollarSign,  color: '#8a6d14' },
-          { label: "All Time",   value: `₹${total.toLocaleString('en-IN')}`,                                        icon: Package,     color: '#6d4fc2' },
+          { label: "Today",      value: `₹${today.reduce((s,p) => s + p.amount, 0).toLocaleString('en-IN')}`,    icon: Calendar,    color: 'var(--pk-blue)' },
+          { label: "This Week",  value: `₹${thisWeek.reduce((s,p) => s + p.amount, 0).toLocaleString('en-IN')}`,  icon: TrendingUp,  color: 'var(--pk-green)' },
+          { label: "This Month", value: `₹${monthTotal.toLocaleString('en-IN')}`,                                   icon: DollarSign,  color: 'var(--pk-gold-dark)' },
+          { label: "All Time",   value: `₹${total.toLocaleString('en-IN')}`,                                        icon: Package,     color: 'var(--pk-purple)' },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 14, padding: '16px 18px' }}>
+          <div key={label} style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 14, padding: '16px 18px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span style={{ fontSize: 10, color: '#6f6a61', fontWeight: 600, letterSpacing: '0.08em' }}>{label.toUpperCase()}</span>
+              <span style={{ fontSize: 10, color: 'var(--pk-ink-3)', fontWeight: 600, letterSpacing: '0.08em' }}>{label.toUpperCase()}</span>
               <div style={{ padding: 6, borderRadius: 8, background: `${color}18` }}><Icon size={14} style={{ color }} /></div>
             </div>
-            <p style={{ fontSize: 20, fontWeight: 800, color: '#171512', letterSpacing: '-0.02em' }}>{value}</p>
+            <p style={{ fontSize: 20, fontWeight: 800, color: 'var(--pk-ink)', letterSpacing: '-0.02em' }}>{value}</p>
           </div>
         ))}
       </div>
@@ -118,44 +118,44 @@ export function ProfitSection() {
       {/* Quick log form */}
       {showForm && (
         <div style={{ overflow: 'hidden', marginBottom: 20 }}>
-          <div style={{ background: '#f4f1ea', border: '1px solid #e3d3a8', borderRadius: 14, padding: 18, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
-            <input value={form.clientName} onChange={e => setForm(p => ({ ...p, clientName: e.target.value }))} placeholder="Client name *" aria-label="Client name" style={{ height: 40, padding: '0 10px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 8, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
-            <input value={form.amount} onChange={e => setForm(p => ({ ...p, amount: e.target.value }))} placeholder="Amount ₹ *" aria-label="Amount ₹" type="number" style={{ height: 40, padding: '0 10px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 8, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
-            <input value={form.utr} onChange={e => setForm(p => ({ ...p, utr: e.target.value }))} placeholder="UTR / Ref *" aria-label="UTR / Ref" style={{ height: 40, padding: '0 10px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 8, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'monospace' }} />
-            <select aria-label="Service" value={form.service} onChange={e => setForm(p => ({ ...p, service: e.target.value }))} style={{ height: 40, padding: '0 10px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 8, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'inherit' }}>
-              {PRODUCTS.map(pr => <option key={pr.id} value={pr.id} style={{ background: '#ffffff' }}>{pr.name}</option>)}
+          <div style={{ background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line-strong)', borderRadius: 14, padding: 18, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+            <input value={form.clientName} onChange={e => setForm(p => ({ ...p, clientName: e.target.value }))} placeholder="Client name *" aria-label="Client name" style={{ height: 40, padding: '0 10px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 8, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
+            <input value={form.amount} onChange={e => setForm(p => ({ ...p, amount: e.target.value }))} placeholder="Amount ₹ *" aria-label="Amount ₹" type="number" style={{ height: 40, padding: '0 10px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 8, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
+            <input value={form.utr} onChange={e => setForm(p => ({ ...p, utr: e.target.value }))} placeholder="UTR / Ref *" aria-label="UTR / Ref" style={{ height: 40, padding: '0 10px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 8, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'monospace' }} />
+            <select aria-label="Service" value={form.service} onChange={e => setForm(p => ({ ...p, service: e.target.value }))} style={{ height: 40, padding: '0 10px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 8, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'inherit' }}>
+              {PRODUCTS.map(pr => <option key={pr.id} value={pr.id} style={{ background: 'var(--pk-card)' }}>{pr.name}</option>)}
             </select>
-            <input type="date" aria-label="Payment date" value={form.date} onChange={e => setForm(p => ({ ...p, date: e.target.value }))} style={{ height: 40, padding: '0 10px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 8, color: '#171512', fontSize: 12, outline: 'none', fontFamily: 'inherit', colorScheme: 'light' }} />
+            <input type="date" aria-label="Payment date" value={form.date} onChange={e => setForm(p => ({ ...p, date: e.target.value }))} style={{ height: 40, padding: '0 10px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 8, color: 'var(--pk-ink)', fontSize: 12, outline: 'none', fontFamily: 'inherit' }} />
             <div style={{ display: 'flex', gap: 8 }}>
-              <button onClick={handleAdd} disabled={saving} style={{ flex: 1, height: 40, background: '#171512', border: '1px solid #171512', color: '#ffffff', fontFamily: 'inherit', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>{saving ? '…' : 'Log'}</button>
-              <button onClick={() => setShowForm(false)} style={{ height: 40, padding: '0 14px', background: 'transparent', border: '1px solid #e7e1d3', color: '#4c4740', borderRadius: 8, fontSize: 12, cursor: 'pointer' }}>Cancel</button>
+              <button onClick={handleAdd} disabled={saving} style={{ flex: 1, height: 40, background: 'var(--pk-ink)', border: '1px solid var(--pk-ink)', color: 'var(--pk-on-primary)', fontFamily: 'inherit', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>{saving ? '…' : 'Log'}</button>
+              <button onClick={() => setShowForm(false)} style={{ height: 40, padding: '0 14px', background: 'transparent', border: '1px solid var(--pk-line)', color: 'var(--pk-ink-2)', borderRadius: 8, fontSize: 12, cursor: 'pointer' }}>Cancel</button>
             </div>
           </div>
         </div>
       )}
 
       {/* Revenue bars */}
-      <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16, padding: '20px 24px', marginBottom: 20 }}>
-        <p style={{ fontSize: 13, fontWeight: 700, color: '#171512', marginBottom: 16 }}>Monthly revenue</p>
+      <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 16, padding: '20px 24px', marginBottom: 20 }}>
+        <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 16 }}>Monthly revenue</p>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 90 }}>
           {months6.map((m, i) => (
             <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-              <span style={{ fontSize: 9, color: '#6f6a61' }}>₹{(m.total / 1000).toFixed(1)}k</span>
-              <div style={{ width: '100%', height: `${Math.max(4, (m.total / maxBar) * 70)}px`, background: i === 5 ? '#8a6d14' : '#f4f1ea', borderRadius: '4px 4px 0 0', transition: 'height 0.5s ease' }} />
-              <span style={{ fontSize: 9, color: '#6f6a61' }}>{m.label}</span>
+              <span style={{ fontSize: 9, color: 'var(--pk-ink-3)' }}>₹{(m.total / 1000).toFixed(1)}k</span>
+              <div style={{ width: '100%', height: `${Math.max(4, (m.total / maxBar) * 70)}px`, background: i === 5 ? 'var(--pk-gold-dark)' : 'var(--pk-paper-2)', borderRadius: '4px 4px 0 0', transition: 'height 0.5s ease' }} />
+              <span style={{ fontSize: 9, color: 'var(--pk-ink-3)' }}>{m.label}</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Payment log — shows activated orders + manually logged payments */}
-      <div style={{ background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16, overflow: 'hidden' }}>
-        <div style={{ padding: '12px 20px', borderBottom: '1px solid #e7e1d3', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#171512' }}>Revenue log</span>
-          <span style={{ fontSize: 12, color: '#6f6a61' }}>{activatedOrders.length} completed order{activatedOrders.length !== 1 ? 's' : ''}</span>
+      {/* Payment log, shows activated orders + manually logged payments */}
+      <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 16, overflow: 'hidden' }}>
+        <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--pk-line)', display: 'flex', justifyContent: 'space-between' }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-ink)' }}>Revenue log</span>
+          <span style={{ fontSize: 12, color: 'var(--pk-ink-3)' }}>{activatedOrders.length} completed order{activatedOrders.length !== 1 ? 's' : ''}</span>
         </div>
         {activatedOrders.length === 0 ? (
-          <div style={{ padding: '32px 20px', textAlign: 'center', color: '#4c4740', fontSize: 13 }}>
+          <div style={{ padding: '32px 20px', textAlign: 'center', color: 'var(--pk-ink-2)', fontSize: 13 }}>
             No completed orders yet. Orders appear here when you activate them from the Orders tab.
           </div>
         ) : (
@@ -165,17 +165,17 @@ export function ProfitSection() {
               ? new Date(order.activatedAt.seconds * 1000)
               : new Date(order.activatedAt || Date.now())
             return (
-              <div key={order.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 20px', borderBottom: i < activatedOrders.length - 1 ? '1px solid #f4f1ea' : 'none' }}>
-                <div style={{ width: 32, height: 32, borderRadius: 9, background: `${prod?.color || '#8a6d14'}22`, border: `1px solid ${prod?.color || '#8a6d14'}44`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: prod?.color || '#8a6d14', flexShrink: 0 }}>
+              <div key={order.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 20px', borderBottom: i < activatedOrders.length - 1 ? '1px solid var(--pk-paper-2)' : 'none' }}>
+                <div style={{ width: 32, height: 32, borderRadius: 9, background: `${prod?.color || 'var(--pk-gold-dark)'}22`, border: `1px solid ${prod?.color || 'var(--pk-gold-dark)'}44`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: prod?.color || 'var(--pk-gold-dark)', flexShrink: 0 }}>
                   {prod?.name.charAt(0) || '?'}
                 </div>
                 <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: 13, fontWeight: 600, color: '#171512' }}>{order.name}</p>
-                  <p style={{ fontSize: 10, color: '#6f6a61', fontFamily: 'monospace' }}>#{order.id.slice(-8).toUpperCase()}</p>
+                  <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--pk-ink)' }}>{order.name}</p>
+                  <p style={{ fontSize: 10, color: 'var(--pk-ink-3)', fontFamily: 'monospace' }}>#{order.id.slice(-8).toUpperCase()}</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: '#8a6d14' }}>{order.currency} {(Number(order.total) || 0).toLocaleString('en-IN')}</p>
-                  <p style={{ fontSize: 10, color: '#6f6a61' }}>{date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p>
+                  <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--pk-gold-dark)' }}>{order.currency} {(Number(order.total) || 0).toLocaleString('en-IN')}</p>
+                  <p style={{ fontSize: 10, color: 'var(--pk-ink-3)' }}>{date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p>
                 </div>
               </div>
             )

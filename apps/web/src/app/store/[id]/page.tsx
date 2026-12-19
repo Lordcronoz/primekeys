@@ -9,19 +9,7 @@ import { useCart } from '@/context/CartContext'
 import Link from 'next/link'
 import { ArrowLeft, Check, MessageCircle, Shield, Zap, Clock, ShoppingBag } from 'lucide-react'
 
-const svgDataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(s)}`
-
-const BRAND_ICONS: Record<string, string> = {
-  netflix:  svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#E50914" d="M5.398 0v.006c3.028 8.556 5.37 15.175 8.348 23.596 2.344.058 4.85.398 4.854.398-2.8-7.924-5.923-16.747-8.487-24zm8.489 0v9.63L18.6 24c-.538.086-2.953.408-4.32.6L9.386 13.098v10.821L5.398 24V0z"/></svg>`),
-  spotify:  svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#1DB954" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>`),
-  youtube:  svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`),
-  chatgpt:  svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#171512" d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.843-3.369L15.114 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.402-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.098-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z"/></svg>`),
-  disney:   svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#113CCF" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm1.188 5.52c.738 0 1.29.204 1.656.612.366.408.549.936.549 1.584s-.183 1.176-.549 1.584c-.366.408-.918.612-1.656.612-.744 0-1.302-.204-1.674-.612-.372-.408-.558-.936-.558-1.584s.186-1.176.558-1.584c.372-.408.93-.612 1.674-.612zm-3.744 8.52c.36.864.984 1.476 1.872 1.836.564.228 1.188.336 1.872.336.996 0 1.896-.276 2.7-.828.804-.552 1.356-1.32 1.656-2.304.144-.456.216-.924.216-1.404 0-.876-.228-1.668-.684-2.376-.456-.708-1.092-1.224-1.908-1.548.6.492 1.02 1.14 1.26 1.944.12.408.18.828.18 1.26 0 .564-.108 1.08-.324 1.548s-.528.864-.936 1.188c-.408.324-.888.54-1.44.648-.552.108-1.116.06-1.692-.144-.576-.204-1.068-.564-1.476-1.08-.408-.516-.648-1.116-.72-1.8-.072-.684.036-1.344.324-1.98a4.14 4.14 0 0 1 1.26-1.584c-.804.18-1.5.576-2.088 1.188S8.316 10.14 8.1 11.04c-.216.9-.18 1.788.108 2.664.288.876.78 1.62 1.476 2.232-.168-.3-.288-.6-.36-.9-.072-.3-.072-.612 0-.996z"/></svg>`),
-  canva:    svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#00C4CC" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm3.097 15.515c-.437.631-1.19 1.069-1.934 1.069-1.178 0-1.769-.85-2.284-1.638-.363-.563-.671-1.028-1.026-1.028-.354 0-.662.47-1.024 1.033-.53.822-1.124 1.638-2.284 1.638-.742 0-1.497-.436-1.933-1.067-.392-.563-.57-1.281-.57-2.113 0-1.688.69-3.127 1.944-3.127 1.089 0 1.611 1.251 2.126 2.478.263.63.528 1.264.787 1.264.264 0 .528-.641.794-1.277.515-1.223 1.035-2.465 2.126-2.465 1.254 0 1.944 1.439 1.944 3.127-.001.833-.179 1.551-.666 2.106z"/></svg>`),
-  amazon:   svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#FF9900" d="M13.958 10.09c0 1.232.029 2.256-.591 3.351-.502.891-1.301 1.438-2.186 1.438-1.214 0-1.922-.924-1.922-2.292 0-2.692 2.415-3.182 4.7-3.182v.685zm3.186 7.705c-.209.189-.512.201-.745.074-1.047-.872-1.234-1.276-1.814-2.106-1.734 1.768-2.962 2.297-5.209 2.297-2.66 0-4.731-1.641-4.731-4.925 0-2.565 1.391-4.309 3.37-5.164 1.715-.754 4.11-.891 5.942-1.099v-.41c0-.753.06-1.642-.384-2.294-.385-.579-1.124-.82-1.775-.82-1.205 0-2.277.618-2.54 1.897-.054.285-.261.567-.549.582l-3.061-.333c-.259-.056-.548-.266-.472-.66C5.977 2.469 9.068 1.5 11.846 1.5c1.44 0 3.32.384 4.454 1.476 1.439 1.342 1.301 3.134 1.301 5.086v4.607c0 1.385.576 1.993 1.117 2.741.19.267.232.587-.01.784-.604.505-1.678 1.443-2.269 1.973l-.295-.362zM24 18.558c-2.9 2.045-7.111 3.134-10.729 3.134-5.077 0-9.643-1.876-13.099-4.997-.272-.245-.029-.578.298-.388 3.732 2.17 8.344 3.476 13.1 3.476 3.212 0 6.748-.665 9.998-2.044.49-.208.9.326.432.819z"/></svg>`),
-  linkedin: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`),
-  appletv:  svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#171512" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>`),
-}
+import { BRAND_LOGOS } from '@/lib/brandLogos'
 
 // ── PayPal supported currencies ───────────────────────────
 const PAYPAL_CURRENCIES = ['EUR', 'GBP', 'AUD', 'CAD', 'CHF', 'NZD', 'PHP', 'SGD', 'USD']
@@ -58,14 +46,14 @@ export default function ProductPage() {
   if (!product) {
     return (
       <div className="pk2" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, padding: 24 }}>
-        <p style={{ fontSize: 18, color: '#4c4740' }}>Product not found.</p>
-        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#8a6d14', fontWeight: 600, textDecoration: 'none', fontSize: 15 }}>← Back to Store</Link>
+        <p style={{ fontSize: 18, color: 'var(--pk-ink-2)' }}>Product not found.</p>
+        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: 'var(--pk-gold-dark)', fontWeight: 600, textDecoration: 'none', fontSize: 15 }}>← Back to Store</Link>
       </div>
     )
   }
 
-  // Admin-uploaded logo takes priority over brand SVG
-  const iconSrc = product.customLogo || BRAND_ICONS[product.id]
+  // Admin-uploaded logo takes priority over official brand logo
+  const iconSrc = product.customLogo || BRAND_LOGOS[product.id]
 
   // Per-currency override: if admin set a custom monthly price for this currency,
   // use it directly (scaled by duration multiplier) instead of auto-converting from INR
@@ -96,7 +84,7 @@ export default function ProductPage() {
   const curr = CURRENCIES[currencyCode] || CURRENCIES.INR
   const isUPI = currencyCode === 'INR'
 
-  // Market price (official retail) — admin-set, auto-converted
+  // Market price (official retail), admin-set, auto-converted
   const marketPerMonth = (() => {
     if (!product.marketPriceINR) return null
     if (currencyCode === 'INR') return product.marketPriceINR
@@ -114,7 +102,7 @@ export default function ProductPage() {
   const handleUPIOrder = () => {
     setOrdering(true)
     const msg = encodeURIComponent(
-      `Hi! I'd like to order *${product.name}* — ${selectedMonths} month${selectedMonths > 1 ? 's' : ''} for ${formatPrice(total, currencyCode)}.\n\nPlease confirm and send payment details.`
+      `Hi! I'd like to order *${product.name}*, ${selectedMonths} month${selectedMonths > 1 ? 's' : ''} for ${formatPrice(total, currencyCode)}.\n\nPlease confirm and send payment details.`
     )
     window.open(`https://wa.me/918111956481?text=${msg}`, '_blank')
     setTimeout(() => setOrdering(false), 2000)
@@ -133,20 +121,20 @@ export default function ProductPage() {
       total:      String(paypalTotal),
       currency:   paypalCurrency,
       productId:  product.id,
-      icon:       encodeURIComponent(product.customLogo || BRAND_ICONS[product.id] || ''),
+      icon:       encodeURIComponent(product.customLogo || BRAND_LOGOS[product.id] || ''),
     })
     window.location.href = `/checkout/paypal?${checkoutParams.toString()}`
   }
 
   const orderCard = (
     <div
-      className="pk-sticky-card" style={{ position: 'sticky', top: 88, background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 20 }}>
+      className="pk-sticky-card" style={{ position: 'sticky', top: 88, background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 20 }}>
       <div style={{ padding: 30 }}>
-        {/* Market price — one quiet line, no compare box */}
+        {/* Market price, one quiet line, no compare box */}
         {marketPerMonth && (
-          <p style={{ fontSize: 14, color: '#4c4740', lineHeight: 1.6, marginBottom: 20 }}>
+          <p style={{ fontSize: 14, color: 'var(--pk-ink-2)', lineHeight: 1.6, marginBottom: 20 }}>
             {savingsPct !== null && (
-              <><span style={{ color: '#137333', fontWeight: 700 }}>{savingsPct}% below</span>{' the official price of '}</>
+              <><span style={{ color: 'var(--pk-green)', fontWeight: 700 }}>{savingsPct}% below</span>{' the official price of '}</>
             )}
             {savingsPct === null && 'Official price: '}
             <span style={{ textDecoration: 'line-through' }}>
@@ -157,21 +145,21 @@ export default function ProductPage() {
 
         {/* Price */}
         <div style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: 12, fontWeight: 700, color: '#6f6a61', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 8 }}>Price per month</p>
+          <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-ink-3)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 8 }}>Price per month</p>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-            <p style={{ fontSize: 40, fontWeight: 700, color: '#171512', letterSpacing: '-0.04em', lineHeight: 1 }}>
+            <p style={{ fontSize: 40, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.04em', lineHeight: 1 }}>
               {formatPrice(perMonth, currencyCode)}
             </p>
-            <span style={{ fontSize: 15, color: '#4c4740' }}>/mo</span>
+            <span style={{ fontSize: 15, color: 'var(--pk-ink-2)' }}>/mo</span>
           </div>
-          {saveLabel && <p style={{ fontSize: 13.5, color: '#137333', marginTop: 8, fontWeight: 600 }}>{saveLabel}</p>}
+          {saveLabel && <p style={{ fontSize: 13.5, color: 'var(--pk-green)', marginTop: 8, fontWeight: 600 }}>{saveLabel}</p>}
           {(product.discount || 0) > 0 && (
-            <p style={{ fontSize: 13.5, color: '#4c4740', marginTop: 4 }}>{product.discount}% discount applied</p>
+            <p style={{ fontSize: 13.5, color: 'var(--pk-ink-2)', marginTop: 4 }}>{product.discount}% discount applied</p>
           )}
         </div>
 
         {/* Duration */}
-        <p style={{ fontSize: 12, fontWeight: 700, color: '#6f6a61', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 12 }}>Select duration</p>
+        <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-ink-3)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 12 }}>Select duration</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
           {DURATIONS.map(dur => {
             const { total: t, perMonth: pm } = calcEffectivePrice(dur.months)
@@ -186,28 +174,28 @@ export default function ProductPage() {
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   width: '100%', minHeight: 56, textAlign: 'left', fontFamily: 'inherit',
                   padding: '12px 16px', borderRadius: 14,
-                  border: `1px solid ${sel && !durStockOut ? '#171512' : '#e7e1d3'}`,
-                  background: sel && !durStockOut ? '#f4f1ea' : '#ffffff',
+                  border: `1px solid ${sel && !durStockOut ? 'var(--pk-ink)' : 'var(--pk-line)'}`,
+                  background: sel && !durStockOut ? 'var(--pk-paper-2)' : 'var(--pk-card)',
                   cursor: durStockOut ? 'not-allowed' : 'pointer',
                   opacity: durStockOut ? 0.6 : 1,
                 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', minWidth: 0 }}>
-                  <div aria-hidden style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${sel && !durStockOut ? '#171512' : '#c9c0ab'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    {sel && !durStockOut && <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#171512' }} />}
+                  <div aria-hidden style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${sel && !durStockOut ? 'var(--pk-ink)' : '#c9c0ab'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    {sel && !durStockOut && <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--pk-ink)' }} />}
                   </div>
-                  <span style={{ fontSize: 15, fontWeight: sel ? 700 : 500, color: durStockOut ? '#6f6a61' : '#171512' }}>{dur.label}</span>
+                  <span style={{ fontSize: 15, fontWeight: sel ? 700 : 500, color: durStockOut ? 'var(--pk-ink-3)' : 'var(--pk-ink)' }}>{dur.label}</span>
                   {durStockOut
-                    ? <span style={{ fontSize: 12, color: '#b3261e', fontWeight: 700 }}>Out of stock</span>
+                    ? <span style={{ fontSize: 12, color: 'var(--pk-red)', fontWeight: 700 }}>Out of stock</span>
                     : dur.saveLabel
-                      ? <span style={{ fontSize: 12.5, color: '#137333', fontWeight: 600 }}>{dur.saveLabel}</span>
+                      ? <span style={{ fontSize: 12.5, color: 'var(--pk-green)', fontWeight: 600 }}>{dur.saveLabel}</span>
                       : null
                   }
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: durStockOut ? '#6f6a61' : '#171512' }}>
-                    {durStockOut ? '—' : (currencyCode === 'INR' ? `₹${Math.round(t)}` : `${curr.symbol}${t}`)}
+                  <p style={{ fontSize: 15, fontWeight: 700, color: durStockOut ? 'var(--pk-ink-3)' : 'var(--pk-ink)' }}>
+                    {durStockOut ? ', ' : (currencyCode === 'INR' ? `₹${Math.round(t)}` : `${curr.symbol}${t}`)}
                   </p>
-                  <p style={{ fontSize: 12.5, color: '#4c4740' }}>
+                  <p style={{ fontSize: 12.5, color: 'var(--pk-ink-2)' }}>
                     {!durStockOut && `${currencyCode === 'INR' ? `₹${Math.round(pm)}` : `${curr.symbol}${pm}`}/mo`}
                   </p>
                 </div>
@@ -217,15 +205,15 @@ export default function ProductPage() {
         </div>
 
         {/* Total */}
-        <div style={{ borderTop: '1px solid #e7e1d3', paddingTop: 20, marginBottom: 24 }}>
+        <div style={{ borderTop: '1px solid var(--pk-line)', paddingTop: 20, marginBottom: 24 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
-            <span style={{ fontSize: 15, color: '#4c4740' }}>Total</span>
+            <span style={{ fontSize: 15, color: 'var(--pk-ink-2)' }}>Total</span>
             <div style={{ textAlign: 'right' }}>
-              <p style={{ fontSize: 22, fontWeight: 700, color: '#171512', letterSpacing: '-0.02em' }}>{formatPrice(total, currencyCode)}</p>
-              {originalTotal && <p style={{ fontSize: 13, color: '#6f6a61', textDecoration: 'line-through', marginTop: 2 }}>{formatPrice(originalTotal, currencyCode)}</p>}
+              <p style={{ fontSize: 22, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em' }}>{formatPrice(total, currencyCode)}</p>
+              {originalTotal && <p style={{ fontSize: 13, color: 'var(--pk-ink-3)', textDecoration: 'line-through', marginTop: 2 }}>{formatPrice(originalTotal, currencyCode)}</p>}
             </div>
           </div>
-          <p style={{ fontSize: 13.5, color: '#4c4740', marginTop: 10 }}>
+          <p style={{ fontSize: 13.5, color: 'var(--pk-ink-2)', marginTop: 10 }}>
             Delivered on WhatsApp, usually within 5 minutes
           </p>
         </div>
@@ -237,8 +225,8 @@ export default function ProductPage() {
             style={{
               width: '100%', minHeight: 52, borderRadius: 980, marginBottom: 10,
               background: 'transparent',
-              border: `1px solid ${inCart || cartAdded ? '#137333' : '#c9c0ab'}`,
-              color: inCart || cartAdded ? '#137333' : '#171512',
+              border: `1px solid ${inCart || cartAdded ? 'var(--pk-green)' : '#c9c0ab'}`,
+              color: inCart || cartAdded ? 'var(--pk-green)' : 'var(--pk-ink)',
               fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: inCart ? 'default' : 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             }}
@@ -250,7 +238,7 @@ export default function ProductPage() {
 
         {/* CTA */}
         {product.stockOut ? (
-          <div style={{ width: '100%', minHeight: 56, borderRadius: 980, background: '#f4f1ea', border: '1px solid #e7e1d3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6f6a61', fontSize: 15, fontWeight: 600 }}>
+          <div style={{ width: '100%', minHeight: 56, borderRadius: 980, background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--pk-ink-3)', fontSize: 15, fontWeight: 600 }}>
             Currently Out of Stock
           </div>
         ) : (
@@ -272,7 +260,7 @@ export default function ProductPage() {
             {/* ── WhatsApp (INR only) ── */}
             {isUPI && (
               <button onClick={handleUPIOrder} disabled={ordering}
-                style={{ width: '100%', minHeight: 52, borderRadius: 980, background: 'transparent', border: '1px solid #c9c0ab', color: '#171512', fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: ordering ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+                style={{ width: '100%', minHeight: 52, borderRadius: 980, background: 'transparent', border: '1px solid var(--pk-line-strong)', color: 'var(--pk-ink)', fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: ordering ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
                 onMouseEnter={e => { if (!ordering) (e.currentTarget.style.opacity = '0.7') }}
                 onMouseLeave={e => (e.currentTarget.style.opacity = '1')}>
                 <MessageCircle size={16} />
@@ -282,8 +270,8 @@ export default function ProductPage() {
           </div>
         )}
 
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: '#4c4740', marginTop: 20 }}>
-          Questions? <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: '#8a6d14', fontWeight: 600, textUnderlineOffset: 3 }}>Chat with us</a>
+        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--pk-ink-2)', marginTop: 20 }}>
+          Questions? <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600, textUnderlineOffset: 3 }}>Chat with us</a>
         </p>
       </div>
     </div>
@@ -294,7 +282,7 @@ export default function ProductPage() {
       <div className="pk2-wrap" style={{ paddingTop: 'clamp(40px, 6vw, 72px)', paddingBottom: 'clamp(72px, 10vw, 120px)' }}>
 
         {/* Back */}
-        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minHeight: 44, color: '#4c4740', textDecoration: 'none', fontSize: 14.5, fontWeight: 600, marginBottom: 40 }}>
+        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minHeight: 44, color: 'var(--pk-ink-2)', textDecoration: 'none', fontSize: 14.5, fontWeight: 600, marginBottom: 40 }}>
           <ArrowLeft size={16} /> Back to Store
         </Link>
 
@@ -304,64 +292,64 @@ export default function ProductPage() {
           <div style={{ minWidth: 0 }}>
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 24, marginBottom: 32, flexWrap: 'wrap' }}>
-              <div style={{ width: 80, height: 80, borderRadius: 20, background: '#f4f1ea', border: '1px solid #e7e1d3', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: 80, height: 80, borderRadius: 20, background: 'var(--pk-paper-2)', border: '1px solid var(--pk-line)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
                 {iconSrc
                   // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={iconSrc} alt={product.name} width={48} height={48} style={{ objectFit: 'contain' }} />
-                  : <span style={{ fontSize: 28, fontWeight: 700, color: '#171512' }}>{product.name[0]}</span>
+                  ? <img src={iconSrc} alt={product.name} width={80} height={80} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
+                  : <span style={{ fontSize: 28, fontWeight: 700, color: 'var(--pk-ink)' }}>{product.name[0]}</span>
                 }
               </div>
               <div style={{ flex: '1 1 260px', minWidth: 0 }}>
-                <h1 style={{ fontSize: 'clamp(32px, 4vw, 44px)', fontWeight: 700, color: '#171512', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 10 }}>{product.name}</h1>
+                <h1 style={{ fontSize: 'clamp(32px, 4vw, 44px)', fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 10 }}>{product.name}</h1>
                 {product.badge && (
-                  <p style={{ fontSize: 12, fontWeight: 700, color: '#8a6d14', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 10 }}>{product.badge}</p>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-gold-dark)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 10 }}>{product.badge}</p>
                 )}
                 {product.stockOut && (
-                  <p style={{ fontSize: 13, fontWeight: 700, color: '#b3261e', marginBottom: 10 }}>Out of stock</p>
+                  <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-red)', marginBottom: 10 }}>Out of stock</p>
                 )}
-                <p style={{ fontSize: 16.5, color: '#4c4740', lineHeight: 1.65, maxWidth: 560 }}>{product.description}</p>
+                <p style={{ fontSize: 16.5, color: 'var(--pk-ink-2)', lineHeight: 1.65, maxWidth: 560 }}>{product.description}</p>
               </div>
             </div>
 
             {/* Access type + key facts, as one plain line */}
             {product.tags.length > 0 && (
-              <p style={{ fontSize: 14.5, color: '#4c4740', marginBottom: 48 }}>
+              <p style={{ fontSize: 14.5, color: 'var(--pk-ink-2)', marginBottom: 48 }}>
                 {product.tags.join('  ·  ')}
               </p>
             )}
 
             {/* Features */}
             <div style={{ marginBottom: 56 }}>
-              <p style={{ fontSize: 12, fontWeight: 700, color: '#8a6d14', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: 20 }}>What's included</p>
+              <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-gold-dark)', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: 20 }}>What's included</p>
               <ul style={{ listStyle: 'none', display: 'grid', gap: 14, padding: 0, margin: 0 }}>
                 {product.features.map(f => (
                   <li key={f} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                    <Check size={18} color="#137333" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden />
-                    <span style={{ fontSize: 15.5, color: '#4c4740', lineHeight: 1.6 }}>{f}</span>
+                    <Check size={18} color="var(--pk-green)" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden />
+                    <span style={{ fontSize: 15.5, color: 'var(--pk-ink-2)', lineHeight: 1.6 }}>{f}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Trust lines */}
-            <div style={{ borderBottom: '1px solid #e7e1d3' }}>
+            <div style={{ borderBottom: '1px solid var(--pk-line)' }}>
               {[
                 { icon: <Zap size={17} />, label: 'WhatsApp Delivery', sub: 'Usually within 5 minutes' },
-                { icon: <Shield size={17} />, label: 'Replacement Cover', sub: 'Or pro-rated refund' },
+                { icon: <Shield size={17} />, label: 'If It Stops Working', sub: 'We fix it and add back lost days' },
                 { icon: <Clock size={17} />, label: 'Support 10 AM–10 PM IST', sub: 'Every day on WhatsApp' },
               ].map(b => (
-                <div key={b.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 24px', padding: '22px 4px', borderTop: '1px solid #e7e1d3' }}>
-                  <p style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 15.5, fontWeight: 600, color: '#171512' }}>
-                    <span aria-hidden style={{ color: '#8a6d14', display: 'flex' }}>{b.icon}</span>
+                <div key={b.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 24px', padding: '22px 4px', borderTop: '1px solid var(--pk-line)' }}>
+                  <p style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 15.5, fontWeight: 600, color: 'var(--pk-ink)' }}>
+                    <span aria-hidden style={{ color: 'var(--pk-gold-dark)', display: 'flex' }}>{b.icon}</span>
                     {b.label}
                   </p>
-                  <p style={{ fontSize: 14.5, color: '#4c4740' }}>{b.sub}</p>
+                  <p style={{ fontSize: 14.5, color: 'var(--pk-ink-2)' }}>{b.sub}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* ── Right col — Order card (PayPalScriptProvider lives here for non-INR) ── */}
+          {/* ── Right col, Order card (PayPalScriptProvider lives here for non-INR) ── */}
           {orderCard}
         </div>
       </div>

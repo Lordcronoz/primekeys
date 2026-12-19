@@ -6,10 +6,10 @@ export default function TermsOfUse() {
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
 
         <div style={{ marginBottom: 56 }}>
-          <p style={{ fontSize: 12, color: '#8a6d14', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
-          <h1 style={{ fontSize: 'clamp(34px, 5vw, 48px)', fontWeight: 700, color: '#171512', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 16 }}>Terms of Use</h1>
-          <p style={{ fontSize: 13.5, color: '#6f6a61' }}>Last updated: March 2026</p>
-          <div style={{ height: 1, background: '#e7e1d3', marginTop: 32 }} />
+          <p style={{ fontSize: 12, color: 'var(--pk-gold-dark)', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
+          <h1 style={{ fontSize: 'clamp(34px, 5vw, 48px)', fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 16 }}>Terms of Use</h1>
+          <p style={{ fontSize: 13.5, color: 'var(--pk-ink-3)' }}>Last updated: March 2026</p>
+          <div style={{ height: 1, background: 'var(--pk-line)', marginTop: 32 }} />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
@@ -27,7 +27,7 @@ export default function TermsOfUse() {
           </Section>
 
           <Section title="4. Delivery">
-            We aim to deliver your subscription credentials via WhatsApp within 5 minutes of payment confirmation. In rare cases, delivery may take up to 24 hours due to account availability. If delivery takes longer than 24 hours, you are entitled to a full refund.
+            We aim to deliver your subscription credentials via WhatsApp within 5 minutes of payment confirmation. In rare cases, delivery may take up to 24 hours due to account availability. Once your subscription is delivered, we do not offer refunds.
           </Section>
 
           <Section title="5. Payments">
@@ -35,7 +35,7 @@ export default function TermsOfUse() {
           </Section>
 
           <Section title="6. Service Interruptions">
-            Subscription platforms may occasionally update their systems, change their terms, or restrict shared access. In such cases, we will make every reasonable effort to restore your access or provide a replacement. If we are unable to restore service, a pro-rated refund will be issued for the remaining subscription period.
+            Subscription platforms may occasionally update their systems, change their terms, or restrict shared access. In such cases, message us and we will fix your access and add back the days you lost. Refunds are not issued once a subscription has been delivered.
           </Section>
 
           <Section title="7. Prohibited Use">
@@ -73,16 +73,16 @@ export default function TermsOfUse() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 style={{ fontSize: 17, fontWeight: 700, color: '#171512', marginBottom: 10, letterSpacing: '-0.02em' }}>{title}</h2>
-      <p style={{ fontSize: 15.5, color: '#4c4740', lineHeight: 1.75 }}>{children}</p>
+      <h2 style={{ fontSize: 17, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 10, letterSpacing: '-0.02em' }}>{title}</h2>
+      <p style={{ fontSize: 15.5, color: 'var(--pk-ink-2)', lineHeight: 1.75 }}>{children}</p>
     </div>
   )
 }
 
 function BackToHome() {
   return (
-    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid #e7e1d3' }}>
-      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 14, fontWeight: 600, color: '#8a6d14', textDecoration: 'none' }}>← Back to Home</Link>
+    <div style={{ marginTop: 64, paddingTop: 32, borderTop: '1px solid var(--pk-line)' }}>
+      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 14, fontWeight: 600, color: 'var(--pk-gold-dark)', textDecoration: 'none' }}>← Back to Home</Link>
     </div>
   )
 }

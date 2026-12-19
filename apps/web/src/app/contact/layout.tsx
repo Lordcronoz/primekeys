@@ -26,7 +26,7 @@ const contactPageSchema = {
   '@type': 'ContactPage',
   '@id': `${BASE_URL}/contact#webpage`,
   url: `${BASE_URL}/contact`,
-  name: 'Contact PRIMEKEYS — WhatsApp & Email Support',
+  name: 'Contact PRIMEKEYS, WhatsApp & Email Support',
   isPartOf: { '@id': `${BASE_URL}/#website` },
   about: { '@id': `${BASE_URL}/#business` },
   inLanguage: 'en',

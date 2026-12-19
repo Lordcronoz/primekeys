@@ -10,7 +10,7 @@ const storeSchema = {
       '@type': 'CollectionPage',
       '@id': `${BASE_URL}/store#webpage`,
       url: `${BASE_URL}/store`,
-      name: 'Buy Cheap Subscriptions — Netflix, Spotify, ChatGPT Plus & More | PRIMEKEYS',
+      name: 'Buy Cheap Subscriptions, Netflix, Spotify, ChatGPT Plus & More | PRIMEKEYS',
       isPartOf: { '@id': `${BASE_URL}/#website` },
       about: { '@id': `${BASE_URL}/#business` },
       inLanguage: 'en',

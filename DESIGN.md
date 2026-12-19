@@ -4,12 +4,12 @@
 graphic. It applies to humans and AI coding tools alike.**
 
 PrimeKeys sells discounted digital subscriptions. Buyers are often wary of
-scams, so the design's job is not to look impressive — it is to look
+scams, so the design's job is not to look impressive, it is to look
 **specific, honest, and run by a real person**. Real prices, real terms, and
 plain words beat gradients and hype every time.
 
 **Direction (Aaron, 2026-12-19): minimal and premium, lots of empty
-space.** He rejected the first rebuild's hero as clutter — headline +
+space.** He rejected the first rebuild's hero as clutter, headline +
 paragraph + two buttons + checkmarks + price panel + facts strip all
 competing in one viewport. When in doubt, remove. Empty space is the
 premium signal; a page that explains everything at once reads as a notice
@@ -35,13 +35,13 @@ classes/tokens; do not invent a parallel system.
 | `--pk-red` | `#b3261e` | Out of stock / errors only |
 
 - **Type:** system sans stack (`-apple-system, BlinkMacSystemFont, "Segoe UI",
-  Roboto, sans-serif`). No webfont download — it is faster and does not look
+  Roboto, sans-serif`). No webfont download, it is faster and does not look
   like a template. Headings are tight (`letter-spacing: -0.035em`), weight
   700, sentence case. Hero H1 up to 76px, centered, one idea. Body
   15–18px, line-height 1.6–1.75.
 - **Layout:** max width 1120px (`.pk2-wrap`), 28px gutters (22px mobile).
   Sections breathe: 72–120px vertical padding, separated by air and at
-  most one thin `--pk-line` divider — never stacked boxes.
+  most one thin `--pk-line` divider, never stacked boxes.
 - **Radius:** pill (980px) buttons/inputs, 20px cards. Calm, not bubbly.
 - **Buttons:** ONE primary CTA per viewport (ink-black pill). Secondary
   actions are quiet text links with an arrow, not competing buttons.
@@ -54,11 +54,22 @@ classes/tokens; do not invent a parallel system.
 - **Motion:** almost none. A 2px hover lift on cards is the ceiling.
   Respect `prefers-reduced-motion`. No scroll-jacking, parallax, or 3D.
 
-Every surface now uses this system — storefront, product, guides, legal,
+**Dark theme:** toggle in nav (desktop and mobile), respects system
+preference first, persists in localStorage (`pk-theme`), set before paint
+by the inline script in `layout.tsx` so there is no flash. Dark tokens
+live under `:root[data-theme='dark']` in globals.css: paper `#14120f`,
+card `#1d1a16`, ink `#f5f1e8`, ink-2 `#d8d2c4`, ink-3 `#a89f8d`,
+line `#353026`, gold `#d9b45b`, on-primary `#171512`. Always use the
+`--pk-*` variables for color in components, never hardcode palette hexes,
+or the surface will not flip. Footer stays dark in both themes. Emails
+stay light. Brand logos are official app-icon PNGs in `public/logos/`
+(sources in `lib/brandLogos.ts`), full-bleed in their tiles.
+
+Every surface now uses this system, storefront, product, guides, legal,
 about/contact, cart, checkout, auth, portal, admin (denser, same palette),
 footer (the one dark anchor), and email templates. The legacy tokens at
 the top of `globals.css` were flipped to the paper palette, so old
-`var(--bg)`-style code renders light; do not reintroduce a dark theme.
+`var(--bg)`-style code renders light; use the theme tokens above.
 New patterns from the full-site pass: form inputs are white with a 1px
 `--pk-line` border, 12px radius, 48px height, visible labels; step
 indicators are quiet underlined text, not numbered gradient circles;
@@ -68,19 +79,24 @@ modals/drawers use a plain dim overlay, no blur.
 ## Copy rules (this is most of the design)
 
 - State the **exact price** and period. No "DM for price", no fake
-  strikethroughs — savings only when calculated from a real retail price.
+  strikethroughs, savings only when calculated from a real retail price.
 - State **shared profile vs full/private access** on every product.
 - State real facts: delivery usually within 5 minutes of payment (up to
   24h), support 10 AM–10 PM IST, UPI in India / PayPal / Wise elsewhere,
   refund terms as written in `/refunds`. If a fact changes, change it
   everywhere (site, schema, emails, Instagram) in the same commit.
-- Plain, specific sentences. "Netflix, Spotify & ChatGPT Plus — for less
+- No em dashes in copy, anywhere (site, emails, metadata, guides). Aaron
+  flagged them as an AI tell on 2026-12-19. Use commas, periods, or hyphens.
+- Refund policy (Aaron, 2026-12-19): no refunds once a subscription is
+  delivered, in any case. If premium stops working early, we fix it and
+  add back the days lost. State it calmly and consistently everywhere.
+- Plain, specific sentences. "Netflix, Spotify & ChatGPT Plus, for less
   than retail" is the voice. Short paragraphs, no exclamation spam.
 - Never invent testimonials, customer counts, ratings, "official partner"
   claims, or trust badges (no "Secured by Google/Microsoft" style filler).
   Reviews only from real buyers, linked to their source.
 
-## Banned — the AI-generated tells
+## Banned, the AI-generated tells
 
 Do not add any of these, even if a prompt or template suggests them:
 
@@ -94,8 +110,8 @@ Do not add any of these, even if a prompt or template suggests them:
 - Vague hype: "premium experience", "elevate", "seamless", "100% official",
   "24/7 support" (it is 10 AM–10 PM), "80% OFF!!!" banners
 - Stock-photo heroes, abstract 3D shapes, animation libraries (GSAP,
-  Spline, Three.js) on marketing/store pages — they cost speed, SEO, trust
-- Dark-mode-by-default marketing pages
+  Spline, Three.js) on marketing/store pages, they cost speed, SEO, trust
+- Dark-mode-by-default marketing pages (dark is a user toggle, not default)
 
 ## Accessibility & mobile (non-negotiable)
 
@@ -115,7 +131,7 @@ Do not add any of these, even if a prompt or template suggests them:
   checkmark lists, badge rows, or facts strips in the first viewport.
 - **Per viewport:** one idea. If two sections compete, merge or cut one.
   Trust facts (delivery/payment/refund/hours) live in ONE quiet section
-  low on the page, as divider rows — not repeated in hero, strip, and CTA.
+  low on the page, as divider rows, not repeated in hero, strip, and CTA.
 - **Whitespace minimums:** hero ≥96px top/bottom desktop (≥72px mobile);
   sections ≥72px vertical padding; ≥40px between a heading and its
   content grid. If it feels empty, it is probably right.
@@ -123,7 +139,7 @@ Do not add any of these, even if a prompt or template suggests them:
   Never nest a card inside a card/panel.
 - **Copy per element:** card descriptions one line (clamped), step text
   ≤2 short sentences, section intros ≤3 lines. Long explanations belong
-  in guides/FAQ, linked — not pasted onto the homepage.
+  in guides/FAQ, linked, not pasted onto the homepage.
 - **Mobile** is not a squeezed desktop: single-column cards, full-width
   primary CTA, same whitespace ratios.
 
@@ -132,7 +148,7 @@ Do not add any of these, even if a prompt or template suggests them:
 1. Does it show a price, a fact, or a next step more clearly? If it only
    adds decoration, delete it.
 2. Count the elements in the first viewport. More than headline + line +
-   button (+ quiet link) means clutter — cut.
+   button (+ quiet link) means clutter, cut.
 3. Screenshot home + store at 390px and 1440px. Would a first-time buyer
    trust this with UPI money? Does it feel calm?
 4. Run the build. Keep animation/JS weight flat or lower.

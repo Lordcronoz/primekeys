@@ -69,8 +69,8 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
             width: 44,
             height: 44,
             borderRadius: '50%',
-            background: '#f4f1ea',
-            border: `1px solid ${isOpen ? '#8a6d14' : '#e7e1d3'}`,
+            background: 'var(--pk-paper-2)',
+            border: `1px solid ${isOpen ? 'var(--pk-gold-dark)' : 'var(--pk-line)'}`,
             display: 'grid',
             placeItems: 'center',
             cursor: 'pointer',
@@ -78,7 +78,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
             flexShrink: 0,
           }}
         >
-          <span style={{ fontSize: 14, fontWeight: 700, color: '#171512' }}>
+          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--pk-ink)' }}>
             {user.name.charAt(0)}
           </span>
         </button>
@@ -99,8 +99,8 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
               width: 280,
               borderRadius: 16,
               overflow: 'hidden',
-              background: '#ffffff',
-              border: '1px solid #e7e1d3',
+              background: 'var(--pk-card)',
+              border: '1px solid var(--pk-line)',
               boxShadow: '0 16px 40px rgba(60,48,20,0.14)',
             }}
           >
@@ -108,7 +108,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
             <div
               style={{
                 padding: '20px',
-                borderBottom: '1px solid #e7e1d3',
+                borderBottom: '1px solid var(--pk-line)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 14,
@@ -120,14 +120,14 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
                   width: 44,
                   height: 44,
                   borderRadius: '50%',
-                  background: '#f4f1ea',
-                  border: '1px solid #e7e1d3',
+                  background: 'var(--pk-paper-2)',
+                  border: '1px solid var(--pk-line)',
                   display: 'grid',
                   placeItems: 'center',
                   flexShrink: 0,
                 }}
               >
-                <span style={{ fontSize: 17, fontWeight: 700, color: '#8a6d14' }}>
+                <span style={{ fontSize: 17, fontWeight: 700, color: 'var(--pk-gold-dark)' }}>
                   {user.name.charAt(0)}
                 </span>
               </div>
@@ -135,7 +135,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
                 <p style={{
                   fontSize: 15,
                   fontWeight: 700,
-                  color: '#171512',
+                  color: 'var(--pk-ink)',
                   letterSpacing: '-0.015em',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -144,8 +144,8 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
                 }}>
                   {user.name}
                 </p>
-                <p style={{ fontSize: 13, color: '#4c4740', margin: '2px 0 0' }}>
-                  {user.handle} · <span style={{ color: '#8a6d14', fontWeight: 600 }}>{tier}</span>
+                <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '2px 0 0' }}>
+                  {user.handle} · <span style={{ color: 'var(--pk-gold-dark)', fontWeight: 600 }}>{tier}</span>
                 </p>
               </div>
             </div>
@@ -154,7 +154,7 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
             <div
               style={{
                 padding: '14px',
-                borderBottom: '1px solid #e7e1d3',
+                borderBottom: '1px solid var(--pk-line)',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, 1fr)',
                 gap: 8,
@@ -174,16 +174,16 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
                     minHeight: 56,
                     padding: '10px 6px',
                     borderRadius: 12,
-                    background: '#ffffff',
-                    border: '1px solid #e7e1d3',
+                    background: 'var(--pk-card)',
+                    border: '1px solid var(--pk-line)',
                     cursor: 'pointer',
                     fontFamily: 'inherit',
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = '#f4f1ea' }}
-                  onMouseLeave={e => { e.currentTarget.style.background = '#ffffff' }}
+                  onMouseEnter={e => { e.currentTarget.style.background = 'var(--pk-paper-2)' }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'var(--pk-card)' }}
                 >
-                  <action.icon size={16} color="#4c4740" />
-                  <span style={{ fontSize: 12, fontWeight: 600, color: '#171512' }}>
+                  <action.icon size={16} color="var(--pk-ink-2)" />
+                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--pk-ink)' }}>
                     {action.label}
                   </span>
                 </button>
@@ -211,23 +211,23 @@ export const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
                     fontFamily: 'inherit',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.background = item.isDestructive ? '#fdecea' : '#f4f1ea'
+                    e.currentTarget.style.background = item.isDestructive ? '#fdecea' : 'var(--pk-paper-2)'
                   }}
                   onMouseLeave={e => {
                     e.currentTarget.style.background = 'transparent'
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <item.icon size={16} color={item.isDestructive ? '#b3261e' : '#4c4740'} />
+                    <item.icon size={16} color={item.isDestructive ? 'var(--pk-red)' : 'var(--pk-ink-2)'} />
                     <span style={{
                       fontSize: 14,
                       fontWeight: 500,
-                      color: item.isDestructive ? '#b3261e' : '#171512',
+                      color: item.isDestructive ? 'var(--pk-red)' : 'var(--pk-ink)',
                     }}>
                       {item.label}
                     </span>
                   </span>
-                  {item.hasArrow && <ChevronRight size={14} color="#6f6a61" />}
+                  {item.hasArrow && <ChevronRight size={14} color="var(--pk-ink-3)" />}
                 </button>
               ))}
             </div>

@@ -8,7 +8,8 @@ import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon'
 import { MessageSquare, LogOut, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
 import { useRouter } from 'next/navigation'
-import { CurrencyPicker } from '../Nav' // Reusing CurrencyPicker for now or we can move it too
+import { CurrencyPicker } from '../Nav'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 export function MobileNav() {
   const pathname = usePathname()
@@ -37,7 +38,7 @@ export function MobileNav() {
     } else {
       html.classList.remove('mobile-menu-open')
     }
-    // Always clean up — safety net
+    // Always clean up, safety net
     return () => { html.classList.remove('mobile-menu-open') }
   }, [mobileOpen])
 
@@ -56,18 +57,19 @@ export function MobileNav() {
         <div style={{
           width: '100%',
           height: 60,
-          background: '#fbfaf7',
-          borderBottom: '1px solid #e7e1d3',
+          background: 'var(--pk-paper)',
+          borderBottom: '1px solid var(--pk-line)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0 22px', boxSizing: 'border-box',
         }}>
           <Link href="/" aria-label="PrimeKeys home" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', minHeight: 44 }}>
-            <span style={{ color: '#8a6d14', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>PRIME</span>
-            <span style={{ color: '#171512', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>KEYS</span>
+            <span style={{ color: 'var(--pk-gold-dark)', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>PRIME</span>
+            <span style={{ color: 'var(--pk-ink)', fontWeight: 800, fontSize: 14, letterSpacing: '0.04em' }}>KEYS</span>
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <CurrencyPicker />
+            <ThemeToggle />
             <button
               type="button"
               onClick={toggleCart}
@@ -76,8 +78,8 @@ export function MobileNav() {
                 position: 'relative', width: 44, height: 44,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'transparent',
-                border: '1px solid #e7e1d3',
-                borderRadius: 8, cursor: 'pointer', color: '#171512',
+                border: '1px solid var(--pk-line)',
+                borderRadius: 8, cursor: 'pointer', color: 'var(--pk-ink)',
               }}
             >
               <ShoppingBag size={17} />
@@ -85,7 +87,7 @@ export function MobileNav() {
                 <span style={{
                   position: 'absolute', top: -5, right: -5,
                   minWidth: 17, height: 17, borderRadius: 999,
-                  background: '#171512', color: '#ffffff', border: '1.5px solid #fbfaf7',
+                  background: 'var(--pk-ink)', color: 'var(--pk-on-primary)', border: '1.5px solid var(--pk-paper)',
                   fontSize: 10, fontWeight: 800,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   padding: '0 4px',
@@ -103,8 +105,8 @@ export function MobileNav() {
                 width: 44, height: 44,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'transparent',
-                border: '1px solid #e7e1d3',
-                borderRadius: 8, cursor: 'pointer', color: '#171512',
+                border: '1px solid var(--pk-line)',
+                borderRadius: 8, cursor: 'pointer', color: 'var(--pk-ink)',
               }}
             >
               <MenuToggleIcon open={mobileOpen} style={{ width: 18, height: 18 }} duration={300} />
@@ -116,7 +118,7 @@ export function MobileNav() {
       {/* Mobile Menu Overlay */}
       <div style={{
         position: 'fixed', top: 60, left: 0, right: 0, bottom: 0,
-        background: '#fbfaf7', zIndex: 99,
+        background: 'var(--pk-paper)', zIndex: 99,
         padding: '24px 20px',
         display: 'flex', flexDirection: 'column',
         transition: 'all 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -131,8 +133,8 @@ export function MobileNav() {
           {links.map(link => (
             <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} style={{
               textDecoration: 'none', fontSize: 24, fontWeight: 700,
-              color: isActive(link.href) ? '#8a6d14' : '#171512',
-              padding: '12px 0', borderBottom: '1px solid #e7e1d3',
+              color: isActive(link.href) ? 'var(--pk-gold-dark)' : 'var(--pk-ink)',
+              padding: '12px 0', borderBottom: '1px solid var(--pk-line)',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             }}>
               {link.label}
@@ -146,7 +148,7 @@ export function MobileNav() {
         <div style={{ marginTop: 'auto', paddingTop: 40, display: 'flex', flexDirection: 'column', gap: 16 }}>
           {!user ? (
             <Link href="/auth" style={{
-              height: 54, borderRadius: 980, background: '#171512', color: '#fff',
+              height: 54, borderRadius: 980, background: 'var(--pk-ink)', color: 'var(--pk-on-primary)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 16, fontWeight: 700, textDecoration: 'none',
             }}>
@@ -154,19 +156,19 @@ export function MobileNav() {
             </Link>
           ) : (
             <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '16px', background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 16 }}>
-                <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#8a6d14', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 700, color: '#fff' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '16px', background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 16 }}>
+                <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--pk-gold-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 700, color: '#fff' }}>
                   {(user.displayName || user.email || 'U')[0].toUpperCase()}
                 </div>
                 <div>
-                  <p style={{ fontSize: 16, fontWeight: 600, color: '#171512' }}>{user.displayName || user.email?.split('@')[0]}</p>
-                  <p style={{ fontSize: 13, color: '#4c4740' }}>{user.email}</p>
+                  <p style={{ fontSize: 16, fontWeight: 600, color: 'var(--pk-ink)' }}>{user.displayName || user.email?.split('@')[0]}</p>
+                  <p style={{ fontSize: 13, color: 'var(--pk-ink-2)' }}>{user.email}</p>
                 </div>
               </div>
               <button
                 onClick={async () => { await signOut(); router.push('/') }}
                 style={{
-                  height: 54, borderRadius: 980, background: '#fdecea', color: '#b3261e',
+                  height: 54, borderRadius: 980, background: 'var(--pk-red-bg)', color: 'var(--pk-red)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                   fontSize: 16, fontWeight: 600, border: 'none', cursor: 'pointer', fontFamily: 'inherit',
                 }}
@@ -177,9 +179,9 @@ export function MobileNav() {
             </>
           )}
           <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{
-            height: 54, borderRadius: 980, background: 'transparent', color: '#171512',
+            height: 54, borderRadius: 980, background: 'transparent', color: 'var(--pk-ink)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-            fontSize: 16, fontWeight: 500, textDecoration: 'none', border: '1px solid #e7e1d3',
+            fontSize: 16, fontWeight: 500, textDecoration: 'none', border: '1px solid var(--pk-line)',
           }}>
             <MessageSquare size={18} />
             Contact Support

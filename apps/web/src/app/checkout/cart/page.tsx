@@ -49,12 +49,12 @@ function PayPalInner({ total, currency, description, onSuccess, onError }: {
 }) {
   const [{ isResolved, isRejected }] = usePayPalScriptReducer()
   if (isRejected) return (
-    <div role="alert" style={{ padding: '12px 16px', borderRadius: 12, background: '#fdf3f2', border: '1px solid #f3c6c2', fontSize: 14, lineHeight: 1.5, color: '#b3261e' }}>
+    <div role="alert" style={{ padding: '12px 16px', borderRadius: 12, background: 'var(--pk-red-bg)', border: '1px solid var(--pk-red-line)', fontSize: 14, lineHeight: 1.5, color: 'var(--pk-red)' }}>
       PayPal failed to load. Please refresh or use Wise below.
     </div>
   )
   if (!isResolved) return (
-    <div style={{ minHeight: 48, borderRadius: 12, background: '#f4f1ea', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4c4740', fontSize: 14, gap: 8 }}>
+    <div style={{ minHeight: 48, borderRadius: 12, background: 'var(--pk-paper-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--pk-ink-2)', fontSize: 14, gap: 8 }}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }} aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" strokeLinecap="round"/></svg>
       Loading PayPal…
     </div>
@@ -103,8 +103,8 @@ const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
 function Card({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <div style={{
-      background: '#ffffff',
-      border: '1px solid #e7e1d3',
+      background: 'var(--pk-card)',
+      border: '1px solid var(--pk-line)',
       borderRadius: 20,
       overflow: 'hidden',
       ...style,
@@ -117,14 +117,14 @@ function Card({ children, style }: { children: React.ReactNode; style?: React.CS
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ padding: '24px 28px' }}>
-      <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6f6a61', margin: '0 0 16px' }}>{label}</h3>
+      <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--pk-ink-3)', margin: '0 0 16px' }}>{label}</h3>
       {children}
     </div>
   )
 }
 
 function Divider() {
-  return <div style={{ height: 1, background: '#e7e1d3', margin: '0 28px' }} />
+  return <div style={{ height: 1, background: 'var(--pk-line)', margin: '0 28px' }} />
 }
 
 function Steps({ step }: { step: 1 | 2 | 3 }) {
@@ -136,8 +136,8 @@ function Steps({ step }: { step: 1 | 2 | 3 }) {
         return (
           <li key={label} aria-current={active ? 'step' : undefined} style={{
             fontSize: 14, fontWeight: active ? 700 : 500,
-            color: active ? '#171512' : '#4c4740',
-            borderBottom: active ? '2px solid #8a6d14' : '2px solid transparent',
+            color: active ? 'var(--pk-ink)' : 'var(--pk-ink-2)',
+            borderBottom: active ? '2px solid var(--pk-gold-dark)' : '2px solid transparent',
             paddingBottom: 6,
           }}>
             {n}. {label}
@@ -154,26 +154,26 @@ function Spin() {
   )
 }
 
-const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: '#171512', display: 'block', marginBottom: 8 }
+const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: 'var(--pk-ink)', display: 'block', marginBottom: 8 }
 const fieldStyle: React.CSSProperties = {
-  background: '#ffffff', border: '1px solid #e7e1d3', borderRadius: 12,
-  color: '#171512', fontSize: 15, height: 48, padding: '0 16px',
+  background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 12,
+  color: 'var(--pk-ink)', fontSize: 15, height: 48, padding: '0 16px',
 }
-const fieldFocus = (e: React.FocusEvent<HTMLInputElement>) => (e.currentTarget.style.borderColor = '#8a6d14')
-const fieldBlur = (e: React.FocusEvent<HTMLInputElement>) => (e.currentTarget.style.borderColor = '#e7e1d3')
+const fieldFocus = (e: React.FocusEvent<HTMLInputElement>) => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')
+const fieldBlur = (e: React.FocusEvent<HTMLInputElement>) => (e.currentTarget.style.borderColor = 'var(--pk-line)')
 
 const primaryBtnStyle: React.CSSProperties = {
   minHeight: 52, padding: '0 32px',
-  background: '#171512', color: '#ffffff',
-  border: '1px solid #171512', borderRadius: 980,
+  background: 'var(--pk-ink)', color: 'var(--pk-on-primary)',
+  border: '1px solid var(--pk-ink)', borderRadius: 980,
   fontSize: 16, fontWeight: 600, fontFamily: 'inherit',
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
   transition: 'background 0.15s', flexShrink: 0,
 }
 const ghostBtnStyle: React.CSSProperties = {
   minHeight: 52, padding: '0 28px',
-  background: 'transparent', color: '#171512',
-  border: '1px solid #c9c0ab', borderRadius: 980,
+  background: 'transparent', color: 'var(--pk-ink)',
+  border: '1px solid var(--pk-line-strong)', borderRadius: 980,
   fontSize: 15, fontWeight: 600, fontFamily: 'inherit',
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
   transition: 'border-color 0.15s, background 0.15s',
@@ -182,7 +182,7 @@ const ghostBtnStyle: React.CSSProperties = {
 // Focus/placeholder polish for checkout inputs.
 const checkoutCss = `
   .pk-checkout :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
-  .pk-checkout input::placeholder { color: #6f6a61; opacity: 1; }
+  .pk-checkout input::placeholder { color: var(--pk-ink-3); opacity: 1; }
   .pk-checkout input:focus { box-shadow: none !important; }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 `
@@ -229,18 +229,18 @@ function CartCheckoutContent() {
   // ── loading skeleton while catalogue loads ─────────────
   if (catalogue.length === 0) {
     return (
-      <div style={{ minHeight: '100vh', background: '#fbfaf7', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ minHeight: '100vh', background: 'var(--pk-paper)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}>
         <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>
-        <div role="status" aria-label="Loading" style={{ width: 32, height: 32, border: '2px solid #e7e1d3', borderTopColor: '#171512', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+        <div role="status" aria-label="Loading" style={{ width: 32, height: 32, border: '2px solid var(--pk-line)', borderTopColor: 'var(--pk-ink)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
       </div>
     )
   }
 
   if (count === 0 || cartItems.length === 0) {
     return (
-      <div style={{ minHeight: '100vh', background: '#fbfaf7', color: '#171512', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, padding: '72px 24px', fontFamily: FONT }}>
+      <div style={{ minHeight: '100vh', background: 'var(--pk-paper)', color: 'var(--pk-ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, padding: '72px 24px', fontFamily: FONT }}>
         <p style={{ fontSize: 17, fontWeight: 600, margin: 0 }}>Your bag is empty</p>
-        <Link href="/store" style={{ color: '#8a6d14', fontWeight: 600, fontSize: 15, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>← Back to store</Link>
+        <Link href="/store" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600, fontSize: 15, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>← Back to store</Link>
       </div>
     )
   }
@@ -250,7 +250,7 @@ function CartCheckoutContent() {
     0,
   )
 
-  // ── Step 1 — Place all orders ──────────────────────────
+  // ── Step 1, Place all orders ──────────────────────────
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
@@ -286,7 +286,7 @@ function CartCheckoutContent() {
       if (placed.length > 0) {
         setOrders(placed)
         if (failed.length > 0) {
-          setError(`${failed.join(', ')} could not be processed — please contact us on WhatsApp.`)
+          setError(`${failed.join(', ')} could not be processed, please contact us on WhatsApp.`)
         }
         setStep(2)
       } else {
@@ -302,7 +302,7 @@ function CartCheckoutContent() {
     }
   }
 
-  // ── Step 2 — Payment confirmation ─────────────────────
+  // ── Step 2, Payment confirmation ─────────────────────
   const handlePaymentDone = (e: React.FormEvent) => {
     e.preventDefault()
     if (currencyCode === 'INR' && utr.replace(/\D/g, '').length < 6) {
@@ -322,12 +322,12 @@ function CartCheckoutContent() {
   const curr = CURRENCIES[currencyCode] || CURRENCIES.INR
 
   return (
-    <div className="pk-checkout" style={{ minHeight: '100vh', background: '#fbfaf7', color: '#171512', paddingTop: 52, fontFamily: FONT }}>
+    <div className="pk-checkout" style={{ minHeight: '100vh', background: 'var(--pk-paper)', color: 'var(--pk-ink)', paddingTop: 52, fontFamily: FONT }}>
       <style>{checkoutCss}</style>
 
       <div style={{ maxWidth: 560, margin: '0 auto', padding: '56px 24px 96px' }}>
 
-        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#4c4740', fontSize: 14, fontWeight: 500, textDecoration: 'none', minHeight: 44, marginBottom: 16 }}>
+        <Link href="/store" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--pk-ink-2)', fontSize: 14, fontWeight: 500, textDecoration: 'none', minHeight: 44, marginBottom: 16 }}>
           <ArrowLeft size={15} /> Back to store
         </Link>
 
@@ -338,7 +338,7 @@ function CartCheckoutContent() {
         {/* Error + WhatsApp fallback */}
         {error && (
           <div style={{ marginBottom: 24 }}>
-            <div role="alert" style={{ padding: '12px 16px', background: '#fdf3f2', border: '1px solid #f3c6c2', borderRadius: 12, fontSize: 14, lineHeight: 1.5, color: '#b3261e', marginBottom: failedItems.length > 0 ? 12 : 0 }}>
+            <div role="alert" style={{ padding: '12px 16px', background: 'var(--pk-red-bg)', border: '1px solid var(--pk-red-line)', borderRadius: 12, fontSize: 14, lineHeight: 1.5, color: 'var(--pk-red)', marginBottom: failedItems.length > 0 ? 12 : 0 }}>
               {error}
             </div>
             {failedItems.length > 0 && (
@@ -350,9 +350,9 @@ function CartCheckoutContent() {
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                   minHeight: 52, padding: '0 24px', borderRadius: 980,
-                  background: '#ffffff',
-                  border: '1px solid #c9c0ab',
-                  color: '#171512', fontWeight: 600, fontSize: 15, textDecoration: 'none',
+                  background: 'var(--pk-card)',
+                  border: '1px solid var(--pk-line-strong)',
+                  color: 'var(--pk-ink)', fontWeight: 600, fontSize: 15, textDecoration: 'none',
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -376,21 +376,21 @@ function CartCheckoutContent() {
                       <div key={item.product.id} style={{
                         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20,
                         padding: '14px 0',
-                        borderBottom: idx < cartItems.length - 1 ? '1px solid #e7e1d3' : 'none',
+                        borderBottom: idx < cartItems.length - 1 ? '1px solid var(--pk-line)' : 'none',
                       }}>
                         <div>
-                          <p style={{ fontSize: 15, fontWeight: 600, color: '#171512', margin: 0 }}>{item.product.name}</p>
-                          <p style={{ fontSize: 13, color: '#4c4740', margin: '2px 0 0' }}>{item.months} month{item.months > 1 ? 's' : ''}</p>
+                          <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--pk-ink)', margin: 0 }}>{item.product.name}</p>
+                          <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '2px 0 0' }}>{item.months} month{item.months > 1 ? 's' : ''}</p>
                         </div>
-                        <p style={{ fontSize: 15, fontWeight: 600, color: '#171512', margin: 0 }}>
+                        <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--pk-ink)', margin: 0 }}>
                           {formatPrice(t, currencyCode)}
                         </p>
                       </div>
                     )
                   })}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 16, borderTop: '1px solid #e7e1d3' }}>
-                    <span style={{ fontSize: 15, fontWeight: 700, color: '#171512' }}>Total</span>
-                    <span style={{ fontSize: 24, fontWeight: 700, color: '#171512', letterSpacing: '-0.03em' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 16, borderTop: '1px solid var(--pk-line)' }}>
+                    <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--pk-ink)' }}>Total</span>
+                    <span style={{ fontSize: 24, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.03em' }}>
                       {formatPrice(grandTotal, currencyCode)}
                     </span>
                   </div>
@@ -449,11 +449,11 @@ function CartCheckoutContent() {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
                 <div style={{ flex: 1, minWidth: 160 }}>
-                  <p style={{ fontSize: 13, color: '#4c4740', margin: '0 0 2px' }}>Total today</p>
-                  <p style={{ fontSize: 28, fontWeight: 700, color: '#171512', letterSpacing: '-0.03em', margin: 0 }}>
+                  <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '0 0 2px' }}>Total today</p>
+                  <p style={{ fontSize: 28, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.03em', margin: 0 }}>
                     {formatPrice(grandTotal, currencyCode)}
                   </p>
-                  <p style={{ fontSize: 13, color: '#4c4740', margin: '4px 0 0' }}>
+                  <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '4px 0 0' }}>
                     {cartItems.length} subscription{cartItems.length > 1 ? 's' : ''}
                   </p>
                 </div>
@@ -462,28 +462,28 @@ function CartCheckoutContent() {
                   disabled={loading}
                   style={{
                     ...primaryBtnStyle,
-                    background: loading ? '#6f6a61' : '#171512',
+                    background: loading ? 'var(--pk-ink-3)' : 'var(--pk-ink)',
                     cursor: loading ? 'not-allowed' : 'pointer',
                   }}
                 >
                   {loading ? <Spin /> : <>Place order <ArrowRight size={16} /></>}
                 </button>
               </div>
-              <p style={{ fontSize: 13.5, lineHeight: 1.6, color: '#4c4740', margin: '20px 0 0' }}>
+              <p style={{ fontSize: 13.5, lineHeight: 1.6, color: 'var(--pk-ink-2)', margin: '20px 0 0' }}>
                 Delivery usually within 5 minutes of payment (up to 24 hours). Support 10 AM–10 PM IST.
               </p>
             </div>
           </form>
         )}
 
-        {/* ── STEP 2 — Payment ── */}
+        {/* ── STEP 2, Payment ── */}
         {step === 2 && (
           <form onSubmit={handlePaymentDone} style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
             <Card>
               <Section label="Complete payment">
                 <div style={{ marginBottom: 28 }}>
-                  <p style={{ fontSize: 13, color: '#4c4740', margin: '0 0 4px' }}>Amount to pay</p>
-                  <p style={{ fontSize: 32, fontWeight: 700, color: '#171512', letterSpacing: '-0.03em', margin: 0 }}>
+                  <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '0 0 4px' }}>Amount to pay</p>
+                  <p style={{ fontSize: 32, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.03em', margin: 0 }}>
                     {formatPrice(grandTotal, currencyCode)}
                   </p>
                 </div>
@@ -491,10 +491,10 @@ function CartCheckoutContent() {
                 {currencyCode === 'INR' ? (
                   /* ── UPI ── */
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                    <div style={{ padding: '16px 0', borderTop: '1px solid #e7e1d3', borderBottom: '1px solid #e7e1d3' }}>
-                      <p style={{ fontSize: 13, color: '#4c4740', margin: '0 0 4px' }}>UPI ID</p>
-                      <p style={{ fontSize: 17, fontWeight: 700, color: '#171512', letterSpacing: '0.01em', margin: 0, wordBreak: 'break-all' }}>{UPI_ID}</p>
-                      <p style={{ fontSize: 13, color: '#4c4740', margin: '6px 0 0' }}>Send the exact amount and note your order name.</p>
+                    <div style={{ padding: '16px 0', borderTop: '1px solid var(--pk-line)', borderBottom: '1px solid var(--pk-line)' }}>
+                      <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '0 0 4px' }}>UPI ID</p>
+                      <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '0.01em', margin: 0, wordBreak: 'break-all' }}>{UPI_ID}</p>
+                      <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '6px 0 0' }}>Send the exact amount and note your order name.</p>
                     </div>
                     <div>
                       <label htmlFor="cart-utr" style={labelStyle}>UTR / reference number</label>
@@ -508,7 +508,7 @@ function CartCheckoutContent() {
                         onFocus={fieldFocus}
                         onBlur={fieldBlur}
                       />
-                      <p style={{ fontSize: 13, color: '#4c4740', margin: '8px 0 0' }}>Enter this after paying so we can verify your payment.</p>
+                      <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: '8px 0 0' }}>Enter this after paying so we can verify your payment.</p>
                     </div>
                   </div>
                 ) : (
@@ -517,12 +517,12 @@ function CartCheckoutContent() {
                     {/* PayPal */}
                     {PAYPAL_CLIENT_ID ? (
                       <div>
-                        <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6f6a61', margin: '0 0 14px' }}>Pay with PayPal</p>
+                        <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--pk-ink-3)', margin: '0 0 14px' }}>Pay with PayPal</p>
                         <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, currency: currencyCode, intent: 'capture' }}>
                           <PayPalInner
                             total={parseFloat(grandTotal.toFixed(2))}
                             currency={currencyCode}
-                            description={`PRIMEKEYS — ${cartItems.length} subscription${cartItems.length > 1 ? 's' : ''}`}
+                            description={`PRIMEKEYS, ${cartItems.length} subscription${cartItems.length > 1 ? 's' : ''}`}
                             onSuccess={async (paypalOrderId) => {
                               // Mark all orders as PayPal-paid in Firestore
                               await Promise.allSettled(
@@ -548,7 +548,7 @@ function CartCheckoutContent() {
 
                     {/* Wise fallback */}
                     <div>
-                      <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6f6a61', margin: '0 0 14px' }}>
+                      <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--pk-ink-3)', margin: '0 0 14px' }}>
                         {PAYPAL_CLIENT_ID ? 'Or send via Wise' : 'Send via Wise / bank transfer'}
                       </p>
                       <a
@@ -570,7 +570,7 @@ function CartCheckoutContent() {
                 onClick={() => { setError(''); setStep(1) }}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-                  color: '#4c4740', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 500,
+                  color: 'var(--pk-ink-2)', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 500,
                   minHeight: 44, padding: '0 4px',
                 }}
               >
@@ -585,45 +585,45 @@ function CartCheckoutContent() {
               </button>
             </div>
 
-            <p style={{ fontSize: 14, color: '#4c4740', margin: 0 }}>
+            <p style={{ fontSize: 14, color: 'var(--pk-ink-2)', margin: 0 }}>
               Questions?{' '}
-              <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: '#8a6d14', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
+              <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
                 Chat on WhatsApp
               </a>
             </p>
           </form>
         )}
 
-        {/* ── STEP 3 — Success ── */}
+        {/* ── STEP 3, Success ── */}
         {step === 3 && (
           <div style={{ paddingTop: 24 }}>
             <div style={{
               width: 64, height: 64, borderRadius: '50%',
-              background: '#e6f4ea',
+              background: 'var(--pk-green-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               marginBottom: 24,
             }}>
-              <CheckCircle2 size={32} color="#137333" />
+              <CheckCircle2 size={32} color="var(--pk-green)" />
             </div>
 
-            <h2 style={{ fontSize: 28, fontWeight: 700, color: '#171512', letterSpacing: '-0.025em', margin: '0 0 10px' }}>
+            <h2 style={{ fontSize: 28, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.025em', margin: '0 0 10px' }}>
               All orders placed
             </h2>
-            <p style={{ fontSize: 15, lineHeight: 1.65, color: '#4c4740', margin: 0, maxWidth: 440 }}>
+            <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--pk-ink-2)', margin: 0, maxWidth: 440 }}>
               Credentials for {orders.length} subscription{orders.length > 1 ? 's' : ''} will arrive on your WhatsApp, usually within 5 minutes.
             </p>
 
             {/* Order IDs */}
             {orders.length > 0 && (
-              <div style={{ marginTop: 36, borderTop: '1px solid #e7e1d3' }}>
+              <div style={{ marginTop: 36, borderTop: '1px solid var(--pk-line)' }}>
                 {orders.map(o => (
                   <div key={o.id} style={{
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20,
                     padding: '16px 0', fontSize: 15,
-                    borderBottom: '1px solid #e7e1d3',
+                    borderBottom: '1px solid var(--pk-line)',
                   }}>
-                    <span style={{ color: '#4c4740' }}>{o.product}</span>
-                    <span style={{ color: '#171512', fontFamily: 'monospace', fontSize: 13, fontWeight: 600 }}>
+                    <span style={{ color: 'var(--pk-ink-2)' }}>{o.product}</span>
+                    <span style={{ color: 'var(--pk-ink)', fontFamily: 'monospace', fontSize: 13, fontWeight: 600 }}>
                       #{o.id?.slice(-8)?.toUpperCase() || 'CONFIRMED'}
                     </span>
                   </div>
@@ -655,8 +655,8 @@ function CartCheckoutContent() {
 export default function CartCheckoutPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: '100vh', background: '#fbfaf7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div role="status" aria-label="Loading" style={{ width: 32, height: 32, border: '2px solid #e7e1d3', borderTopColor: '#171512', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+      <div style={{ minHeight: '100vh', background: 'var(--pk-paper)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div role="status" aria-label="Loading" style={{ width: 32, height: 32, border: '2px solid var(--pk-line)', borderTopColor: 'var(--pk-ink)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
         <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`}</style>
       </div>
     }>

@@ -75,7 +75,7 @@ export default function Footer() {
             </p>
             <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,0.78)', lineHeight: 1.7, maxWidth: 300 }}>
               Discounted premium subscriptions, sold from Kerala, India and delivered
-              on WhatsApp — usually within 5 minutes of payment.
+              on WhatsApp, usually within 5 minutes of payment.
             </p>
             <p style={{ fontSize: 14, lineHeight: 2, marginTop: 20 }}>
               <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: '#fff', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>

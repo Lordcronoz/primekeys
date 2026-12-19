@@ -12,7 +12,10 @@ const BASE_URL = 'https://www.primekeys.app'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#171512',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbfaf7' },
+    { media: '(prefers-color-scheme: dark)', color: '#14120f' },
+  ],
 }
 
 export const metadata: Metadata = {
@@ -72,7 +75,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'PRIMEKEYS — Discounted premium subscriptions delivered to your WhatsApp',
+        alt: 'PRIMEKEYS, Discounted premium subscriptions delivered to your WhatsApp',
       },
     ],
   },
@@ -219,10 +222,14 @@ const homepageSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Preconnect to key origins for performance & Core Web Vitals */}
-        <link rel="preconnect" href="https://cdn.simpleicons.org" crossOrigin="" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('pk-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`,
+          }}
+        />
         {/* Geographic / language signals */}
         <meta name="geo.region" content="IN-KL" />
         <meta name="geo.country" content="India" />

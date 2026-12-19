@@ -5,7 +5,7 @@ import { getWhatsAppAlertLink } from '@/lib/backend/whatsapp'
 import { getOrder } from '@/lib/backend/firestore'
 
 /**
- * Lightweight notification route — called AFTER the order is already saved
+ * Lightweight notification route, called AFTER the order is already saved
  * to Firestore via the client SDK. Just sends emails + logs WA link.
  * Never fails the customer-facing flow.
  */
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     const waLink = getWhatsAppAlertLink({ name, product, duration, total, currency, orderId })
     console.log(`[notify] Order ${orderId} | WA: ${waLink}`)
 
-    // Fire emails asynchronously — don't block response
+    // Fire emails asynchronously, don't block response
     Promise.allSettled([
       sendOrderConfirmation({ to: email, name, orderId, product, duration, total, currency }),
       sendNewOrderAlert({ orderId, name, email, phone: phone || '', product, duration, total, currency }),

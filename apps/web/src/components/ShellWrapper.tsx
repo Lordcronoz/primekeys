@@ -22,13 +22,13 @@ export function ShellWrapper({ children }: { children: React.ReactNode }) {
   }, [])
 
   if (bare) {
-    return <main style={{ background: '#fbfaf7', color: '#171512', minHeight: '100vh' }}>{children}</main>
+    return <main style={{ background: 'var(--pk-paper)', color: 'var(--pk-ink)', minHeight: '100vh' }}>{children}</main>
   }
 
   return (
     <>
       {isMobile ? <MobileNav /> : <Nav />}
-      <main className="pt-[60px]" style={{ background: '#fbfaf7', color: '#171512' }}>{children}</main>
+      <main className="pt-[60px]" style={{ background: 'var(--pk-paper)', color: 'var(--pk-ink)' }}>{children}</main>
       <Footer />
     </>
   )

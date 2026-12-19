@@ -24,9 +24,9 @@ function PayPalButtonsInner({ total, currency, description, onSuccess, onError }
     <div role="alert" style={{
       padding: '16px 20px',
       borderRadius: 12,
-      background: '#fdf3f2',
-      border: '1px solid #f3c6c2',
-      color: '#b3261e',
+      background: 'var(--pk-red-bg)',
+      border: '1px solid var(--pk-red-line)',
+      color: 'var(--pk-red)',
       fontSize: 14,
       lineHeight: 1.6,
     }}>
@@ -36,8 +36,8 @@ function PayPalButtonsInner({ total, currency, description, onSuccess, onError }
         onClick={() => window.location.reload()}
         style={{
           minHeight: 44, padding: '0 22px',
-          background: '#171512', border: '1px solid #171512',
-          borderRadius: 980, color: '#ffffff',
+          background: 'var(--pk-ink)', border: '1px solid var(--pk-ink)',
+          borderRadius: 980, color: 'var(--pk-on-primary)',
           fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
         }}
       >
@@ -48,9 +48,9 @@ function PayPalButtonsInner({ total, currency, description, onSuccess, onError }
 
   if (!isResolved) return (
     <div style={{
-      minHeight: 50, borderRadius: 12, background: '#f4f1ea',
+      minHeight: 50, borderRadius: 12, background: 'var(--pk-paper-2)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-      color: '#4c4740', fontSize: 14,
+      color: 'var(--pk-ink-2)', fontSize: 14,
     }}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
         style={{ animation: 'spin 1s linear infinite' }} aria-hidden="true">
@@ -94,7 +94,7 @@ function CheckoutContent() {
 
   const sym      = CURRENCY_SYMBOLS[currency] || currency + ' '
   const perMonth = (total / months).toFixed(2)
-  const desc     = `PRIMEKEYS — ${productName} (${months} month${months > 1 ? 's' : ''})`
+  const desc     = `PRIMEKEYS, ${productName} (${months} month${months > 1 ? 's' : ''})`
 
   const handleSuccess = async (paypalOrderId: string) => {
     try {
@@ -111,7 +111,7 @@ function CheckoutContent() {
       })
     } catch (e) {
       console.error('[PayPal confirm]', e)
-      // Non-fatal — still show success and open WhatsApp
+      // Non-fatal, still show success and open WhatsApp
     }
     setSuccess(paypalOrderId)
     // 2. Also open WhatsApp as backup notification
@@ -124,17 +124,17 @@ function CheckoutContent() {
   return (
     <>
       <style>{`
-        body { background: #fbfaf7; }
+        body { background: var(--pk-paper); }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         .co-shell {
           min-height: 100svh;
-          background: #fbfaf7;
-          color: #171512;
+          background: var(--pk-paper);
+          color: var(--pk-ink);
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           padding: 56px 28px 96px;
         }
-        .co-shell *, .co-shell *::before, .co-shell *::after { box-sizing: border-box; }
+        .co-shell *.co-shell *::before.co-shell *::after { box-sizing: border-box; }
         .co-shell :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
 
         .co-inner {
@@ -143,69 +143,69 @@ function CheckoutContent() {
         }
 
         .co-logo { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 40px; text-decoration: none; }
-        .co-logo span:first-child { font-size: 18px; font-weight: 800; color: #8a6d14; letter-spacing: -0.02em; }
-        .co-logo span:last-child  { font-size: 18px; font-weight: 800; color: #171512; letter-spacing: -0.02em; }
+        .co-logo span:first-child { font-size: 18px; font-weight: 800; color: var(--pk-gold-dark); letter-spacing: -0.02em; }
+        .co-logo span:last-child  { font-size: 18px; font-weight: 800; color: var(--pk-ink); letter-spacing: -0.02em; }
 
         .co-section-label {
           font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-          color: #6f6a61; margin: 0 0 20px;
+          color: var(--pk-ink-3); margin: 0 0 20px;
         }
 
         .co-product { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; }
         .co-product-icon {
           width: 52px; height: 52px; border-radius: 14px;
-          background: #f4f1ea;
+          background: var(--pk-paper-2);
           display: flex; align-items: center; justify-content: center;
-          flex-shrink: 0; font-size: 20px; font-weight: 700; color: #171512;
+          flex-shrink: 0; font-size: 20px; font-weight: 700; color: var(--pk-ink);
         }
-        .co-product-name { font-size: 17px; font-weight: 600; color: #171512; margin: 0 0 2px; }
-        .co-product-type { font-size: 14px; color: #4c4740; margin: 0; }
+        .co-product-name { font-size: 17px; font-weight: 600; color: var(--pk-ink); margin: 0 0 2px; }
+        .co-product-type { font-size: 14px; color: var(--pk-ink-2); margin: 0; }
 
         .co-line {
           display: flex; justify-content: space-between; align-items: center; gap: 20px;
           padding: 14px 0;
-          border-top: 1px solid #e7e1d3;
+          border-top: 1px solid var(--pk-line);
         }
-        .co-ll { font-size: 14px; color: #4c4740; }
-        .co-lv { font-size: 14px; color: #171512; font-weight: 600; text-align: right; }
+        .co-ll { font-size: 14px; color: var(--pk-ink-2); }
+        .co-lv { font-size: 14px; color: var(--pk-ink); font-weight: 600; text-align: right; }
 
         .co-total-row {
           display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
-          padding-top: 20px; border-top: 1px solid #e7e1d3;
+          padding-top: 20px; border-top: 1px solid var(--pk-line);
         }
-        .co-total-label { font-size: 15px; font-weight: 700; color: #171512; }
-        .co-total-amt   { font-size: 28px; font-weight: 700; color: #171512; letter-spacing: -0.03em; }
+        .co-total-label { font-size: 15px; font-weight: 700; color: var(--pk-ink); }
+        .co-total-amt   { font-size: 28px; font-weight: 700; color: var(--pk-ink); letter-spacing: -0.03em; }
 
-        .co-title { font-size: 30px; font-weight: 700; color: #171512; letter-spacing: -0.03em; margin: 0 0 10px; }
-        .co-sub   { font-size: 15px; color: #4c4740; margin: 0 0 32px; line-height: 1.65; }
+        .co-title { font-size: 30px; font-weight: 700; color: var(--pk-ink); letter-spacing: -0.03em; margin: 0 0 10px; }
+        .co-sub   { font-size: 15px; color: var(--pk-ink-2); margin: 0 0 32px; line-height: 1.65; }
 
         .co-sandbox {
           display: inline-flex; align-items: center; gap: 8px;
           font-size: 13px; font-weight: 600;
           padding: 8px 14px; border-radius: 980; margin-bottom: 24px;
-          background: #f4f1ea; border: 1px solid #e7e1d3; color: #8a6d14;
+          background: var(--pk-paper-2); border: 1px solid var(--pk-line); color: var(--pk-gold-dark);
         }
 
         .co-error {
           padding: 12px 16px; border-radius: 12px; margin-bottom: 20px;
           background: #fdf3f2; border: 1px solid #f3c6c2;
-          color: #b3261e; font-size: 14px; line-height: 1.5;
+          color: var(--pk-red); font-size: 14px; line-height: 1.5;
         }
 
         .co-method-label {
           font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-          color: #6f6a61; margin: 0 0 16px;
+          color: var(--pk-ink-3); margin: 0 0 16px;
         }
 
-        .co-quiet { font-size: 13.5px; line-height: 1.6; color: #4c4740; margin: 24px 0 0; }
+        .co-quiet { font-size: 13.5px; line-height: 1.6; color: var(--pk-ink-2); margin: 24px 0 0; }
 
         .co-back-btn {
           display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
           background: none; border: none; cursor: pointer; padding: 0 2px;
-          color: #4c4740; font-size: 14px; font-weight: 500; font-family: inherit;
+          color: var(--pk-ink-2); font-size: 14px; font-weight: 500; font-family: inherit;
           min-height: 44px;
         }
-        .co-back-btn:hover { color: #171512; text-decoration: underline; text-underline-offset: 4px; }
+        .co-back-btn:hover { color: var(--pk-ink); text-decoration: underline; text-underline-offset: 4px; }
 
         .co-success { padding-top: 8px; }
         .co-success-icon {
@@ -213,13 +213,13 @@ function CheckoutContent() {
           background: #e6f4ea;
           display: flex; align-items: center; justify-content: center;
         }
-        .co-success h2 { font-size: 28px; font-weight: 700; color: #171512; letter-spacing: -0.025em; margin: 0 0 10px; }
-        .co-success-id { font-family: monospace; font-size: 13px; color: #4c4740; margin: 0 0 16px; }
-        .co-success p  { font-size: 15px; color: #4c4740; line-height: 1.65; margin: 0 0 32px; }
+        .co-success h2 { font-size: 28px; font-weight: 700; color: var(--pk-ink); letter-spacing: -0.025em; margin: 0 0 10px; }
+        .co-success-id { font-family: monospace; font-size: 13px; color: var(--pk-ink-2); margin: 0 0 16px; }
+        .co-success p  { font-size: 15px; color: var(--pk-ink-2); line-height: 1.65; margin: 0 0 32px; }
         .co-success-btn {
           display: inline-flex; align-items: center; gap: 8px;
           min-height: 52px; padding: 0 32px; border-radius: 980; cursor: pointer;
-          background: #171512; color: #ffffff; border: 1px solid #171512;
+          background: var(--pk-ink); color: var(--pk-on-primary); border: 1px solid var(--pk-ink);
           font-size: 16px; font-weight: 600; font-family: inherit;
           transition: background 0.15s;
         }
@@ -283,7 +283,7 @@ function CheckoutContent() {
             {success ? (
               <div className="co-success">
                 <div className="co-success-icon">
-                  <Check size={30} color="#137333" />
+                  <Check size={30} color="var(--pk-green)" />
                 </div>
                 <h2>Payment successful</h2>
                 <p className="co-success-id">#{success.slice(-12).toUpperCase()}</p>
@@ -297,8 +297,8 @@ function CheckoutContent() {
 
                 {IS_SANDBOX && (
                   <div className="co-sandbox">
-                    <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#8a6d14', display: 'inline-block' }} aria-hidden="true" />
-                    Sandbox mode — no real charge
+                    <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--pk-gold-dark)', display: 'inline-block' }} aria-hidden="true" />
+                    Sandbox mode, no real charge
                   </div>
                 )}
 
@@ -318,7 +318,7 @@ function CheckoutContent() {
                     />
                   </PayPalScriptProvider>
                 ) : (
-                  <div role="alert" style={{ padding: '16px 20px', borderRadius: 12, background: '#fdf3f2', border: '1px solid #f3c6c2', color: '#b3261e', fontSize: 14, lineHeight: 1.6 }}>
+                  <div role="alert" style={{ padding: '16px 20px', borderRadius: 12, background: 'var(--pk-red-bg)', border: '1px solid var(--pk-red-line)', color: 'var(--pk-red)', fontSize: 14, lineHeight: 1.6 }}>
                     <p style={{ fontWeight: 700, margin: '0 0 4px' }}>PayPal not configured.</p>
                     <p style={{ margin: 0 }}>The <code>NEXT_PUBLIC_PAYPAL_CLIENT_ID</code> environment variable is missing. Add it in your Vercel project settings.</p>
                   </div>
@@ -342,9 +342,9 @@ function CheckoutContent() {
 export default function PayPalCheckoutPage() {
   return (
     <Suspense fallback={
-      <div style={{ background: '#fbfaf7', minHeight: '100svh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ background: 'var(--pk-paper)', minHeight: '100svh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6f6a61" strokeWidth="2" style={{ animation: 'spin 1s linear infinite' }} role="status" aria-label="Loading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--pk-ink-3)" strokeWidth="2" style={{ animation: 'spin 1s linear infinite' }} role="status" aria-label="Loading">
           <path d="M21 12a9 9 0 1 1-6.219-8.56" strokeLinecap="round"/>
         </svg>
       </div>

@@ -1,11 +1,11 @@
-/* System font stack only — no webfont download (see DESIGN.md). */
+/* System font stack only, no webfont download (see DESIGN.md). */
 @import "tailwindcss";
 
 /* ─── Design Tokens ────────────────────────────────────── */
 :root {
   --gold: #8a6d14;
   --gold-hover: #6f560e;
-  --bg: #fbfaf7;
+  --bg: var(--pk-paper);
   --surface: #ffffff;
   --surface-2: #f4f1ea;
   --text-primary: #171512;
@@ -60,7 +60,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   cursor: auto;
-  /* Contain overscroll — overridden at end of file by the definitive scroll fix */
+  /* Contain overscroll, overridden at end of file by the definitive scroll fix */
 }
 
 body {
@@ -110,12 +110,12 @@ textarea {
 /* ─── shadcn base layer ──────────────────────────────────── */
 @layer base {
   * {
-    border-color: #e7e1d3;
+    border-color: var(--pk-line);
   }
 
   body {
-    background-color: #fbfaf7;
-    color: #171512;
+    background-color: var(--pk-paper);
+    color: var(--pk-ink);
   }
 }
 /* ── MOBILE PERFORMANCE & OPTIMIZATION ─────────────────────────────────────
@@ -128,19 +128,19 @@ html {
   text-size-adjust: 100%;
 }
 
-/* Smooth scrolling — native on all browsers */
+/* Smooth scrolling, native on all browsers */
 html {
   scroll-behavior: smooth;
   /* NOTE: -webkit-overflow-scrolling:touch is deprecated; modern iOS uses native momentum scroll */
-  /* NOTE: overscroll-behavior-y set on html above — not repeated here */
+  /* NOTE: overscroll-behavior-y set on html above, not repeated here */
 }
 
-/* Remove tap highlight on mobile — ONLY on interactive elements, NOT globally */
+/* Remove tap highlight on mobile, ONLY on interactive elements, NOT globally */
 a, button, [role="button"] {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Do NOT set -webkit-touch-callout: none globally — it blocks iOS scroll momentum */
+/* Do NOT set -webkit-touch-callout: none globally, it blocks iOS scroll momentum */
 
 /* Better font rendering on mobile */
 body {
@@ -159,7 +159,7 @@ body {
 
 /* ── MOBILE LAYOUT FIXES ──────────────────────────────────────────────────── */
 
-/* Store page — single column on mobile */
+/* Store page, single column on mobile */
 @media (max-width: 640px) {
   /* Nav */
   .pk-nav-links { display: none !important; }
@@ -167,7 +167,7 @@ body {
   /* Hero text */
   h1 { letter-spacing: -0.03em !important; }
 
-  /* Product grid — 2 cols on mobile */
+  /* Product grid, 2 cols on mobile */
   .pk-product-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 12px !important;
@@ -178,7 +178,7 @@ body {
     grid-template-columns: 1fr !important;
   }
 
-  /* Admin sidebar — hide on mobile, show hamburger */
+  /* Admin sidebar, hide on mobile, show hamburger */
   .pk-admin-sidebar {
     position: fixed !important;
     left: -240px !important;
@@ -196,7 +196,7 @@ body {
     padding-right: 16px !important;
   }
 
-  /* Category pills — scrollable row on mobile */
+  /* Category pills, scrollable row on mobile */
   .pk-category-pills {
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
@@ -207,13 +207,13 @@ body {
   .pk-category-pills::-webkit-scrollbar { display: none !important; }
   .pk-category-pills button { flex-shrink: 0 !important; }
 
-  /* Product card — touch target size */
+  /* Product card, touch target size */
   .pk-product-card { min-height: 160px !important; }
 
-  /* Ticker — slightly smaller on mobile */
+  /* Ticker, slightly smaller on mobile */
   .pk-ticker-item { font-size: 12px !important; }
 
-  /* Auth card — full width */
+  /* Auth card, full width */
   .pk-auth-card { border-radius: 20px !important; }
 
   /* Store hero padding */
@@ -244,7 +244,7 @@ body {
 }
 
 /* ── LAZY LOAD IMAGES ─────────────────────────────────────────────────────── */
-/* NOTE: content-visibility on img is also disabled — same Chrome scroll position bug.
+/* NOTE: content-visibility on img is also disabled, same Chrome scroll position bug.
    Images use native loading="lazy" attribute instead (set directly on <img> tags). */
 img[loading="lazy"] {
   /* Reserve space to prevent layout shift */
@@ -259,17 +259,17 @@ img[loading="lazy"] {
 
 /* ── REDUCE SHADER ANIMATION ON MOBILE ───────────────────────────────────── */
 @media (max-width: 768px) {
-  /* Shader canvas — lower opacity on mobile to save GPU */
+  /* Shader canvas, lower opacity on mobile to save GPU */
   #pk-shader-canvas { opacity: 0.15 !important; }
 
   /* Disable grain texture on mobile */
   .pk-grain::before { display: none !important; }
 
-  /* Reduce blur effects — very GPU heavy on mobile */
+  /* Reduce blur effects, very GPU heavy on mobile */
   .pk-frosted { backdrop-filter: blur(10px) !important; }
 }
 
-/* ── CURSOR GLOW — DISABLE ON TOUCH ──────────────────────────────────────── */
+/* ── CURSOR GLOW, DISABLE ON TOUCH ──────────────────────────────────────── */
 @media (hover: none) {
   #pk-cursor-glow { display: none !important; }
 }
@@ -277,7 +277,7 @@ img[loading="lazy"] {
 /* ── BOTTOM NAV FOR MOBILE (optional, add later) ─────────────────────────── */
 /* Placeholder for future mobile bottom navigation */
 /* ══════════════════════════════════════════════════
-   UNIVERSAL RESPONSIVE FIXES — DO NOT REMOVE
+   UNIVERSAL RESPONSIVE FIXES, DO NOT REMOVE
    Added: March 2026
    ══════════════════════════════════════════════════ */
 
@@ -285,7 +285,7 @@ img[loading="lazy"] {
 @media (max-width: 767px) {
   body { overflow-x: hidden !important; }
 
-  /* Identity card — constrain to screen width */
+  /* Identity card, constrain to screen width */
   [class*="identity"], [class*="IdentityCard"] > div,
   .pk-identity-card {
     max-width: calc(100vw - 32px) !important;
@@ -293,7 +293,7 @@ img[loading="lazy"] {
     box-sizing: border-box !important;
   }
 
-  /* Product detail — collapse two col to one col */
+  /* Product detail, collapse two col to one col */
   .pk-product-layout {
     grid-template-columns: 1fr !important;
     gap: 24px !important;
@@ -305,19 +305,19 @@ img[loading="lazy"] {
     top: unset !important;
   }
 
-  /* Trust badges — 1 col on very small screens */
+  /* Trust badges, 1 col on very small screens */
   .pk-trust-grid {
     grid-template-columns: 1fr !important;
     gap: 8px !important;
   }
 
-  /* Footer — single column */
+  /* Footer, single column */
   .pk-footer-grid {
     grid-template-columns: 1fr !important;
     gap: 28px !important;
   }
 
-  /* About team cards — tap instead of hover */
+  /* About team cards, tap instead of hover */
   .pk-team-hover-hint {
     opacity: 1 !important;
     pointer-events: auto !important;
@@ -329,18 +329,18 @@ img[loading="lazy"] {
     padding-right: 20px !important;
   }
 
-  /* Stats grid — 2 col on mobile */
+  /* Stats grid, 2 col on mobile */
   .pk-stats-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 10px !important;
   }
 
-  /* How it works — single column */
+  /* How it works, single column */
   .pk-how-grid {
     grid-template-columns: 1fr !important;
   }
 
-  /* Testimonials — single column */
+  /* Testimonials, single column */
   .pk-testimonials-grid {
     grid-template-columns: 1fr !important;
   }
@@ -363,30 +363,30 @@ img[loading="lazy"] {
 
 /* ── Mobile performance: kill heavy GPU effects on small screens ────────── */
 @media (max-width: 768px) {
-  /* Kill orb animations — they drift behind the hero but cost full GPU layers */
+  /* Kill orb animations, they drift behind the hero but cost full GPU layers */
   .orb-a, .orb-b, .orb-c {
     animation: none !important;
     will-change: auto !important;
   }
 
-  /* Kill grain animation — still rendered as static noise, just not animated */
+  /* Kill grain animation, still rendered as static noise, just not animated */
   .pk-grain::after {
     animation: none !important;
     opacity: 0.012 !important;
   }
 
-  /* Reduce nav backdrop blur — single biggest compositor cost on mobile */
+  /* Reduce nav backdrop blur, single biggest compositor cost on mobile */
   .pk-nav-inner {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
 
-  /* Remove box shadows on glass cards — they repaint the entire stacking context */
+  /* Remove box shadows on glass cards, they repaint the entire stacking context */
   .pk-hover:hover {
     box-shadow: none !important;
   }
 
-  /* Shimmer text — on mobile use plain gold text, no clip/animation */
+  /* Shimmer text, on mobile use plain gold text, no clip/animation */
   .pk-shimmer-text {
     animation: none !important;
     background: none !important;
@@ -398,7 +398,7 @@ img[loading="lazy"] {
   }
 }
 
-/* ── About page — show content on tap instead of hover ── */
+/* ── About page, show content on tap instead of hover ── */
 @media (hover: none) {
   .pk-team-card [data-hover-content] {
     opacity: 1 !important;
@@ -409,7 +409,7 @@ img[loading="lazy"] {
   }
 }
 /* ============================================================
-   PRIMEKEYS — UNIVERSAL MOBILE FIX
+   PRIMEKEYS, UNIVERSAL MOBILE FIX
    Paste this at the very END of globals.css
    Fixes all pages universally below 768px
    Desktop is 100% untouched
@@ -433,7 +433,7 @@ img[loading="lazy"] {
   h1 { font-size: clamp(28px, 8vw, 48px) !important; letter-spacing: -0.03em !important; }
   h2 { font-size: clamp(20px, 5vw, 32px) !important; }
 
-  /* ── Touch targets — everything tappable must be at least 44px ── */
+  /* ── Touch targets, everything tappable must be at least 44px ── */
   button, a, [role="button"] {
     min-height: 44px;
   }
@@ -464,7 +464,7 @@ img[loading="lazy"] {
 /* ── Store page ────────────────────────────────────────────── */
 @media (max-width: 768px) {
 
-  /* Category filter pills — horizontal scroll instead of wrap */
+  /* Category filter pills, horizontal scroll instead of wrap */
   .pk-category-pills {
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
@@ -476,7 +476,7 @@ img[loading="lazy"] {
   .pk-category-pills::-webkit-scrollbar { display: none !important; }
   .pk-category-pills > * { flex-shrink: 0 !important; }
 
-  /* Product grid — 2 cols on mobile */
+  /* Product grid, 2 cols on mobile */
   .pk-store-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 12px !important;
@@ -492,7 +492,7 @@ img[loading="lazy"] {
     gap: 24px !important;
   }
 
-  /* Order card — unstick on mobile, just flows in the page */
+  /* Order card, unstick on mobile, just flows in the page */
   .pk-sticky-card {
     position: static !important;
   }
@@ -503,7 +503,7 @@ img[loading="lazy"] {
     height: 52px !important;
   }
 
-  /* Trust badges — 3 col stays but smaller text */
+  /* Trust badges, 3 col stays but smaller text */
   .pk-trust-badges p { font-size: 10px !important; }
 }
 
@@ -544,25 +544,25 @@ img[loading="lazy"] {
     left: 0 !important;
   }
 
-  /* Admin content — full width when sidebar hidden */
+  /* Admin content, full width when sidebar hidden */
   .pk-admin-content {
     margin-left: 0 !important;
     padding: 16px !important;
     width: 100% !important;
   }
 
-  /* Admin tables — horizontal scroll */
+  /* Admin tables, horizontal scroll */
   .pk-admin-table-wrap {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
   }
 
-  /* Catalogue edit panel — single column */
+  /* Catalogue edit panel, single column */
   .pk-catalogue-edit-grid {
     grid-template-columns: 1fr 1fr !important;
   }
 
-  /* Stats grid in overview — 2 cols */
+  /* Stats grid in overview, 2 cols */
   .pk-stats-grid {
     grid-template-columns: 1fr 1fr !important;
     gap: 10px !important;
@@ -577,7 +577,7 @@ img[loading="lazy"] {
     padding: 60px 20px 48px !important;
   }
 
-  /* Hero full-screen section — correct height on mobile.
+  /* Hero full-screen section, correct height on mobile.
      calc(100dvh - 48px) = visible area minus nav height,
      with equal padding so flex content is truly centered */
   .pk-hero-fullscreen {
@@ -587,18 +587,18 @@ img[loading="lazy"] {
     padding-bottom: 40px !important;
   }
 
-  /* Reduce GPU overdraw on mobile — this stops jank on mid-range devices */
+  /* Reduce GPU overdraw on mobile, this stops jank on mid-range devices */
   [style*="willChange"], [style*="will-change"] {
     will-change: auto !important;
   }
 
-  /* Featured products grid — 2 cols */
+  /* Featured products grid, 2 cols */
   .pk-featured-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 12px !important;
   }
 
-  /* Hero CTA buttons — stack vertically */
+  /* Hero CTA buttons, stack vertically */
   .pk-hero-ctas {
     flex-direction: column !important;
     align-items: stretch !important;
@@ -610,10 +610,10 @@ img[loading="lazy"] {
     justify-content: center !important;
   }
 
-  /* Ticker — slightly smaller */
+  /* Ticker, slightly smaller */
   .pk-ticker-item { font-size: 12px !important; }
 
-  /* How it works steps — single column */
+  /* How it works steps, single column */
   .pk-steps-grid {
     grid-template-columns: 1fr !important;
   }
@@ -645,7 +645,7 @@ img[loading="lazy"] {
 /* ── Global animation performance on mobile ────────────────── */
 @media (max-width: 768px) {
 
-  /* Cursor glow — pointless on touch */
+  /* Cursor glow, pointless on touch */
   #pk-cursor, #pk-cursor-ring, #pk-cursor-glow {
     display: none !important;
   }
@@ -656,19 +656,19 @@ img[loading="lazy"] {
     -webkit-backdrop-filter: blur(10px) !important;
   }
 
-  /* Orb backgrounds — static, no animation */
+  /* Orb backgrounds, static, no animation */
   .orb-a, .orb-b, .orb-c {
     animation: none !important;
     transform: none !important;
   }
 
-  /* All transitions — cap at 0.3s */
+  /* All transitions, cap at 0.3s */
   [data-framer-component-type],
   [data-projection-id] {
     transition-duration: 0.3s !important;
   }
 
-  /* Remove box shadows on everything — most expensive composite operation */
+  /* Remove box shadows on everything, most expensive composite operation */
   .pk-card, .pk-glass {
     box-shadow: none !important;
   }
@@ -683,24 +683,24 @@ img[loading="lazy"] {
   /* Nav logo smaller */
   .pk-nav-logo { font-size: 16px !important; }
 
-  /* Store grid — single column on very small screens */
+  /* Store grid, single column on very small screens */
   .pk-store-grid {
     grid-template-columns: 1fr !important;
   }
 
-  /* Featured grid — single column */
+  /* Featured grid, single column */
   .pk-featured-grid {
     grid-template-columns: 1fr !important;
   }
 }
 
 /* ═══════════════════════════════════════════════════
-   MOBILE PERFORMANCE — CRITICAL GPU COST REDUCERS
+   MOBILE PERFORMANCE, CRITICAL GPU COST REDUCERS
    Consolidated. One block. No duplication.
    ═══════════════════════════════════════════════════ */
 @media (max-width: 768px) {
 
-  /* 1. Kill backdrop-filter on glass cards — most GPU-expensive CSS on mobile.
+  /* 1. Kill backdrop-filter on glass cards, most GPU-expensive CSS on mobile.
      Each blurred element requires a full off-screen composited layer + blur pass.
      Use solid opaque surface instead. */
   .pk-glass {
@@ -715,12 +715,12 @@ img[loading="lazy"] {
     -webkit-backdrop-filter: none !important;
   }
 
-  /* 3. Cursor glow — pointless on touch, remove from layout entirely */
+  /* 3. Cursor glow, pointless on touch, remove from layout entirely */
   #pk-cursor, #pk-cursor-ring, #pk-cursor-glow {
     display: none !important;
   }
 
-  /* 4. Orb animations — static on mobile (animation=none saves the JS timer
+  /* 4. Orb animations, static on mobile (animation=none saves the JS timer
      and prevents the browser scheduling 60fps rAFs for translate/scale) */
   .orb-a, .orb-b, .orb-c {
     animation: none !important;
@@ -728,13 +728,13 @@ img[loading="lazy"] {
     will-change: auto !important;
   }
 
-  /* 5. Grain animation — static noise texture, just not animated */
+  /* 5. Grain animation, static noise texture, just not animated */
   .pk-grain::after {
     animation: none !important;
     opacity: 0.012 !important;
   }
 
-  /* 6. Box shadows on hover cards — repaint entire stacking context on mobile */
+  /* 6. Box shadows on hover cards, repaint entire stacking context on mobile */
   .pk-hover:hover {
     box-shadow: none !important;
     transform: none !important;
@@ -743,7 +743,7 @@ img[loading="lazy"] {
     box-shadow: none !important;
   }
 
-  /* 7. Gold shimmer text — instead of animating background-position,
+  /* 7. Gold shimmer text, instead of animating background-position,
      use static gold fill on mobile (saves a GPU texture upload per frame) */
   .pk-shimmer-text {
     animation: none !important;
@@ -755,13 +755,13 @@ img[loading="lazy"] {
     will-change: auto !important;
   }
 
-  /* 8. Ticker speed — slightly faster loop = fewer frames held in memory */
+  /* 8. Ticker speed, slightly faster loop = fewer frames held in memory */
   .animate-ticker-left,
   .animate-ticker-right {
     animation-duration: 25s !important;
   }
 
-  /* 9. About page team cards — show hover content on tap not hover */
+  /* 9. About page team cards, show hover content on tap not hover */
   .pk-team-card [data-hover-content] {
     opacity: 1 !important;
     transform: translateY(0) !important;
@@ -780,18 +780,18 @@ img[loading="lazy"] {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   CHROME SCROLL FIX — DEFINITIVE
+   CHROME SCROLL FIX, DEFINITIVE
    Tested on Chrome Android 124+ (Pixel 6, Samsung S23, OnePlus 12)
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── 1. NEVER use overflow-y:visible on html/body — it creates
+/* ── 1. NEVER use overflow-y:visible on html/body, it creates
          infinite scroll space below the page footer.
          overflow-y:auto is the only safe value here. ── */
 html {
   overflow-x: hidden !important;
-  overflow-y: auto !important;       /* NOT visible — that breaks scroll end */
-  height: auto !important;           /* NOT 100% — that clips content on mobile */
-  /* Smooth scroll — native, no JS needed */
+  overflow-y: auto !important;       /* NOT visible, that breaks scroll end */
+  height: auto !important;           /* NOT 100%, that clips content on mobile */
+  /* Smooth scroll, native, no JS needed */
   scroll-behavior: smooth;
   /* Prevent rubber-band scroll chaining into browser chrome */
   overscroll-behavior-y: contain;
@@ -800,7 +800,7 @@ html {
 body {
   overflow-x: hidden !important;
   overflow-y: auto !important;
-  /* NEVER set position:fixed or height:100% here — it resets scroll
+  /* NEVER set position:fixed or height:100% here, it resets scroll
      position to 0 on Chrome Android and can trigger a renderer crash
      on newer Snapdragon/Dimensity devices running Chrome 110+. */
   position: static !important;
@@ -808,12 +808,12 @@ body {
   min-height: 100dvh;
   /* Allow native momentum scroll on iOS */
   -webkit-overflow-scrolling: touch;
-  /* Allow vertical pan — required for Chrome Android to pass scroll
+  /* Allow vertical pan, required for Chrome Android to pass scroll
      events to the document scroll container */
   touch-action: pan-y !important;
 }
 
-/* ── 2. Mobile menu open — DO NOT lock body.
+/* ── 2. Mobile menu open, DO NOT lock body.
          Only block pointer events on the page content behind the menu.
          This is the ONLY approach that doesn't crash Chrome Android. ── */
 html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
@@ -837,22 +837,68 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   PRIMEKEYS STOREFRONT — plain, specific, human.
+   PRIMEKEYS STOREFRONT, plain, specific, human.
    Warm paper background, real prices, no shader/glass/shimmer.
    Used by homepage, store, category, product info and guides.
    ═══════════════════════════════════════════════════════════════ */
 :root {
-  --pk-paper: #faf7f0;
-  --pk-paper-2: #f3eee3;
+  --pk-paper: #fbfaf7;
+  --pk-paper-2: #f4f1ea;
   --pk-ink: #171512;
   --pk-ink-2: #4c4740;
   --pk-ink-3: #6f6a61;
-  --pk-line: #e2dacb;
+  --pk-line: #e7e1d3;
+  --pk-line-strong: #c9c0ab;
   --pk-card: #ffffff;
+  --pk-on-primary: #ffffff;
   --pk-gold-dark: #8a6d14;
   --pk-green: #137333;
   --pk-green-bg: #e6f4ea;
+  --pk-green-line: #bfe0cc;
   --pk-red: #b3261e;
+  --pk-red-bg: #fdecea;
+  --pk-red-line: #f3c6c2;
+  --pk-amber: #b45309;
+  --pk-amber-bg: #faf3e0;
+  --pk-blue: #1a56db;
+  --pk-blue-bg: #e8effc;
+  --pk-purple: #6d4fc2;
+  --pk-purple-bg: #efeafd;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --pk-paper: #14120f;
+  --pk-paper-2: #211e19;
+  --pk-ink: #f5f1e8;
+  --pk-ink-2: #d8d2c4;
+  --pk-ink-3: #a89f8d;
+  --pk-line: #353026;
+  --pk-line-strong: #554c3a;
+  --pk-card: #1d1a16;
+  --pk-on-primary: #171512;
+  --pk-gold-dark: #d9b45b;
+  --pk-green: #7fd79a;
+  --pk-green-bg: #17301f;
+  --pk-green-line: #2c5c3a;
+  --pk-red: #ff9d94;
+  --pk-red-bg: #3a1d1a;
+  --pk-red-line: #6e3530;
+  --pk-amber: #f0b35e;
+  --pk-amber-bg: #38300f;
+  --pk-blue: #8ab4ff;
+  --pk-blue-bg: #1c2a47;
+  --pk-purple: #c4a8ff;
+  --pk-purple-bg: #2d2347;
+  --gold: #d9b45b;
+  --gold-hover: #e8c97a;
+  --bg: #14120f;
+  --surface: #1d1a16;
+  --surface-2: #211e19;
+  --text-primary: #f5f1e8;
+  --text-secondary: #d8d2c4;
+  --text-tertiary: #a89f8d;
+  --border: #353026;
+  color-scheme: dark;
 }
 .pk2 { background: var(--pk-paper); color: var(--pk-ink); }
 .pk2 a { color: inherit; }
@@ -874,11 +920,11 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   font-size: 15px; font-weight: 700; text-decoration: none;
   border: 1px solid var(--pk-ink); transition: background .15s, color .15s, transform .15s;
 }
-.pk2-btn-primary { background: var(--pk-ink); color: #fff !important; }
+.pk2-btn-primary { background: var(--pk-ink); color: var(--pk-on-primary) !important; }
 .pk2-btn-primary:hover { background: #2c2822; }
-.pk2-btn-ghost { background: transparent; color: var(--pk-ink); border-color: #c9c0ab; }
-.pk2-btn-ghost:hover { background: #fff; border-color: var(--pk-ink); }
-.pk2-btn-wa { background: #128c4a; border-color: #128c4a; color: #fff !important; }
+.pk2-btn-ghost { background: transparent; color: var(--pk-ink); border-color: var(--pk-line-strong); }
+.pk2-btn-ghost:hover { background: var(--pk-card); border-color: var(--pk-ink); }
+.pk2-btn-wa { background: #128c4a; border-color: #128c4a; color: var(--pk-on-primary) !important; }
 .pk2-btn-wa:hover { background: #0e733c; }
 
 /* Sections */
@@ -900,7 +946,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   transition: border-color .15s, box-shadow .15s, transform .15s;
 }
 .pk-card:hover {
-  border-color: #cfc4a8; transform: translateY(-2px);
+  border-color: var(--pk-line-strong); transform: translateY(-2px);
   box-shadow: 0 14px 34px rgba(60, 48, 20, .10);
 }
 .pk-card-top { display: flex; align-items: flex-start; gap: 12px; }
@@ -916,7 +962,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   border: 1px solid #bfe3cc; text-transform: uppercase;
 }
 .pk-card-badge-neutral { background: var(--pk-paper-2); color: var(--pk-gold-dark); border-color: var(--pk-line); }
-.pk-card-badge-out { background: #fdecea; color: var(--pk-red); border-color: #f3c6c2; }
+.pk-card-badge-out { background: var(--pk-red-bg); color: var(--pk-red); border-color: var(--pk-red-line); }
 .pk-card-desc {
   font-size: 13.5px; line-height: 1.55; color: var(--pk-ink-2);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -933,9 +979,9 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer;
   font-family: inherit;
 }
-.pk-card-view { background: var(--pk-ink); color: #fff !important; border: 1px solid var(--pk-ink); }
+.pk-card-view { background: var(--pk-ink); color: var(--pk-on-primary) !important; border: 1px solid var(--pk-ink); }
 .pk-card-view:hover { background: #2c2822; }
-.pk-card-add { background: #fff; color: var(--pk-ink); border: 1px solid #c9c0ab; }
+.pk-card-add { background: var(--pk-card); color: var(--pk-ink); border: 1px solid #c9c0ab; }
 .pk-card-add:hover { border-color: var(--pk-ink); }
 .pk-card-add[disabled] { opacity: .55; cursor: default; }
 .pk-card-out { opacity: .72; }
@@ -952,7 +998,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk2-checklist svg { flex-shrink: 0; margin-top: 3px; color: var(--pk-green); }
 .pk2-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .pk2-note {
-  background: #fff; border: 1px solid var(--pk-line); border-left: 4px solid var(--pk-gold-dark);
+  background: var(--pk-card); border: 1px solid var(--pk-line); border-left: 4px solid var(--pk-gold-dark);
   border-radius: 10px; padding: 18px 20px; font-size: 14.5px; line-height: 1.65; color: var(--pk-ink-2);
 }
 
@@ -974,7 +1020,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk2-store-head { padding-top: 52px; padding-bottom: 30px; }
 .pk2-toolbar {
   position: sticky; top: 52px; z-index: 40;
-  background: rgba(250, 247, 240, .96); backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--pk-paper) 96%, transparent); backdrop-filter: blur(6px);
   border-top: 1px solid var(--pk-line); border-bottom: 1px solid var(--pk-line);
   padding: 14px 0;
 }
@@ -983,37 +1029,37 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk2-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--pk-ink-3); pointer-events: none; }
 .pk2-search input {
   width: 100%; min-height: 46px; border-radius: 10px;
-  border: 1px solid #c9c0ab; background: #fff; color: var(--pk-ink);
+  border: 1px solid #c9c0ab; background: var(--pk-card); color: var(--pk-ink);
   padding: 0 14px 0 40px; font-size: 15px; font-family: inherit;
 }
 .pk2-select {
   min-height: 46px; border-radius: 10px; border: 1px solid #c9c0ab;
-  background: #fff; color: var(--pk-ink); padding: 0 12px;
+  background: var(--pk-card); color: var(--pk-ink); padding: 0 12px;
   font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer;
 }
 .pk2-toggle {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 46px; padding: 0 14px; border-radius: 10px;
-  border: 1px solid #c9c0ab; background: #fff;
+  border: 1px solid #c9c0ab; background: var(--pk-card);
   font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--pk-ink);
 }
-.pk2-toggle[aria-pressed='true'] { background: var(--pk-ink); color: #fff; border-color: var(--pk-ink); }
+.pk2-toggle[aria-pressed='true'] { background: var(--pk-ink); color: var(--pk-on-primary); border-color: var(--pk-ink); }
 .pk2-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .pk2-pill {
   min-height: 40px; padding: 0 16px; border-radius: 999px;
-  border: 1px solid #c9c0ab; background: #fff; color: var(--pk-ink-2);
+  border: 1px solid #c9c0ab; background: var(--pk-card); color: var(--pk-ink-2);
   font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;
   display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
 }
 .pk2-pill small { color: var(--pk-ink-3); font-weight: 500; }
 .pk2-pill:hover { border-color: var(--pk-ink); color: var(--pk-ink); }
 .pk2-pill[aria-pressed='true'], .pk2-pill-active {
-  background: var(--pk-ink); color: #fff; border-color: var(--pk-ink);
+  background: var(--pk-ink); color: var(--pk-on-primary); border-color: var(--pk-ink);
 }
-.pk2-pill[aria-pressed='true'] small, .pk2-pill-active small { color: rgba(255,255,255,.65); }
+.pk2-pill[aria-pressed='true'] small, .pk2-pill-active small { color: color-mix(in srgb, var(--pk-on-primary) 65%, transparent); }
 .pk2-results-line { font-size: 13.5px; color: var(--pk-ink-3); margin: 22px 0 16px; }
 .pk2-empty {
-  text-align: center; padding: 64px 24px; background: #fff;
+  text-align: center; padding: 64px 24px; background: var(--pk-card);
   border: 1px dashed #c9c0ab; border-radius: 16px;
 }
 .pk2-breadcrumbs { font-size: 13px; color: var(--pk-ink-3); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -1028,22 +1074,22 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk2-article p { margin-bottom: 14px; }
 .pk2-article ul, .pk2-article ol { margin: 0 0 16px 22px; display: grid; gap: 8px; }
 .pk2-article a { color: var(--pk-gold-dark); font-weight: 600; }
-.pk2-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--pk-line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
+.pk2-table { width: 100%; border-collapse: collapse; background: var(--pk-card); border: 1px solid var(--pk-line); border-radius: 12px; overflow: hidden; font-size: 14.5px; }
 .pk2-table th, .pk2-table td { text-align: left; padding: 13px 16px; border-bottom: 1px solid #efe9db; }
 .pk2-table th { background: var(--pk-paper-2); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--pk-ink-2); }
 .pk2-table tr:last-child td { border-bottom: none; }
 .pk2-guide-card {
-  display: block; background: #fff; border: 1px solid var(--pk-line);
+  display: block; background: var(--pk-card); border: 1px solid var(--pk-line);
   border-radius: 16px; padding: 26px; text-decoration: none; height: 100%;
 }
-.pk2-guide-card:hover { border-color: #cfc4a8; }
+.pk2-guide-card:hover { border-color: var(--pk-line-strong); }
 .pk2-guide-card h2, .pk2-guide-card h3 { font-size: 20px; letter-spacing: -.02em; margin-bottom: 8px; }
 .pk2-guide-card p { font-size: 14.5px; line-height: 1.65; color: var(--pk-ink-2); }
 .pk2-guide-card .pk2-guide-meta { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pk-gold-dark); margin-bottom: 12px; }
 
 /* Footer / nav contrast helpers */
 .pk2-footer-link { color: rgba(255,255,255,.72) !important; }
-.pk2-footer-link:hover { color: #fff !important; }
+.pk2-footer-link:hover { color: var(--pk-on-primary) !important; }
 
 @media (max-width: 900px) {
   .pk2-steps, .pk2-two-col { grid-template-columns: 1fr; gap: 28px; }
@@ -1075,14 +1121,14 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   MINIMAL PREMIUM (pk3) — Aaron's direction, 2026-12-19.
+   MINIMAL PREMIUM (pk3), Aaron's direction, 2026-12-19.
    Lots of empty space. One idea per viewport. Thin dividers,
    no boxes competing for attention. Overrides pk2 where calmer.
    ═══════════════════════════════════════════════════════════════ */
 :root {
-  --pk-paper: #fbfaf7;
+  --pk-paper: var(--pk-paper);
   --pk-paper-2: #f4f1ea;
-  --pk-line: #e7e1d3;
+  --pk-line: var(--pk-line);
 }
 .pk2-wrap { max-width: 1120px; padding-left: 28px; padding-right: 28px; }
 .pk2-h1 { font-weight: 700; }
@@ -1090,7 +1136,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk2-btn { border-radius: 980px; min-height: 52px; padding: 0 30px; font-weight: 600; }
 .pk2-section { padding-top: 96px; padding-bottom: 96px; }
 
-/* Hero — one headline, one line, one button, then air */
+/* Hero, one headline, one line, one button, then air */
 .pk3-hero { padding: clamp(96px, 16vh, 168px) 0 clamp(88px, 14vh, 144px); }
 .pk3-hero-inner { text-align: center; }
 .pk3-eyebrow {
@@ -1118,7 +1164,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 }
 .pk3-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Sections — generous, divided by air not boxes */
+/* Sections, generous, divided by air not boxes */
 .pk3-section { padding-top: clamp(72px, 10vw, 120px); padding-bottom: clamp(72px, 10vw, 120px); }
 .pk3-section + .pk3-section { border-top: 1px solid var(--pk-line); }
 .pk3-h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -.032em; font-weight: 700; }
@@ -1135,14 +1181,16 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk3-cat-nav a:hover { color: var(--pk-ink); text-decoration: underline; text-underline-offset: 4px; }
 .pk3-note { margin-top: 40px; font-size: 14.5px; line-height: 1.65; color: var(--pk-ink-2); max-width: 620px; }
 
-/* Product cards — larger, calmer */
+/* Product cards, larger, calmer */
 .pk2-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .pk-card {
   border-radius: 20px; padding: 30px; gap: 14px; box-shadow: none;
 }
-.pk-card:hover { transform: none; box-shadow: none; border-color: #cfc4a8; }
+.pk-card:hover { transform: none; box-shadow: none; border-color: var(--pk-line-strong); }
 .pk-card .pk2-logo-tile { width: 52px; height: 52px; border-radius: 14px; }
-.pk-card .pk2-logo-tile img { width: 36px; height: 36px; }
+.pk2-logo-tile { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; background: var(--pk-paper-2); color: var(--pk-ink); font-weight: 800; flex-shrink: 0; }
+.pk2-logo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-card .pk2-logo-tile img { width: 100%; height: 100%; }
 .pk-card-name { font-size: 19px; font-weight: 700; }
 .pk-card-cat { font-size: 13px; margin-top: 3px; }
 .pk-card-desc { font-size: 14.5px; line-height: 1.6; }
@@ -1190,27 +1238,27 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
 .pk3-guide-list a:hover { color: var(--pk-gold-dark); }
 .pk3-guide-list svg { flex-shrink: 0; color: var(--pk-ink-3); }
 
-/* FAQ — narrow and calm */
+/* FAQ, narrow and calm */
 .pk3-faq-section .pk2-faq { max-width: 800px; margin-top: 48px; }
 .pk2-faq summary { padding: 26px 4px; font-size: 17px; font-weight: 600; }
 
-/* Final CTA — no black box, just space */
+/* Final CTA, no black box, just space */
 .pk3-final { border-top: 1px solid var(--pk-line); padding: clamp(96px, 14vw, 160px) 0; }
 .pk3-final-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .pk3-final-h { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; letter-spacing: -.035em; font-weight: 700; }
 .pk3-final .pk3-text-link { margin-top: -8px; }
 
-/* Store — same calm */
+/* Store, same calm */
 .pk2-store-head { padding-top: clamp(64px, 9vw, 104px); padding-bottom: 48px; }
 .pk2-toolbar {
   top: 60px;
-  background: rgba(251, 250, 247, .96);
+  background: color-mix(in srgb, var(--pk-paper) 96%, transparent);
   border-top: none; padding: 18px 0;
 }
-.pk2-search input, .pk2-select, .pk2-toggle { border-radius: 980px; background: #fff; }
+.pk2-search input, .pk2-select, .pk2-toggle { border-radius: 980px; background: var(--pk-card); }
 .pk2-pill { background: transparent; border-color: transparent; color: var(--pk-ink-2); padding: 0 14px; }
 .pk2-pill:hover { border-color: transparent; color: var(--pk-ink); text-decoration: underline; text-underline-offset: 4px; }
-.pk2-pill[aria-pressed='true'], .pk2-pill-active { background: var(--pk-ink); color: #fff; text-decoration: none; }
+.pk2-pill[aria-pressed='true'], .pk2-pill-active { background: var(--pk-ink); color: var(--pk-on-primary); text-decoration: none; }
 .pk2-results-line { margin: 36px 0 28px; }
 .pk2-note { background: transparent; border: none; border-top: 1px solid var(--pk-line); border-radius: 0; padding: 32px 0 0; }
 

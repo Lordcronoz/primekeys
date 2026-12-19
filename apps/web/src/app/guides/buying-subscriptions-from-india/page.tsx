@@ -17,8 +17,8 @@ export default function Page() {
       <h2>Paying from India</h2>
       <p>
         Prices in the <Link href="/store">store</Link> are shown in rupees by
-        default, and payment is by UPI. Pick a plan and duration — 1, 3, 6 or 12
-        months, with longer plans cheaper per month — then check out or order on
+        default, and payment is by UPI. Pick a plan and duration, 1, 3, 6 or 12
+        months, with longer plans cheaper per month, then check out or order on
         WhatsApp. If you want to confirm stock before paying, message us first; that
         is normal and we do not mind.
       </p>
@@ -27,7 +27,7 @@ export default function Page() {
       <p>
         Use the currency picker in the top bar to see prices in USD, AED, GBP, EUR
         and other supported currencies. International payment is by PayPal or Wise.
-        Delivery is digital, so your location does not change what you receive — you
+        Delivery is digital, so your location does not change what you receive, you
         just need a WhatsApp number we can send credentials to.
       </p>
 
@@ -35,7 +35,7 @@ export default function Page() {
       <ol>
         <li>Your payment is confirmed.</li>
         <li>We send your login credentials or profile-access details to your WhatsApp number, usually within 5 minutes.</li>
-        <li>You sign in and start using the plan. In exceptional cases delivery can take up to 24 hours — and if we miss that, you get a full refund.</li>
+        <li>You sign in and start using the plan. In exceptional cases delivery can take up to 24 hours.</li>
       </ol>
       <p>
         Full details are on the <Link href="/shipping">delivery policy page</Link>.
@@ -45,9 +45,7 @@ export default function Page() {
 
       <h2>If something stops working</h2>
       <p>
-        Message us on WhatsApp with your order details. We replace or restore access
-        first; if that is not possible, the <Link href="/refunds">refund policy</Link>{' '}
-        provides a pro-rated refund for the remaining days. Two things void that
+        Message us on WhatsApp with your order details. Once a subscription is delivered, we do not offer refunds. If premium stops working early, we fix it and add back the days you lost, as set out in the <Link href="/refunds">refund policy</Link>. Two things void that
         cover: changing the password or email on shared access, and sharing the
         credentials further against the plan terms. Support hours are 10 AM to 10 PM
         IST, every day, on WhatsApp and at admin@primekeys.app.
@@ -56,7 +54,7 @@ export default function Page() {
       <h2>Choosing a duration</h2>
       <p>
         First order with us? Take 1 month and see how delivery and support feel.
-        Returning customers usually save more with 6 or 12 months — the per-month
+        Returning customers usually save more with 6 or 12 months, the per-month
         price on each product page shows the difference. Either way, read whether
         the plan is a shared profile or private access first; our{' '}
         <Link href="/guides/shared-vs-private-subscriptions">shared vs private guide</Link>{' '}
