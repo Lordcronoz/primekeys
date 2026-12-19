@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation'
 import { useAuth } from '@/context/AuthContext'
 import { useState, useEffect } from 'react'
 import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon'
-import { MessageSquare, Settings, LogOut, User } from 'lucide-react'
+import { MessageSquare, LogOut, ShoppingBag } from 'lucide-react'
+import { useCart } from '@/context/CartContext'
 import { useRouter } from 'next/navigation'
 import { CurrencyPicker } from '../Nav' // Reusing CurrencyPicker for now or we can move it too
 
@@ -13,6 +14,7 @@ export function MobileNav() {
   const pathname = usePathname()
   const { user, isTeam, signOut } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { totalItems, toggleCart } = useCart()
   const router = useRouter()
 
   const isActive = (href: string) =>
@@ -21,7 +23,9 @@ export function MobileNav() {
   const links = [
     { href: '/',             label: 'Home'       },
     { href: '/store',        label: 'Store'      },
+    { href: '/guides',       label: 'Guides'     },
     { href: '/about',        label: 'About'      },
+    { href: '/contact',      label: 'Contact'    },
     ...(user     ? [{ href: '/portal',       label: 'My Account' }] : []),
     ...(isTeam   ? [{ href: '/portal/admin', label: 'Admin'      }] : []),
   ]
@@ -37,10 +41,11 @@ export function MobileNav() {
     return () => { html.classList.remove('mobile-menu-open') }
   }, [mobileOpen])
 
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname)
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname)
     setMobileOpen(false)
-    document.documentElement.classList.remove('mobile-menu-open')
-  }, [pathname])
+  }
 
   return (
     <>
@@ -51,9 +56,7 @@ export function MobileNav() {
         <div style={{
           width: '100%',
           height: 52,
-          background: mobileOpen ? 'rgba(0,0,0,0.98)' : 'rgba(0,0,0,0.88)',
-          backdropFilter: 'saturate(180%) blur(8px)',
-          WebkitBackdropFilter: 'saturate(180%) blur(8px)',
+          background: '#111110',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0 20px', boxSizing: 'border-box',
@@ -66,9 +69,38 @@ export function MobileNav() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <CurrencyPicker />
             <button
+              type="button"
+              onClick={toggleCart}
+              aria-label={totalItems > 0 ? `Open bag, ${totalItems} item${totalItems === 1 ? '' : 's'}` : 'Open bag'}
+              style={{
+                position: 'relative', width: 38, height: 38,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                background: 'rgba(255,255,255,0.06)',
+                border: '1px solid rgba(255,255,255,0.14)',
+                borderRadius: 8, cursor: 'pointer', color: '#f5f5f7',
+              }}
+            >
+              <ShoppingBag size={17} />
+              {totalItems > 0 && (
+                <span style={{
+                  position: 'absolute', top: -5, right: -5,
+                  minWidth: 17, height: 17, borderRadius: 999,
+                  background: '#D4AF37', color: '#000',
+                  fontSize: 10, fontWeight: 800,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  padding: '0 4px',
+                }}>
+                  {totalItems > 9 ? '9+' : totalItems}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMobileOpen(o => !o)}
               style={{
-                width: 32, height: 32,
+                width: 38, height: 38,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'rgba(255,255,255,0.06)',
                 border: '1px solid rgba(255,255,255,0.1)',
@@ -91,12 +123,13 @@ export function MobileNav() {
         opacity: mobileOpen ? 1 : 0,
         transform: mobileOpen ? 'translateY(0)' : 'translateY(-10px)',
         pointerEvents: mobileOpen ? 'auto' : 'none',
+        visibility: mobileOpen ? 'visible' : 'hidden',
         overflowY: 'auto',
         WebkitOverflowScrolling: 'touch',
       }}>
         <nav style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {links.map(link => (
-            <Link key={link.href} href={link.href} style={{
+            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} style={{
               textDecoration: 'none', fontSize: 24, fontWeight: 700,
               color: isActive(link.href) ? '#D4AF37' : '#fff',
               padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.05)',
@@ -127,7 +160,7 @@ export function MobileNav() {
                 </div>
                 <div>
                   <p style={{ fontSize: 16, fontWeight: 600, color: '#fff' }}>{user.displayName || user.email?.split('@')[0]}</p>
-                  <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)' }}>{user.email}</p>
+                  <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.72)' }}>{user.email}</p>
                 </div>
               </div>
               <button
@@ -143,7 +176,7 @@ export function MobileNav() {
               </button>
             </>
           )}
-          <a href="https://wa.me/918111956481" target="_blank" style={{
+          <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{
             height: 54, borderRadius: 14, background: 'rgba(255,255,255,0.05)', color: '#fff',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             fontSize: 16, fontWeight: 500, textDecoration: 'none', border: '1px solid rgba(255,255,255,0.1)',

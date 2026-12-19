@@ -19,7 +19,7 @@ export const orderSchema = Joi.object({
 
 export const upiSchema = Joi.object({
   orderId:   Joi.string().required(),
-  utrNumber: Joi.string().min(6).max(30).required(),
+  utrNumber: Joi.string().pattern(/^\d{12}$/).required(),
 })
 
 export const clientSchema = Joi.object({

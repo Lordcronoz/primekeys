@@ -5,7 +5,7 @@ const BASE_URL = 'https://www.primekeys.app'
 export const metadata: Metadata = {
   title: 'About PRIMEKEYS — Who We Are & What We Do',
   description:
-    'PRIMEKEYS is a global digital subscription reseller based in Kerala, India. We make Netflix, Spotify, ChatGPT Plus, Microsoft 365, Windows keys and VPNs affordable for everyone worldwide.',
+    'PRIMEKEYS is a global digital subscription reseller based in Kerala, India. We sell discounted Netflix, Spotify, ChatGPT Plus, YouTube Premium and more, delivered on WhatsApp worldwide.',
   alternates: { canonical: `${BASE_URL}/about` },
   keywords: [
     'PRIMEKEYS about',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About PRIMEKEYS — Built for Everyone Who Pays for Subscriptions',
     description:
-      'PRIMEKEYS makes Netflix, Spotify, ChatGPT Plus, Microsoft 365 and more accessible to everyone worldwide at up to 80% off.',
+      'PRIMEKEYS sells discounted Netflix, Spotify, ChatGPT Plus and more, delivered on WhatsApp worldwide.',
     images: [`${BASE_URL}/opengraph-image`],
   },
 }

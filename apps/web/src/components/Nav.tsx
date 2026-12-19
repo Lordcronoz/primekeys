@@ -37,10 +37,14 @@ export function CurrencyPicker() {
   return (
     <div ref={ref} style={{ position: 'relative', flexShrink: 0 }}>
       <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Currency: ${currencyCode}. Change country or currency`}
         onClick={() => { setOpen(o => !o); setSearch('') }}
         style={{
           display: 'flex', alignItems: 'center', gap: 5,
-          height: 28, padding: '0 10px',
+          height: 36, padding: '0 12px',
           background: open ? 'rgba(212,175,55,0.12)' : 'rgba(255,255,255,0.05)',
           border: open ? '1px solid rgba(212,175,55,0.4)' : '1px solid rgba(255,255,255,0.1)',
           borderRadius: 980, color: '#f5f5f7', fontSize: 12, fontWeight: 500,
@@ -129,7 +133,7 @@ export function CurrencyPicker() {
 export function Nav() {
   const pathname = usePathname()
   const { user, isTeam, signOut } = useAuth()
-  const scrolled = useScroll(40)
+  useScroll(40)
   const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
   const { totalItems, toggleCart } = useCart()
@@ -150,9 +154,10 @@ export function Nav() {
     href === '/' ? pathname === '/' : pathname.startsWith(href)
 
   const links = [
-    { href: '/',             label: 'Home'       },
     { href: '/store',        label: 'Store'      },
+    { href: '/guides',       label: 'Guides'     },
     { href: '/about',        label: 'About'      },
+    { href: '/contact',      label: 'Contact'    },
     ...(user     ? [{ href: '/portal',       label: 'My Account' }] : []),
     ...(isTeam   ? [{ href: '/portal/admin', label: 'Admin'      }] : []),
   ]
@@ -167,33 +172,24 @@ export function Nav() {
     return () => { html.classList.remove('mobile-menu-open') }
   }, [mobileOpen])
 
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname)
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname)
     setMobileOpen(false)
-    document.documentElement.classList.remove('mobile-menu-open')
-  }, [pathname])
+  }
 
   return (
     <header style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-      transition: 'all 0.4s cubic-bezier(0.25,0.46,0.45,0.94)',
-      ...(scrolled ? {
-        padding: '8px 24px',
-        display: 'flex', justifyContent: 'center',
-      } : { padding: 0 }),
+      padding: 0,
     }}>
       <div className="pk-nav-inner" style={{
         width: '100%',
-        height: scrolled ? 44 : 52,
-        background: scrolled ? 'rgba(10,10,12,0.88)' : 'rgba(0,0,0,0.88)',
-        backdropFilter: 'saturate(180%) blur(8px)',
-        WebkitBackdropFilter: 'saturate(180%) blur(8px)',
-        borderBottom: scrolled ? 'none' : '1px solid rgba(255,255,255,0.06)',
-        border: scrolled ? '1px solid rgba(255,255,255,0.1)' : undefined,
-        borderRadius: scrolled ? 980 : 0,
-        boxShadow: scrolled ? '0 8px 40px rgba(0,0,0,0.5)' : 'none',
+        height: 52,
+        background: '#111110',
+        borderBottom: '1px solid rgba(255,255,255,0.1)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '0 20px', boxSizing: 'border-box',
-        transition: 'all 0.4s cubic-bezier(0.25,0.46,0.45,0.94)',
       }}>
         <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
           <span style={{ color: '#D4AF37', fontWeight: 800, fontSize: 14, letterSpacing: '-0.02em' }}>PRIME</span>
@@ -204,9 +200,9 @@ export function Nav() {
         <nav style={{ display: 'flex', alignItems: 'center', gap: 32, position: 'absolute', left: '50%', transform: 'translateX(-50%)' }}
           className="hidden-mobile">
           {links.map(link => (
-            <Link key={link.href} href={link.href} style={{
-              textDecoration: 'none', fontSize: 13, fontWeight: 400,
-              color: isActive(link.href) ? '#fff' : 'rgba(255,255,255,0.5)',
+            <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined} style={{
+              textDecoration: 'none', fontSize: 13.5, padding: '10px 2px',
+              color: isActive(link.href) ? '#fff' : 'rgba(255,255,255,0.78)', fontWeight: isActive(link.href) ? 700 : 500,
               transition: 'color 0.2s', letterSpacing: '-0.01em',
             }}>
               {link.label}
@@ -220,11 +216,13 @@ export function Nav() {
 
           {/* Cart bag icon */}
           <button
+            type="button"
             id="nav-cart-btn"
+            aria-label={totalItems > 0 ? `Open bag, ${totalItems} item${totalItems === 1 ? '' : 's'}` : 'Open bag'}
             onClick={toggleCart}
             style={{
               position: 'relative',
-              width: 30, height: 30,
+              width: 38, height: 38,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: totalItems > 0 ? 'rgba(212,175,55,0.1)' : 'rgba(255,255,255,0.05)',
               border: totalItems > 0 ? '1px solid rgba(212,175,55,0.35)' : '1px solid rgba(255,255,255,0.1)',
@@ -257,7 +255,7 @@ export function Nav() {
             {!user ? (
               <Link href="/auth" style={{
                 textDecoration: 'none', fontSize: 13, fontWeight: 400,
-                color: 'rgba(255,255,255,0.5)', letterSpacing: '-0.01em',
+                color: 'rgba(255,255,255,0.85)', letterSpacing: '-0.01em', padding: '10px 2px',
               }}>
                 Sign In
               </Link>
@@ -276,6 +274,9 @@ export function Nav() {
           </div>
 
           <button
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen(o => !o)}
             style={{
               display: 'none', width: 32, height: 32,
@@ -325,7 +326,7 @@ export function Nav() {
           {links.map(link => (
             <Link key={link.href} href={link.href} style={{
               textDecoration: 'none', fontSize: 22, fontWeight: 600,
-              color: isActive(link.href) ? '#fff' : 'rgba(255,255,255,0.45)',
+              color: isActive(link.href) ? '#fff' : 'rgba(255,255,255,0.8)',
               padding: '14px 0',
               borderBottom: '1px solid rgba(255,255,255,0.06)',
               letterSpacing: '-0.02em',
@@ -343,7 +344,7 @@ export function Nav() {
           {!user ? (
             <Link href="/auth" style={{
               textDecoration: 'none', fontSize: 14, fontWeight: 500,
-              color: 'rgba(255,255,255,0.6)', letterSpacing: '-0.01em',
+              color: 'rgba(255,255,255,0.85)', letterSpacing: '-0.01em',
             }}
               onClick={() => setMobileOpen(false)}
             >

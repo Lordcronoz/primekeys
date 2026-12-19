@@ -50,10 +50,16 @@ export interface Order {
 export async function createOrder(data: Record<string, any>) {
   const ref = await db.collection('orders').add({
     ...data,
-    status:    'pending',
+    status:    data.status || 'pending',
     createdAt: admin.firestore.FieldValue.serverTimestamp(),
   })
   return ref.id
+}
+
+export async function getOrderByPaypalId(paypalOrderId: string) {
+  const snap = await db.collection('orders').where('paypalOrderId', '==', paypalOrderId).limit(1).get()
+  if (snap.empty) return null
+  return { id: snap.docs[0].id, ...snap.docs[0].data() }
 }
 
 export async function getOrder(orderId: string): Promise<Order | null> {

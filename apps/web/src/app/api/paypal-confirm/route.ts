@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createOrder } from '@/lib/backend/firestore'
+import { rateLimit } from '@/lib/backend/rateLimit'
+import { createOrder, getOrderByPaypalId } from '@/lib/backend/firestore'
 import { sendOrderConfirmation, sendNewOrderAlert } from '@/lib/backend/resend'
 import { getWhatsAppAlertLink } from '@/lib/backend/whatsapp'
 import { verifyPrice, calcServerPrice } from '@/lib/backend/pricing'
@@ -24,7 +25,7 @@ async function getPayPalAccessToken(): Promise<string> {
 
 async function verifyPayPalCapture(orderId: string, token: string) {
   const base = process.env.PAYPAL_BASE_URL || 'https://api-m.paypal.com'
-  const res = await fetch(`${base}/v2/checkout/orders/${orderId}`, {
+  const res = await fetch(`${base}/v2/checkout/orders/${encodeURIComponent(orderId)}`, {
     headers: { 'Authorization': `Bearer ${token}` },
   })
   if (!res.ok) throw new Error(`PayPal order lookup failed: ${res.status}`)
@@ -39,6 +40,8 @@ async function verifyPayPalCapture(orderId: string, token: string) {
 }
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, 'paypal-confirm', 15, 60000)
+  if (limited) return limited
   try {
     const body = await req.json()
     const { error } = paypalConfirmSchema.validate(body, { abortEarly: false })
@@ -67,14 +70,35 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: `Payment not completed (status: ${verified.status})` }, { status: 402 })
     }
 
+    // The amount actually captured must match the expected price — not
+    // just the total the client claims. (UNVERIFIED only occurs outside
+    // production when PayPal credentials are absent.)
+    if (verified.status === 'COMPLETED') {
+      const { expectedTotal } = calcServerPrice(product, durationNum, currency)
+      const captured = parseFloat(verified.amount)
+      const amountOk = verified.currency === currency
+        && Math.abs(captured - expectedTotal) / expectedTotal <= 0.02
+      if (!amountOk) {
+        console.warn('PayPal captured amount mismatch:', { paypalOrderId, captured, capturedCurrency: verified.currency, expectedTotal, currency })
+        return NextResponse.json({ message: 'Payment amount does not match order total' }, { status: 402 })
+      }
+      // Replay protection: one PayPal capture = one order.
+      const existing = await getOrderByPaypalId(paypalOrderId)
+      if (existing) {
+        return NextResponse.json({ message: 'Order already confirmed', orderId: existing.id }, { status: 200 })
+      }
+    }
+
     const orderId = await createOrder({
       name, email, phone: phone || '', product,
       duration: durationNum, total: Number(total), currency,
       paypalOrderId, paymentMethod: 'paypal', status: 'utr_submitted',
     })
 
-    await sendOrderConfirmation({ to: email, name, orderId, product, duration: durationNum, total: Number(total), currency, paymentMethod: 'paypal', paypalOrderId })
-    await sendNewOrderAlert({ orderId, name, email, phone: phone || 'N/A', product, duration: durationNum, total: Number(total), currency, paymentMethod: 'paypal' })
+    await Promise.allSettled([
+      sendOrderConfirmation({ to: email, name, orderId, product, duration: durationNum, total: Number(total), currency, paymentMethod: 'paypal', paypalOrderId }),
+      sendNewOrderAlert({ orderId, name, email, phone: phone || 'N/A', product, duration: durationNum, total: Number(total), currency, paymentMethod: 'paypal' }),
+    ])
     const waLink = getWhatsAppAlertLink({ name, product, duration: durationNum, total: Number(total), currency, orderId })
     console.log('PayPal order confirmed:', orderId, '| WA:', waLink)
     return NextResponse.json({ message: 'Order confirmed', orderId, waLink }, { status: 201 })

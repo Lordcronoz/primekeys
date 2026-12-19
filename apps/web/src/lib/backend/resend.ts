@@ -1,4 +1,11 @@
 import { Resend } from 'resend'
+import {
+  signInAlertEmail,
+  paymentSubmittedEmail,
+  renewalReminderEmail,
+  ticketReceivedEmail,
+} from './emailTemplates'
+
 
 let _resend: Resend | null = null
 
@@ -132,4 +139,39 @@ export async function sendCartAdminAlert(data: {
     subject: `\uD83D\uDED2 Cart Order \u2014 ${data.items.length} items \u2014 ${data.currency} ${grandTotal.toFixed(2)} \u2014 ${data.name}`,
     html: `<div style="font-family:Inter,sans-serif;background:#050505;color:#f0f0f0;padding:0;max-width:580px;margin:0 auto"><div style="background:linear-gradient(135deg,#0d0d0d,#101010);padding:28px 36px 24px;border-bottom:1px solid rgba(212,175,55,0.18)"><div style="display:flex;justify-content:space-between;align-items:center"><div><span style="font-size:20px;font-weight:800;color:#D4AF37">PRIME</span><span style="font-size:20px;font-weight:800;color:#fff">KEYS</span><p style="font-size:10px;color:#555;margin:3px 0 0;letter-spacing:0.1em;text-transform:uppercase">Cart Order Alert</p></div><div style="display:inline-block;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);border-radius:8px;padding:6px 14px"><p style="font-size:12px;font-weight:700;color:#4ade80;margin:0">${data.items.length} NEW ORDERS</p></div></div></div><div style="padding:28px 36px"><div style="display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap"><div style="flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px 16px"><p style="font-size:9px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 4px">Customer</p><p style="font-size:14px;font-weight:700;color:#f5f5f7;margin:0">${data.name}</p></div><div style="background:rgba(255,255,255,0.03);border:1px solid ${methodColor}44;border-radius:10px;padding:12px 16px"><p style="font-size:9px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 4px">Payment</p><p style="font-size:13px;font-weight:700;color:${methodColor};margin:0">${methodLabel}</p></div><div style="background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:12px 16px"><p style="font-size:9px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 4px">Grand Total</p><p style="font-size:18px;font-weight:800;color:#D4AF37;letter-spacing:-0.02em;margin:0">${data.currency} ${grandTotal.toFixed(2)}</p></div></div><div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden;margin-bottom:16px"><div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.05)"><p style="font-size:11px;font-weight:700;color:#f5f5f7;margin:0">Subscriptions Ordered</p></div>${itemList}</div><div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden;margin-bottom:20px"><div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.05)"><p style="font-size:11px;font-weight:700;color:#f5f5f7;margin:0">Customer Details</p></div>${[{ label: 'Email', value: data.email }, { label: 'Phone', value: data.phone || 'N/A' }].map(r => `<div style="display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="font-size:12px;color:#555">${r.label}</span><span style="font-size:12px;color:#f5f5f7;font-weight:600">${r.value}</span></div>`).join('')}</div><div style="display:flex;gap:10px;flex-wrap:wrap">${waHref ? `<a href="https://wa.me/${waHref}" style="display:inline-block;background:#25D366;color:#000;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none;font-size:13px">WhatsApp Customer</a>` : ''}<a href="https://primekeys.vercel.app/portal/admin" style="display:inline-block;background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.35);color:#D4AF37;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none;font-size:13px">Open Admin Panel</a></div></div><div style="background:#0a0a0a;padding:14px 36px;border-top:1px solid rgba(255,255,255,0.05);text-align:center"><p style="font-size:10px;color:#333;margin:0">PRIMEKEYS \u00b7 Cart Order Alert \u00b7 Automated</p></div></div>`,
   })
+}
+
+// ── Transactional emails (templates in emailTemplates.ts) ─────────────────
+// Free-tier note: Resend's free plan allows 3,000 emails/month and
+// 100/day. Keep sends event-driven (sign-in, payment, ticket, renewal),
+// never bulk marketing from this code path.
+
+const FROM_NEW = process.env.RESEND_FROM || 'PrimeKeys <noreply@primekeys.app>'
+
+export async function sendSignInAlert(data: {
+  to: string; name?: string; device: string; location?: string; ip?: string; timeIst: string
+}) {
+  const { subject, html } = signInAlertEmail({ ...data, email: data.to })
+  await getResend().emails.send({ from: FROM_NEW, to: data.to, subject, html })
+}
+
+export async function sendPaymentSubmitted(data: {
+  to: string; name: string; product: string; orderId: string
+}) {
+  const { subject, html } = paymentSubmittedEmail(data)
+  await getResend().emails.send({ from: FROM_NEW, to: data.to, subject, html })
+}
+
+export async function sendRenewalReminder(data: {
+  to: string; name: string; service: string; expiryDate: string; daysLeft: number
+}) {
+  const { subject, html } = renewalReminderEmail(data)
+  await getResend().emails.send({ from: FROM_NEW, to: data.to, subject, html })
+}
+
+export async function sendTicketReceived(data: {
+  to: string; name: string; ticketId: string
+}) {
+  const { subject, html } = ticketReceivedEmail(data)
+  await getResend().emails.send({ from: FROM_NEW, to: data.to, subject, html })
 }

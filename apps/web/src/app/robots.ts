@@ -27,6 +27,16 @@ export default function robots(): MetadataRoute.Robots {
       },
       // ── AI crawlers — explicitly invited ──────────────────────────────────
       {
+        userAgent: 'OAI-SearchBot',
+        allow: '/',
+        disallow: ['/portal/', '/api/', '/checkout', '/auth'],
+      },
+      {
+        userAgent: 'ChatGPT-User',
+        allow: '/',
+        disallow: ['/portal/', '/api/', '/checkout', '/auth'],
+      },
+      {
         userAgent: 'GPTBot',
         allow: '/',
         disallow: ['/portal/', '/api/', '/checkout', '/auth'],

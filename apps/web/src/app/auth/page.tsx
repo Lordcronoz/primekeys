@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { Eye, EyeOff, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ShaderAnimation } from '@/components/ui/shader-animation'
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -15,6 +14,7 @@ import {
   updateProfile,
 } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
+import { notifySignIn } from '@/lib/signInAlert'
 
 export default function AuthPage() {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin')
@@ -49,7 +49,8 @@ export default function AuthPage() {
     setLoading(true)
     try {
       if (mode === 'signin') {
-        await signInWithEmailAndPassword(auth, email.trim(), password)
+        const cred = await signInWithEmailAndPassword(auth, email.trim(), password)
+        notifySignIn(cred.user)
       } else {
         const cred = await createUserWithEmailAndPassword(auth, email.trim(), password)
         if (name.trim()) await updateProfile(cred.user, { displayName: name.trim() })
@@ -67,11 +68,13 @@ export default function AuthPage() {
     setSocialLoading(provider)
     try {
       if (provider === 'google') {
-        await signInWithPopup(auth, new GoogleAuthProvider())
+        const cred = await signInWithPopup(auth, new GoogleAuthProvider())
+        notifySignIn(cred.user)
       } else {
         const msProvider = new OAuthProvider('microsoft.com')
         msProvider.setCustomParameters({ prompt: 'select_account' })
-        await signInWithPopup(auth, msProvider)
+        const cred = await signInWithPopup(auth, msProvider)
+        notifySignIn(cred.user)
       }
       router.push('/portal')
     } catch (err: any) {
@@ -101,15 +104,10 @@ export default function AuthPage() {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: '#000', padding: '80px 24px 24px', position: 'relative',
     }}>
-      <div style={{ position: 'fixed', inset: 0, zIndex: 0, opacity: 0.35 }}>
-        <ShaderAnimation />
-      </div>
-
       <div style={{
         position: 'relative', zIndex: 10,
         width: '100%', maxWidth: 420,
-        background: 'rgba(10,10,10,0.88)',
-        backdropFilter: 'blur(40px)',
+        background: '#111110',
         border: '1px solid rgba(255,255,255,0.08)',
         borderRadius: 24, overflow: 'hidden',
       }}>

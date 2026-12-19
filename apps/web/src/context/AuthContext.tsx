@@ -7,7 +7,7 @@ import { doc, getDoc, setDoc } from 'firebase/firestore'
 import { TEAM_ROLES } from '@primekeys/shared'
 
 // ─── Dev bypass ───────────────────────────────────────────────────────────────
-const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
+const DEV_BYPASS = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 
 const MOCK_USER = {
   uid: 'dev-user-000',
@@ -110,7 +110,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await firebaseSignOut(auth)
   }
 
-  const isTeam = role !== 'client' && role !== null
+  // Team status comes from the email allowlist only — never from a
+  // client-writable Firestore role field.
+  const isTeam = !!user?.email && user.email in TEAM_ROLES
 
   return (
     <AuthContext.Provider value={{ user, userData, role, loading, isTeam, signOut }}>

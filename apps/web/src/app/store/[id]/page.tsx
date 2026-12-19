@@ -150,7 +150,7 @@ export default function ProductPage() {
         {/* Market price comparison */}
         {marketPerMonth && (
           <div style={{ marginBottom: 16, padding: '10px 14px', borderRadius: 12, background: 'rgba(74,222,128,0.05)', border: '1px solid rgba(74,222,128,0.15)' }}>
-            <p style={{ fontSize: 10, fontWeight: 700, color: '#4ade80', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>🔥 You save {savingsPct}% vs official</p>
+            <p style={{ fontSize: 10, fontWeight: 700, color: '#4ade80', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>You save {savingsPct}% vs official price</p>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <p style={{ fontSize: 10, color: '#555', marginBottom: 2 }}>{product.name} charges officially</p>
@@ -179,7 +179,7 @@ export default function ProductPage() {
           </div>
           {saveLabel && <p style={{ fontSize: 12, color: '#4ade80', marginTop: 4, fontWeight: 600 }}>{saveLabel}</p>}
           {(product.discount || 0) > 0 && (
-            <p style={{ fontSize: 12, color: '#60a5fa', marginTop: 2 }}>{product.discount}% discount applied 🎉</p>
+            <p style={{ fontSize: 12, color: '#60a5fa', marginTop: 2 }}>{product.discount}% discount applied</p>
           )}
         </div>
 
@@ -231,7 +231,7 @@ export default function ProductPage() {
         {/* Total */}
         <div style={{ padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 13, color: '#6e6e73' }}>Total</span>
+            <span style={{ fontSize: 13, color: '#a8a8ae' }}>Total</span>
             <div style={{ textAlign: 'right' }}>
               <p style={{ fontSize: 18, fontWeight: 800, color: marketPerMonth ? '#4ade80' : '#f5f5f7' }}>{formatPrice(total, currencyCode)}</p>
               {originalTotal && <p style={{ fontSize: 11, color: '#555', textDecoration: 'line-through' }}>{formatPrice(originalTotal, currencyCode)}</p>}
@@ -243,7 +243,7 @@ export default function ProductPage() {
             </div>
           </div>
           <p style={{ fontSize: 10, color: '#444', marginTop: 6 }}>
-            Pay via PayPal · Delivered on WhatsApp within 5 min
+            Delivered on WhatsApp, usually within 5 minutes
           </p>
         </div>
 
@@ -344,7 +344,7 @@ export default function ProductPage() {
                     <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 5, background: 'rgba(248,113,113,0.12)', color: '#f87171', fontWeight: 700, letterSpacing: '0.08em' }}>OUT OF STOCK</span>
                   )}
                 </div>
-                <p style={{ fontSize: 14, color: '#6e6e73', lineHeight: 1.6 }}>{product.description}</p>
+                <p style={{ fontSize: 14, color: '#a8a8ae', lineHeight: 1.6 }}>{product.description}</p>
               </div>
             </div>
 
@@ -374,9 +374,9 @@ export default function ProductPage() {
             {/* Trust badges */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
               {[
-                { icon: <Zap size={16} />, label: 'Instant Delivery', sub: 'Within 5 minutes' },
-                { icon: <Shield size={16} />, label: '100% Guaranteed', sub: 'Or full refund' },
-                { icon: <Clock size={16} />, label: '24/7 Support', sub: 'Via WhatsApp' },
+                { icon: <Zap size={16} />, label: 'WhatsApp Delivery', sub: 'Usually within 5 minutes' },
+                { icon: <Shield size={16} />, label: 'Replacement Cover', sub: 'Or pro-rated refund' },
+                { icon: <Clock size={16} />, label: 'Support 10 AM–10 PM IST', sub: 'Every day on WhatsApp' },
               ].map(b => (
                 <div key={b.label} style={{ padding: '14px 16px', borderRadius: 14, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
                   <div style={{ color: '#D4AF37', marginBottom: 6, display: 'flex', justifyContent: 'center' }}>{b.icon}</div>

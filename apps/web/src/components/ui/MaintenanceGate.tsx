@@ -23,7 +23,11 @@ export function MaintenanceGate({ children }: { children: React.ReactNode }) {
     return () => clearInterval(id)
   }, [])
 
-  if (!checked) return null
+  // Render the page immediately. Returning null until Firestore responds
+  // blanked the server-rendered HTML (no H1, links or product content for
+  // crawlers) and hurt Core Web Vitals. If maintenance is active, the
+  // overlay below replaces the page as soon as the check completes.
+  if (!checked) return <>{children}</>
   if (!active || bypass) return <>{children}</>
 
   const waLink = `https://wa.me/918111956481?text=${encodeURIComponent('Hi! I\'d like to be notified when PRIMEKEYS is back online. Please let me know!')}`

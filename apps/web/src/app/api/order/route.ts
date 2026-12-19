@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createOrder, getOrder } from '@/lib/backend/firestore'
+import { rateLimit } from '@/lib/backend/rateLimit'
+import { createOrder, getOrder, validateReferralCode } from '@/lib/backend/firestore'
+import { calcServerPrice } from '@/lib/backend/pricing'
 import { sendOrderConfirmation, sendNewOrderAlert } from '@/lib/backend/resend'
 import { getWhatsAppAlertLink } from '@/lib/backend/whatsapp'
 import { orderSchema } from '@/lib/backend/validate'
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, 'order', 15, 60000)
+  if (limited) return limited
   let orderId: string | null = null
   let stage = 'parse'
 
@@ -23,11 +27,43 @@ export async function POST(req: NextRequest) {
 
     const { name, email, phone, product, duration, total, currency, referralCode } = body
 
+    // ── Price sanity check ─────────────────────────────────
+    // The catalogue can carry admin discounts/custom prices the server
+    // price table does not know about, so do not hard-reject here.
+    // Flag totals far below the expected price for manual review
+    // before credentials are sent. PayPal orders are hard-verified
+    // in /api/paypal-confirm.
+    const PRODUCT_IDS: Record<string, string> = {
+      netflix: 'netflix', spotify: 'spotify', youtube: 'youtube',
+      'youtube premium': 'youtube', chatgpt: 'chatgpt',
+      'chatgpt plus': 'chatgpt', disney: 'disney',
+      'disney+ hotstar': 'disney', canva: 'canva', 'canva pro': 'canva',
+      amazon: 'amazon', 'amazon prime': 'amazon', linkedin: 'linkedin',
+      'linkedin premium': 'linkedin', appletv: 'appletv', 'apple tv+': 'appletv',
+    }
+    const productId = PRODUCT_IDS[String(product).trim().toLowerCase()]
+    let priceReviewRequired = false
+    let expectedTotal: number | null = null
+    if (productId) {
+      expectedTotal = calcServerPrice(productId, duration, currency).expectedTotal
+      if (referralCode) {
+        const referral = await validateReferralCode(String(referralCode))
+        if (referral.valid) expectedTotal = expectedTotal * (1 - referral.discount / 100)
+      }
+      priceReviewRequired = Number(total) < expectedTotal * 0.5
+      if (priceReviewRequired) {
+        console.warn('[order] total far below expected price, flagged for review', {
+          product, duration, currency, submitted: total, expectedTotal,
+        })
+      }
+    }
+
     // ── 1. Save to Firestore ────────────────────────────────
     stage = 'firestore'
     orderId = await createOrder({
       name, email, phone, product, duration, total, currency,
       referralCode: referralCode || '',
+      ...(priceReviewRequired ? { priceReviewRequired, expectedTotal } : {}),
     })
 
     // ── 2. Notifications (non-fatal, fire-and-forget) ────────
@@ -58,11 +94,9 @@ export async function POST(req: NextRequest) {
     }
 
     // Surface a readable reason (not the raw stack) to help diagnose
-    const reason = stage === 'firestore'
-      ? `Database error: ${errMsg}`
-      : stage === 'parse'
-        ? 'Could not read request body'
-        : errMsg
+    const reason = stage === 'parse'
+      ? 'Could not read request body'
+      : 'Could not create order. Please try again or contact support on WhatsApp.'
 
     return NextResponse.json({ message: reason }, { status: 500 })
   }
@@ -74,10 +108,17 @@ export async function GET(req: NextRequest) {
   try {
     const token = authHeader.split(' ')[1]
     const { adminAuth } = await import('@/lib/backend/firestore')
-    await adminAuth.verifyIdToken(token)
+    const decoded = await adminAuth.verifyIdToken(token)
     const { searchParams } = new URL(req.url)
     const order = await getOrder(searchParams.get('id') || '')
     if (!order) return NextResponse.json({ message: 'Order not found' }, { status: 404 })
+    // Only the customer who placed the order (same email) or team members
+    // may read it — previously any signed-in user could read any order.
+    const { isTeamEmail } = await import('@/lib/backend/auth')
+    const allowed = isTeamEmail(decoded.email)
+      || (decoded.email && order.email
+        && decoded.email.toLowerCase() === String(order.email).toLowerCase())
+    if (!allowed) return NextResponse.json({ message: 'Order not found' }, { status: 404 })
     return NextResponse.json(order)
   } catch {
     return NextResponse.json({ message: 'Invalid token' }, { status: 401 })
