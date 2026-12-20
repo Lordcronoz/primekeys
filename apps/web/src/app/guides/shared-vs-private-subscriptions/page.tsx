@@ -1,19 +1,11 @@
 import Link from 'next/link'
 import { GuideShell, guideMetadata } from '@/components/GuideShell'
 
-export const metadata = guideMetadata(
-  'shared-vs-private-subscriptions',
-  'Shared vs Private Subscriptions: What You Are Actually Buying',
-  'Why discounted Netflix, Spotify and ChatGPT Plus plans cost less: shared profile vs private account explained, what each can do, and questions to ask before paying.',
-)
+export const metadata = guideMetadata('shared-vs-private-subscriptions')
 
 export default function Page() {
   return (
-    <GuideShell
-      slug="shared-vs-private-subscriptions"
-      title="Shared vs private subscriptions: what you are actually buying"
-      intro="Almost every discounted subscription is cheaper for one of two reasons: you are sharing an account with other people, or the plan comes from a cheaper region or bundle. Neither is automatically bad, but you should know which one you are paying for."
-    >
+    <GuideShell slug="shared-vs-private-subscriptions">
       <h2>Shared profile access</h2>
       <p>
         With a shared plan, the seller holds a premium account and gives you one

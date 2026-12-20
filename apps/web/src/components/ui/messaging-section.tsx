@@ -32,7 +32,7 @@ const DEFAULT_TEMPLATES: Template[] = [
     id: 'birthday',
     trigger: 'Birthday',
     color: 'var(--pk-red)',
-    body: `Hey {{name}}! The whole PRIMEKEYS team wishes you a very Happy Birthday! We hope your day is as amazing as you are. As a little gift from us, use code *{{ref_code}}* for 10% off your next renewal.\n\n,  Team PRIMEKEYS`,
+    body: `Hey {{name}}! The whole PRIMEKEYS team wishes you a very Happy Birthday! We hope your day is as amazing as you are. As a little gift from us, use code *{{ref_code}}* for 10% off an order at checkout.\n\n,  Team PRIMEKEYS`,
   },
   {
     id: 'renewal_7d',
@@ -50,7 +50,7 @@ const DEFAULT_TEMPLATES: Template[] = [
     id: 'welcome',
     trigger: 'Welcome Message',
     color: 'var(--pk-green)',
-    body: `Welcome to PRIMEKEYS {{name}}!\n\nYour *{{service}}* subscription is now active and ready to use.\n\nYour referral code is *{{ref_code}}*, share it with friends and get 10% off every renewal they make. No limits!\n\nNeed help? Just message us here anytime.\n\n,  Team PRIMEKEYS`,
+    body: `Welcome to PRIMEKEYS {{name}}!\n\nYour *{{service}}* subscription is now active and ready to use.\n\nYour referral code is *{{ref_code}}*. Share it with friends and they get 10% off their order at checkout.\n\nNeed help? Just message us here anytime.\n\n,  Team PRIMEKEYS`,
   },
   {
     id: 'festival',
@@ -81,7 +81,7 @@ const QUICK_TEMPLATES = [
   { label: 'Credentials Delivered', body: `Hi! Your {{service}} credentials have been delivered to this chat. Enjoy!, PRIMEKEYS` },
   { label: 'Payment Received',      body: `Hi! We've received your payment for {{service}}. Your subscription is now active., PRIMEKEYS` },
   { label: 'Custom Order Ready',    body: `Hi! Your custom order is ready. Please check your email or reply here for details., PRIMEKEYS` },
-  { label: 'Referral Credited',     body: `Hi! A referral discount has been applied to your account. Your next renewal gets 10% off!, PRIMEKEYS` },
+  { label: 'Referral Code',         body: `Hi! Share your referral code with friends and they get 10% off their order at checkout on primekeys.app., PRIMEKEYS` },
 ]
 
 export function MessagingSection() {

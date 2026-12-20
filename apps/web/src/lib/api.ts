@@ -15,7 +15,7 @@ export async function createOrder(payload: {
   return request('/api/order', { method: 'POST', body: JSON.stringify(payload) })
 }
 
-export async function verifyUPI(payload: { orderId: string; utrNumber: string }) {
+export async function verifyUPI(payload: { orderId: string; email: string; utrNumber: string }) {
   return request('/api/verify-upi', { method: 'POST', body: JSON.stringify(payload) })
 }
 

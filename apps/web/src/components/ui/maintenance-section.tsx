@@ -6,7 +6,7 @@ import { db } from '@/lib/firebase'
 import { collection, addDoc, onSnapshot, serverTimestamp, query, orderBy, doc, setDoc, getDoc } from 'firebase/firestore'
 import { TEAM_ROLES } from '@primekeys/shared'
 
-const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
+const DEV_BYPASS = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 
 // ── Phone numbers ─────────────────────────────────────────
 // Each person can have multiple numbers, all will appear in the notify list

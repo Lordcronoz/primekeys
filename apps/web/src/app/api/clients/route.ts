@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getClients } from '@/lib/backend/firestore'
 import { requireAuth, requireTeam } from '@/lib/backend/auth'
+import { rateLimit } from '@/lib/backend/rateLimit'
 
 export async function GET(req: NextRequest) {
   const authResult = await requireAuth(req)
   if (authResult.error) return authResult.error
   const teamError = requireTeam(authResult.ctx)
   if (teamError) return teamError
+  const limited = rateLimit(req, 'clients', 60, 60000, authResult.ctx.uid)
+  if (limited) return limited
 
   try {
     const clients = await getClients()

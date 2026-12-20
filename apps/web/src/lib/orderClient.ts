@@ -43,6 +43,6 @@ export async function notifyOrderAsync(orderId: string, payload: OrderPayload) {
   fetch('/api/order-notify', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ orderId, ...payload }),
+    body: JSON.stringify({ orderId, email: payload.email }),
   }).catch(err => console.warn('Order notify failed (non-critical):', err))
 }

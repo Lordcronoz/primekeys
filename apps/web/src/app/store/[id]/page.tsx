@@ -7,7 +7,7 @@ import { useCatalogue } from '@/hooks/useCatalogue'
 import { useCurrency } from '@/context/CurrencyContext'
 import { useCart } from '@/context/CartContext'
 import Link from 'next/link'
-import { ArrowLeft, Check, MessageCircle, Shield, Zap, Clock, ShoppingBag } from 'lucide-react'
+import { ArrowLeft, Check, MessageCircle, Shield, Zap, Clock, ShoppingBag, Share2 } from 'lucide-react'
 
 import { BRAND_LOGOS } from '@/lib/brandLogos'
 
@@ -27,7 +27,7 @@ function calcPrice(baseINR: number, months: number, currencyCode: string) {
   const perMonthINR = Math.round(totalINR / months)
   const total = currencyCode === 'INR' ? totalINR : parseFloat((totalINR * curr.rate).toFixed(2))
   const perMonth = currencyCode === 'INR' ? perMonthINR : parseFloat((perMonthINR * curr.rate).toFixed(2))
-  return { total, perMonth, symbol: curr.symbol, saveLabel: dur.saveLabel }
+  return { total, perMonth, symbol: curr.symbol, saveLabel: dur.saveLabel ? `${dur.saveLabel} vs 1 month` : '' }
 }
 
 // ── Main page ─────────────────────────────────────────────
@@ -39,6 +39,7 @@ export default function ProductPage() {
   const [selectedMonths, setSelectedMonths] = useState(1)
   const [ordering, setOrdering] = useState(false)
   const [cartAdded, setCartAdded] = useState(false)
+  const [shareState, setShareState] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   const id = typeof params.id === 'string' ? params.id : params.id?.[0]
   const product = allProducts.find(p => p.id === id)
@@ -65,9 +66,18 @@ export default function ProductPage() {
       const dur       = DURATIONS.find(d => d.months === months) || DURATIONS[0]
       const discRate  = 1 - (p.discount || 0) / 100
       const monthly   = parseFloat((customMonthlyForCurrency * discRate).toFixed(2))
-      const total     = parseFloat((monthly * months * (dur.mult / months)).toFixed(2))
-      const perMonth  = parseFloat(monthly.toFixed(2))
-      return { total, perMonth, symbol: (CURRENCIES[currencyCode] || CURRENCIES.INR).symbol, saveLabel: dur.saveLabel }
+      const total     = parseFloat((monthly * dur.mult).toFixed(2))
+      // Per-month is the duration total spread over its months, not the
+      // 1-month price repeated. Longer plans cost less per month.
+      const perMonth  = parseFloat((total / months).toFixed(2))
+      const savePct   = months > 1 && monthly > 0
+        ? Math.round((1 - perMonth / monthly) * 100)
+        : 0
+      return {
+        total, perMonth,
+        symbol: (CURRENCIES[currencyCode] || CURRENCIES.INR).symbol,
+        saveLabel: savePct > 0 ? `Save ${savePct}% vs 1 month` : '',
+      }
     }
     return calcPrice(p.effectiveINR, months, currencyCode)
   }
@@ -98,6 +108,30 @@ export default function ProductPage() {
     addToCart(product as any, selectedMonths)
     setCartAdded(true)
     setTimeout(() => setCartAdded(false), 2000)
+  }
+  const handleShare = async () => {
+    const url = `https://www.primekeys.app/store/${product.id}`
+    const shareData = {
+      title: `${product.name} at PrimeKeys`,
+      text: `${product.name} subscription from PrimeKeys, delivered on WhatsApp.`,
+      url,
+    }
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData)
+        return
+      } catch (err) {
+        // User dismissed the share sheet; do not fall through to copy.
+        if ((err as Error)?.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setShareState('copied')
+    } catch {
+      setShareState('failed')
+    }
+    setTimeout(() => setShareState('idle'), 2500)
   }
   const handleUPIOrder = () => {
     setOrdering(true)
@@ -162,7 +196,7 @@ export default function ProductPage() {
         <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-ink-3)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 12 }}>Select duration</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 20 }}>
           {DURATIONS.map(dur => {
-            const { total: t, perMonth: pm } = calcEffectivePrice(dur.months)
+            const { total: t, perMonth: pm, saveLabel: durSaveLabel } = calcEffectivePrice(dur.months)
             const sel          = selectedMonths === dur.months
             const durStockOut  = (product.stockOutDurations || []).includes(dur.label)
             return (
@@ -186,8 +220,8 @@ export default function ProductPage() {
                   <span style={{ fontSize: 15, fontWeight: sel ? 700 : 500, color: durStockOut ? 'var(--pk-ink-3)' : 'var(--pk-ink)' }}>{dur.label}</span>
                   {durStockOut
                     ? <span style={{ fontSize: 12, color: 'var(--pk-red)', fontWeight: 700 }}>Out of stock</span>
-                    : dur.saveLabel
-                      ? <span style={{ fontSize: 12.5, color: 'var(--pk-green)', fontWeight: 600 }}>{dur.saveLabel}</span>
+                    : durSaveLabel
+                      ? <span style={{ fontSize: 12.5, color: 'var(--pk-green)', fontWeight: 600 }}>{durSaveLabel}</span>
                       : null
                   }
                 </div>
@@ -308,6 +342,20 @@ export default function ProductPage() {
                   <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--pk-red)', marginBottom: 10 }}>Out of stock</p>
                 )}
                 <p style={{ fontSize: 16.5, color: 'var(--pk-ink-2)', lineHeight: 1.65, maxWidth: 560 }}>{product.description}</p>
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 7, minHeight: 44,
+                    marginTop: 6, padding: 0, background: 'none', border: 'none',
+                    color: shareState === 'copied' ? 'var(--pk-green)' : 'var(--pk-gold-dark)',
+                    fontSize: 14, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
+                    textDecoration: 'underline', textUnderlineOffset: 3,
+                  }}
+                >
+                  {shareState === 'copied' ? <Check size={15} aria-hidden /> : <Share2 size={15} aria-hidden />}
+                  <span aria-live="polite">{shareState === 'copied' ? 'Link copied' : shareState === 'failed' ? 'Copy failed, try again' : 'Share this plan'}</span>
+                </button>
               </div>
             </div>
 

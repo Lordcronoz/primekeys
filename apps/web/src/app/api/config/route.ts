@@ -2,12 +2,16 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getConfig, updateConfig } from '@/lib/backend/firestore'
 import { requireAuth, requireTeam, requireFounder } from '@/lib/backend/auth'
 import Joi from 'joi'
+import { rateLimit } from '@/lib/backend/rateLimit'
+import { readJsonBody } from '@/lib/backend/requestBody'
 
 export async function GET(req: NextRequest) {
   const authResult = await requireAuth(req)
   if (authResult.error) return authResult.error
   const teamError = requireTeam(authResult.ctx)
   if (teamError) return teamError
+  const limited = rateLimit(req, 'config-get', 60, 60000, authResult.ctx.uid)
+  if (limited) return limited
 
   try {
     const config = await getConfig()
@@ -32,9 +36,13 @@ export async function PUT(req: NextRequest) {
   if (authResult.error) return authResult.error
   const founderError = requireFounder(authResult.ctx)
   if (founderError) return founderError
+  const limited = rateLimit(req, 'config-put', 30, 60000, authResult.ctx.uid)
+  if (limited) return limited
 
   try {
-    const body = await req.json()
+    const parsed = await readJsonBody(req)
+    if (parsed.error) return parsed.error
+    const body = parsed.body
     const schema = Joi.object({
       upiId:          Joi.string().allow('').optional(),
       whatsappNumber: Joi.string().allow('').optional(),

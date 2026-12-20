@@ -45,6 +45,10 @@ export interface Order {
   createdAt?:    any
   updatedAt?:    any
   activatedAt?:  string
+  utrSubmittedAt?: any
+  notifiedAt?:     any
+  cartNotifiedAt?: any
+  upiAttempts?:    number
 }
 
 export async function createOrder(data: Record<string, any>) {
@@ -66,6 +70,26 @@ export async function getOrder(orderId: string): Promise<Order | null> {
   const doc = await db.collection('orders').doc(orderId).get()
   if (!doc.exists) return null
   return { id: doc.id, ...doc.data() } as Order
+}
+
+/**
+ * Atomically claim a one-time notification stamp on an order. Returns
+ * true only for the caller that set it, so parallel or repeated calls
+ * cannot send the same email twice. Field is 'notifiedAt' for the
+ * single-order confirmation and 'cartNotifiedAt' for the combined cart
+ * email, which are separate sends in the checkout flow.
+ */
+export async function claimOrderNotification(
+  orderId: string,
+  field: 'notifiedAt' | 'cartNotifiedAt',
+): Promise<boolean> {
+  const ref = db.collection('orders').doc(orderId)
+  return db.runTransaction(async tx => {
+    const snap = await tx.get(ref)
+    if (!snap.exists || snap.data()?.[field]) return false
+    tx.update(ref, { [field]: admin.firestore.FieldValue.serverTimestamp() })
+    return true
+  })
 }
 
 export async function updateOrder(orderId: string, data: Record<string, any>) {
@@ -192,10 +216,21 @@ export async function getProductCount(): Promise<number> {
 }
 
 export async function validateReferralCode(code: string): Promise<{ valid: boolean; discount: number; referrerEmail?: string }> {
-  const snap = await db.collection('clients').where('referralCode', '==', code.toUpperCase()).limit(1).get()
-  if (snap.empty) return { valid: false, discount: 0 }
-  const referrer = snap.docs[0].data()
-  return { valid: true, discount: 10, referrerEmail: referrer.email }
+  const normalized = code.trim().toUpperCase()
+  if (!normalized) return { valid: false, discount: 0 }
+  // Codes live on the client record (referralCode) or the user profile
+  // (refCode, what the portal shows). Accept either so a code the
+  // portal displays always works at checkout. The discount is 10% off
+  // the referred order; there is no automatic referrer reward.
+  const byClient = await db.collection('clients').where('referralCode', '==', normalized).limit(1).get()
+  if (!byClient.empty) {
+    return { valid: true, discount: 10, referrerEmail: byClient.docs[0].data().email }
+  }
+  const byUser = await db.collection('users').where('refCode', '==', normalized).limit(1).get()
+  if (!byUser.empty) {
+    return { valid: true, discount: 10, referrerEmail: byUser.docs[0].data().email }
+  }
+  return { valid: false, discount: 0 }
 }
 
 export async function applyReferralReward(clientId: string) {

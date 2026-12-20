@@ -24,7 +24,7 @@ import { PerformanceSection } from './performance-section'
 import { MessagingSection } from './messaging-section'
 import { MaintenanceSection } from './maintenance-section'
 
-const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
+const DEV_BYPASS = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 
 // ── Section types ────────────────────────────────────────
 type Section = 'overview' | 'clients' | 'orders' | 'tasks' | 'calendar' | 'profit' | 'performance' | 'messaging' | 'maintenance' | 'settings' | 'catalogue'

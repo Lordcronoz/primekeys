@@ -1067,7 +1067,7 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   border: 1px dashed #c9c0ab; border-radius: 16px;
 }
 .pk2-breadcrumbs { font-size: 13px; color: var(--pk-ink-3); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.pk2-breadcrumbs a { color: var(--pk-ink-2); text-decoration: none; font-weight: 600; }
+.pk2-breadcrumbs a { color: var(--pk-ink-2); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 .pk2-breadcrumbs a:hover { text-decoration: underline; }
 
 /* Article / guide / product info */

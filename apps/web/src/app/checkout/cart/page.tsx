@@ -16,27 +16,19 @@ import { PhoneInput } from '@/components/ui/PhoneInput'
 
 const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || ''
 
-/** Fire-and-forget: send combined customer + admin email after all cart orders are placed */
+/** Fire-and-forget: send combined customer + admin email after all cart orders are placed.
+ *  Only order IDs and the checkout email are sent; the server loads the
+ *  orders and builds the email from stored data. */
 function notifyCartAsync({
-  name, email, phone, currency, paymentMethod, orders: placedOrders, cartItems,
+  email, orders: placedOrders,
 }: {
-  name: string; email: string; phone: string; currency: string; paymentMethod: string
+  email: string
   orders: { id: string; product: string }[]
-  cartItems: { product: { id: string; name: string; effectiveINR: number; customPrices?: Record<string, number> }; months: number }[]
 }) {
-  const items = placedOrders.map(o => {
-    const ci = cartItems.find(c => c.product.name === o.product)
-    return {
-      orderId:  o.id,
-      product:  o.product,
-      duration: ci?.months || 1,
-      total:    ci ? itemTotal(ci.product.effectiveINR, ci.product.customPrices, ci.months, currency) : 0,
-    }
-  })
   fetch('/api/cart-notify', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, email, phone, currency, paymentMethod, items }),
+    body: JSON.stringify({ email, orderIds: placedOrders.map(o => o.id) }),
   }).catch(err => console.warn('[cart-notify] non-critical fail:', err))
 }
 
@@ -308,11 +300,7 @@ function CartCheckoutContent() {
     }
     setError('')
     // Send thank-you email to customer + admin alert
-    notifyCartAsync({
-      name: formData.name, email: formData.email, phone: formData.phone,
-      currency: currencyCode, paymentMethod: currencyCode === 'INR' ? 'upi' : 'wise',
-      orders, cartItems,
-    })
+    notifyCartAsync({ email: formData.email, orders })
     clearCart()
     setStep(3)
   }
@@ -546,11 +534,7 @@ function CartCheckoutContent() {
                                 return
                               }
                               // Send thank-you email to customer + admin alert
-                              notifyCartAsync({
-                                name: formData.name, email: formData.email, phone: formData.phone,
-                                currency: currencyCode, paymentMethod: 'paypal',
-                                orders, cartItems,
-                              })
+                              notifyCartAsync({ email: formData.email, orders })
                               clearCart()
                               setStep(3)
                             }}

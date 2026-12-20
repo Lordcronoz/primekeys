@@ -26,7 +26,7 @@ export async function requireAuth(req: NextRequest): Promise<{ ctx: AuthContext;
   }
   const token = header.split(' ')[1]
   try {
-    const decoded = await adminAuth.verifyIdToken(token)
+    const decoded = await adminAuth.verifyIdToken(token, true)
     return {
       ctx: {
         uid:   decoded.uid,

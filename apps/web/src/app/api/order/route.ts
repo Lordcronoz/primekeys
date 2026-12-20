@@ -5,6 +5,8 @@ import { calcServerPrice } from '@/lib/backend/pricing'
 import { sendOrderConfirmation, sendNewOrderAlert } from '@/lib/backend/resend'
 import { getWhatsAppAlertLink } from '@/lib/backend/whatsapp'
 import { orderSchema } from '@/lib/backend/validate'
+import { requireAuth, requireTeam } from '@/lib/backend/auth'
+import { readJsonBody } from '@/lib/backend/requestBody'
 
 export async function POST(req: NextRequest) {
   const limited = rateLimit(req, 'order', 15, 60000)
@@ -14,10 +16,12 @@ export async function POST(req: NextRequest) {
 
   try {
     stage = 'parse'
-    const body = await req.json()
+    const parsed = await readJsonBody(req)
+    if (parsed.error) return parsed.error
+    const body = parsed.body
 
     stage = 'validate'
-    const { error } = orderSchema.validate(body, { abortEarly: false })
+    const { error, value } = orderSchema.validate(body, { abortEarly: false })
     if (error) {
       return NextResponse.json(
         { message: 'Validation failed', errors: error.details.map(d => d.message) },
@@ -25,7 +29,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const { name, email, phone, product, duration, total, currency, referralCode } = body
+    const { name, email, phone, product, duration, total, currency, referralCode } = value
 
     // ── Price sanity check ─────────────────────────────────
     // The catalogue can carry admin discounts/custom prices the server
@@ -103,24 +107,26 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const authHeader = req.headers.get('authorization')
-  if (!authHeader?.startsWith('Bearer ')) return NextResponse.json({ message: 'Unauthorized' }, { status: 401 })
+  const limited = rateLimit(req, 'order-get', 60, 60000)
+  if (limited) return limited
+  // requireAuth verifies the token (including revocation) and only
+  // grants a team role when the email is verified.
+  const authResult = await requireAuth(req)
+  if (authResult.error) return authResult.error
   try {
-    const token = authHeader.split(' ')[1]
-    const { adminAuth } = await import('@/lib/backend/firestore')
-    const decoded = await adminAuth.verifyIdToken(token)
     const { searchParams } = new URL(req.url)
     const order = await getOrder(searchParams.get('id') || '')
     if (!order) return NextResponse.json({ message: 'Order not found' }, { status: 404 })
-    // Only the customer who placed the order (same email) or team members
-    // may read it, previously any signed-in user could read any order.
-    const { isTeamEmail } = await import('@/lib/backend/auth')
-    const allowed = isTeamEmail(decoded.email)
-      || (decoded.email && order.email
-        && decoded.email.toLowerCase() === String(order.email).toLowerCase())
+    // Only the customer who placed the order (same email) or verified
+    // team members may read it.
+    const isTeam = requireTeam(authResult.ctx) === null
+    const allowed = isTeam
+      || (!!authResult.ctx.email && !!order.email
+        && authResult.ctx.email.toLowerCase() === String(order.email).toLowerCase())
     if (!allowed) return NextResponse.json({ message: 'Order not found' }, { status: 404 })
     return NextResponse.json(order)
-  } catch {
-    return NextResponse.json({ message: 'Invalid token' }, { status: 401 })
+  } catch (err) {
+    console.error('[order] GET failed:', err)
+    return NextResponse.json({ message: 'Could not fetch order' }, { status: 500 })
   }
 }

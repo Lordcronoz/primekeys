@@ -16,15 +16,7 @@ import { doc, setDoc } from 'firebase/firestore'
 import { auth, db } from '@/lib/firebase'
 import { notifySignIn } from '@/lib/signInAlert'
 import { useAuth } from '@/context/AuthContext'
-
-/** Only same-site paths are honoured, so ?next= can never bounce a
- *  freshly signed-in user to an external site (open redirect). */
-function safeNext(raw: string | null): string {
-  if (!raw) return '/portal'
-  if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\')) return '/portal'
-  if (raw === '/auth' || raw.startsWith('/auth?') || raw.startsWith('/auth/')) return '/portal'
-  return raw
-}
+import { safeNext } from '@/lib/safeNext'
 
 function friendlyError(code: string | undefined): string {
   const map: Record<string, string> = {
@@ -32,7 +24,7 @@ function friendlyError(code: string | undefined): string {
     'auth/wrong-password': 'Incorrect password. Please try again or reset it below.',
     'auth/invalid-credential': 'Invalid email or password. Please check both and try again.',
     'auth/email-already-in-use': 'An account with this email already exists. Try signing in instead.',
-    'auth/weak-password': 'Password must be at least 6 characters.',
+    'auth/weak-password': 'Password must be at least 8 characters.',
     'auth/invalid-email': 'Please enter a valid email address.',
     'auth/missing-email': 'Please enter your email address.',
     'auth/missing-password': 'Please enter your password.',
@@ -112,7 +104,7 @@ function AuthForm() {
     if (mode === 'signup' && !name.trim()) return 'Please enter your full name.'
     if (!EMAIL_RE.test(email.trim())) return 'Please enter a valid email address.'
     if (!password) return 'Please enter your password.'
-    if (mode === 'signup' && password.length < 6) return 'Password must be at least 6 characters.'
+    if (mode === 'signup' && password.length < 8) return 'Password must be at least 8 characters.'
     return null
   }
 

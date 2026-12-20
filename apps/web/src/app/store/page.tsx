@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { StoreBrowser } from '@/components/StoreBrowser'
 import { CATEGORY_CONTENT } from '@/lib/categoryContent'
+import { jsonLd } from '@/lib/jsonLd'
 
 const BASE_URL = 'https://www.primekeys.app'
 const storeSchema = {
@@ -35,7 +36,7 @@ export default async function StorePage({
 
   return (
     <div className="pk2">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(storeSchema) }} />
       <div className="pk2-wrap pk2-store-head">
         <nav className="pk2-breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden>/</span> <span aria-current="page">Store</span>

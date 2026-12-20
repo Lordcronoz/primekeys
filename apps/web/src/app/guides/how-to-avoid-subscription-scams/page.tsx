@@ -1,19 +1,11 @@
 import Link from 'next/link'
 import { GuideShell, guideMetadata } from '@/components/GuideShell'
 
-export const metadata = guideMetadata(
-  'how-to-avoid-subscription-scams',
-  'How to Avoid Subscription Scams',
-  'Red flags when buying cheap Netflix, Spotify or ChatGPT Plus subscriptions: no prices shown, pressure to pay for a year, no refund policy, and how to test a seller safely.',
-)
+export const metadata = guideMetadata('how-to-avoid-subscription-scams')
 
 export default function Page() {
   return (
-    <GuideShell
-      slug="how-to-avoid-subscription-scams"
-      title="How to avoid subscription scams"
-      intro="Cheap subscription sellers range from real small businesses to accounts that vanish after your UPI payment. The difference is usually visible before you pay, if you know what to look for."
-    >
+    <GuideShell slug="how-to-avoid-subscription-scams">
       <h2>Red flags</h2>
       <ul>
         <li><strong>No prices anywhere.</strong> &ldquo;DM for price&rdquo; lets a scammer quote whatever they think you will pay, and leaves you no proof of what was promised.</li>

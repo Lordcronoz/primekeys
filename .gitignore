@@ -59,6 +59,9 @@ README.md
 apps/web/README.md
 SECURITY-ROTATION.md
 SECURITY*.md
+# Exception: the public disclosure policy is tracked. Private notes
+# stay local as SECURITY-PRIVATE.md (covered by SECURITY*.md above).
+!SECURITY.md
 *ROTATION*.md
 
 # ─── Misc dev artifacts ───────────────────────────────────────────────────────

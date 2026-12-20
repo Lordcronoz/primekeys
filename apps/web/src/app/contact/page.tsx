@@ -84,6 +84,7 @@ export default function ContactPage() {
           <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-gold-dark)', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: 8 }}>Quick links</p>
           <div>
             {[
+              { label: 'Track your order', href: '/track' },
               { label: 'Refund Policy', href: '/refunds' },
               { label: 'Privacy Policy', href: '/privacy' },
               { label: 'Terms of Use', href: '/terms' },

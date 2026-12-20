@@ -24,6 +24,8 @@ export function emailShell({
   actionLabel,
   actionUrl,
   footerNote,
+  bodyHtml,
+  footerHtml,
 }: {
   heading: string
   intro: string
@@ -32,6 +34,10 @@ export function emailShell({
   actionLabel?: string
   actionUrl?: string
   footerNote?: string
+  // Trusted internal markup only. Callers must escapeHtml every
+  // user-supplied value interpolated into bodyHtml/footerHtml.
+  bodyHtml?: string
+  footerHtml?: string
 }): string {
   const codeHtml = code
     ? `<p style="margin:26px 0 6px;text-align:center"><span style="display:inline-block;background:#f4f1ea;border:1px solid #e7e1d3;border-radius:14px;padding:16px 30px;font-size:32px;font-weight:800;letter-spacing:0.28em;color:#171512">${escapeHtml(code)}</span></p>`
@@ -55,9 +61,10 @@ export function emailShell({
     <p style="margin:0;font-size:15px;line-height:1.65;color:#4c4740">${escapeHtml(intro)}</p>
     ${codeHtml}
     ${rowsHtml}
+    ${bodyHtml || ''}
     ${actionHtml}
     <p style="margin:26px 0 0;padding-top:18px;border-top:1px solid #e7e1d3;font-size:13px;line-height:1.6;color:#6f6a61">
-      ${footerNote ? `${escapeHtml(footerNote)}<br/>` : ''}
+      ${footerHtml ? `${footerHtml}<br/>` : footerNote ? `${escapeHtml(footerNote)}<br/>` : ''}
       Questions? WhatsApp <a href="${WA}" style="color:#8a6d14;font-weight:600">+91 81119 56481</a>
       (10 AM–10 PM IST, every day) or reply to admin@primekeys.app.
     </p>
@@ -107,11 +114,12 @@ export function paymentSubmittedEmail(data: {
       intro: `Thanks ${data.name.split(' ')[0]}, we have your UTR for ${data.product} and are verifying it against our bank records. Once confirmed, your login details arrive on WhatsApp, usually within 5 minutes.`,
       rows: [
         { label: 'Product', value: data.product },
-        { label: 'Order', value: data.orderId.slice(-8).toUpperCase() },
+        { label: 'Order ID', value: data.orderId },
         { label: 'Status', value: 'Verifying payment' },
       ],
-      actionLabel: 'Message us on WhatsApp',
-      actionUrl: WA,
+      actionLabel: 'Track your order',
+      actionUrl: `https://www.primekeys.app/track?orderId=${encodeURIComponent(data.orderId)}`,
+      footerNote: 'You will need the full order ID from your confirmation email and this email address to view the status.',
     }),
   }
 }
@@ -138,7 +146,7 @@ export function renewalReminderEmail(data: {
       ],
       actionLabel: 'Renew on WhatsApp',
       actionUrl: `${WA}?text=${encodeURIComponent(`Hi! I'd like to renew my ${data.service}.`)}`,
-      footerNote: 'Already renewed? Ignore this email, and thank you.',
+      footerHtml: 'Already renewed? Ignore this email, and thank you.<br/>Do not want expiry emails? <a href="https://www.primekeys.app/portal?tab=preferences" style="color:#8a6d14;font-weight:600">Turn them off in your account</a>.',
     }),
   }
 }

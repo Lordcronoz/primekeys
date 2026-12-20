@@ -12,6 +12,17 @@ export function ShellWrapper({ children }: { children: React.ReactNode }) {
   const bare = NO_SHELL_ROUTES.some(r => pathname.startsWith(r))
   const [isMobile, setIsMobile] = useState(false)
 
+  // Capture a referral code from the landing URL so checkout can
+  // prefill and validate it later, even if the visitor browses first.
+  useEffect(() => {
+    try {
+      const ref = new URLSearchParams(window.location.search).get('ref')
+      if (ref && /^[A-Za-z0-9_-]{3,20}$/.test(ref.trim())) {
+        localStorage.setItem('pk-ref-code', ref.trim().toUpperCase())
+      }
+    } catch {}
+  }, [pathname])
+
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches)

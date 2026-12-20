@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect, useRef, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { PRODUCTS, calcPrice, formatPrice, UPI_ID, WISE_LINK } from '@primekeys/shared'
 import { useCurrency } from '@/context/CurrencyContext'
@@ -132,10 +132,40 @@ function CheckoutContent() {
   const [promoValid, setPromoValid] = useState(false)
   const [promoDiscount, setPromoDiscount] = useState(0)
   const [promoLoading, setPromoLoading] = useState(false)
+  const [promoNote, setPromoNote] = useState('')
+  const autoPromoTried = useRef(false)
   const [order, setOrder] = useState<any>(null)
   const [utr, setUtr] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  // A referral link (?ref=CODE) is captured into localStorage on
+  // landing; prefill it here and validate once, automatically.
+  useEffect(() => {
+    if (autoPromoTried.current) return
+    autoPromoTried.current = true
+    let code = ''
+    try {
+      code = (searchParams.get('ref') || localStorage.getItem('pk-ref-code') || '')
+        .trim().toUpperCase()
+    } catch {}
+    if (!code || !/^[A-Z0-9_-]{3,20}$/.test(code)) return
+    setPromo(code)
+    setPromoLoading(true)
+    validatePromo(code)
+      .then(result => {
+        if (result.valid) {
+          setPromoValid(true)
+          setPromoDiscount(result.discount)
+          setPromoNote('Referral code applied from your invite link.')
+        } else {
+          try { localStorage.removeItem('pk-ref-code') } catch {}
+          setPromoNote('That referral code could not be applied. You can remove it or try another.')
+        }
+      })
+      .catch(() => setPromoNote('We could not check that referral code. Tap Apply to try again.'))
+      .finally(() => setPromoLoading(false))
+  }, [searchParams])
 
   useEffect(() => {
     if (!product) router.push('/store')
@@ -177,7 +207,7 @@ function CheckoutContent() {
       } else {
         setPromoValid(false)
         setPromoDiscount(0)
-        setError('Invalid referral code. Ask a friend who uses PRIMEKEYS for their code!')
+        setError('That referral code is not valid. Check it and try again.')
         setTimeout(() => setError(''), 3000)
       }
     } catch { setError('Could not verify code, try again') }
@@ -189,7 +219,7 @@ function CheckoutContent() {
     if (currencyCode !== 'INR') { setStep(3); return }
     if (!utr || utr.length < 12) { setError('Enter a valid 12-digit UTR number'); return }
     setLoading(true); setError('')
-    try { await verifyUPI({ orderId: order.id, utrNumber: utr }); setStep(3) }
+    try { await verifyUPI({ orderId: order.id, email: order.email, utrNumber: utr }); setStep(3) }
     catch (err: any) { setError(err.message || 'Verification failed.') }
     finally { setLoading(false) }
   }
@@ -300,7 +330,11 @@ function CheckoutContent() {
                     </button>
                   )}
                 </div>
-                {!promoValid && <p style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--pk-ink-2)', margin: '10px 0 0' }}>Ask a friend who uses PrimeKeys for their referral code.</p>}
+                <p style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--pk-ink-2)', margin: '10px 0 0' }}>
+                  {promoNote || (promoValid
+                    ? '10% off this order, applied above.'
+                    : 'A friend\'s referral code gives 10% off this order.')}
+                </p>
               </Section>
 
               <Divider />

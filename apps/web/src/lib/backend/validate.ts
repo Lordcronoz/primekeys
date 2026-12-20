@@ -18,8 +18,21 @@ export const orderSchema = Joi.object({
 })
 
 export const upiSchema = Joi.object({
-  orderId:   Joi.string().required(),
+  orderId:   Joi.string().max(128).required(),
+  // Must match the email on the stored order, so knowing an order ID
+  // alone is not enough to attach a UTR to someone else's order.
+  email:     Joi.string().email().max(254).required(),
   utrNumber: Joi.string().pattern(/^\d{12}$/).required(),
+})
+
+export const leadSchema = Joi.object({
+  name:     Joi.string().min(2).max(100).required(),
+  email:    Joi.string().email().max(254).allow('').optional(),
+  phone:    Joi.string().min(7).max(30).allow('').optional(),
+  whatsapp: Joi.string().min(7).max(30).allow('').optional(),
+  service:  Joi.string().max(100).allow('').optional(),
+  source:   Joi.string().max(50).allow('').optional(),
+  notes:    Joi.string().max(1000).allow('').optional(),
 })
 
 export const clientSchema = Joi.object({

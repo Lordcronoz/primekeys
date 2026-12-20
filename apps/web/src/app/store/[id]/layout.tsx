@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PRODUCTS, DURATIONS } from '@primekeys/shared'
 import { CATEGORY_CONTENT } from '@/lib/categoryContent'
+import { jsonLd } from '@/lib/jsonLd'
 
 const BASE_URL = 'https://www.primekeys.app'
 
@@ -30,6 +31,22 @@ export async function generateMetadata({
       description:
         'Discounted premium subscription from PrimeKeys. Pay by UPI in India or PayPal/Wise worldwide; login delivered on WhatsApp.',
       alternates: { canonical: url },
+      openGraph: {
+        title: 'Subscription Plan | PRIMEKEYS',
+        description:
+          'Discounted premium subscription from PrimeKeys. Pay by UPI in India or PayPal/Wise worldwide; login delivered on WhatsApp.',
+        url,
+        siteName: 'PRIMEKEYS',
+        type: 'website',
+        images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630, alt: 'PrimeKeys subscription plan' }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: 'Subscription Plan | PRIMEKEYS',
+        description:
+          'Discounted premium subscription from PrimeKeys. Pay by UPI in India or PayPal/Wise worldwide; login delivered on WhatsApp.',
+        images: [`${url}/opengraph-image`],
+      },
     }
   }
 
@@ -46,13 +63,13 @@ export async function generateMetadata({
       url,
       siteName: 'PRIMEKEYS',
       type: 'website',
-      images: [{ url: `${BASE_URL}/opengraph-image`, width: 1200, height: 630, alt: `${product.name} subscription at PRIMEKEYS` }],
+      images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630, alt: `${product.name} subscription at PRIMEKEYS` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} | PRIMEKEYS`,
       description,
-      images: [`${BASE_URL}/opengraph-image`],
+      images: [`${url}/opengraph-image`],
     },
   }
 }
@@ -115,7 +132,7 @@ export default async function ProductLayout({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       {children}
 
       {/* Crawlable, plain-language buying information. The interactive buy
@@ -152,7 +169,7 @@ export default async function ProductLayout({
                       <td>{d.label}</td>
                       <td>₹{total.toLocaleString('en-IN')}</td>
                       <td>₹{Math.round(total / d.months).toLocaleString('en-IN')}/month</td>
-                      <td>{d.saveLabel || ', '}</td>
+                      <td>{d.saveLabel ? `${d.saveLabel} vs 1 month` : ', '}</td>
                     </tr>
                   )
                 })}

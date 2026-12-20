@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { COMPANIES } from '@/lib/companies'
+import { GUIDES, guideHref } from '@/lib/guides'
 
 const SHOP_LINKS = [
   { label: 'All subscriptions', href: '/store' },
@@ -11,8 +12,9 @@ const SHOP_LINKS = [
 
 const HELP_LINKS = [
   { label: 'Buying guides', href: '/guides' },
-  { label: 'Shared vs private access', href: '/guides/shared-vs-private-subscriptions' },
-  { label: 'Avoiding subscription scams', href: '/guides/how-to-avoid-subscription-scams' },
+  // Footer carries the two starter guides; the full list is on /guides.
+  ...GUIDES.filter(g => g.footerLabel).map(g => ({ label: g.footerLabel as string, href: guideHref(g) })),
+  { label: 'Track your order', href: '/track' },
   { label: 'Delivery policy', href: '/shipping' },
   { label: 'Refund policy', href: '/refunds' },
   { label: 'Contact us', href: '/contact' },
@@ -32,7 +34,7 @@ const linkStyle: React.CSSProperties = {
   lineHeight: 1.5,
   display: 'inline-flex',
   alignItems: 'center',
-  minHeight: 40,
+  minHeight: 44,
 }
 const headingStyle: React.CSSProperties = {
   fontSize: 12,
