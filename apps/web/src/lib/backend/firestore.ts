@@ -1,4 +1,5 @@
 import * as admin from 'firebase-admin'
+import { encryptCredentialsForStorage } from './customerCrypto'
 
 let _db: admin.firestore.Firestore | null = null
 let _auth: admin.auth.Auth | null = null
@@ -99,9 +100,23 @@ export async function updateOrder(orderId: string, data: Record<string, any>) {
   })
 }
 
+
+/**
+ * Encrypt delivered subscription credentials before any client write.
+ * Throws when CUSTOMER_DATA_ENCRYPTION_KEY is missing, so a new client
+ * record can never silently store a plain-text password. The
+ * credentialsStored flag lets the portal show a reveal button without
+ * the browser ever receiving the credential value itself.
+ */
+export function protectClientData(data: Record<string, any>): Record<string, any> {
+  if (!('credentials' in data)) return data
+  const stored = encryptCredentialsForStorage(data.credentials)
+  return { ...data, credentials: stored, credentialsStored: !!stored }
+}
+
 export async function createClient(data: Record<string, any>) {
   const ref = await db.collection('clients').add({
-    ...data,
+    ...protectClientData(data),
     status:    'active',
     createdAt: admin.firestore.FieldValue.serverTimestamp(),
   })
@@ -121,7 +136,7 @@ export async function getClient(clientId: string) {
 
 export async function updateClient(clientId: string, data: Record<string, any>) {
   await db.collection('clients').doc(clientId).update({
-    ...data,
+    ...protectClientData(data),
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
   })
 }
@@ -194,7 +209,8 @@ export async function createClientFromOrder(orderData: {
     cost:         0,
     source:       'Website',
     referralCode: '',
-    credentials:  orderData.credentials || null,
+    credentials:  encryptCredentialsForStorage(orderData.credentials),
+    credentialsStored: !!orderData.credentials,
     expiryDate:   expiryDate.toISOString(),
     status:       'active',
     services:     [orderData.product],

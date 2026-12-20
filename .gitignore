@@ -69,6 +69,14 @@ type_errors.txt
 apps/web/type_errors.txt
 *secret*
 *credential*
+# Exception: the credential reveal API route is code, not a secret.
+!apps/web/src/app/api/credentials/
+!apps/web/src/app/api/credentials/reveal/
+!apps/web/src/app/api/credentials/reveal/route.ts
 *.pem
 *.p12
 *.key
+
+# Encrypted customer-data backups: never commit
+primekeys-backup-*.json
+*backup*.json

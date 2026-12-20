@@ -71,7 +71,13 @@ function startListener() {
   if (unsubscribe) return
   const ref = doc(db, 'catalogue', 'config')
   unsubscribe = onSnapshot(ref, snap => {
-    const data     = snap.exists() ? snap.data() : {}
+    const raw      = snap.exists() ? snap.data() : {}
+    // The storefront only needs product overrides. Drop anything
+    // secret-looking so a legacy field can never reach UI state.
+    const data: Record<string, any> = {}
+    for (const [k, v] of Object.entries(raw)) {
+      if (!/api[-_]?key|secret|password|token/i.test(k)) data[k] = v
+    }
     cachedProducts = merge(data)
     listeners.forEach(fn => fn(cachedProducts!))
   }, () => {

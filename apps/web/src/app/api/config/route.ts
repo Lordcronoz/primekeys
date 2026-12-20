@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getConfig, updateConfig } from '@/lib/backend/firestore'
+import { getConfig, updateConfig, db } from '@/lib/backend/firestore'
+import * as admin from 'firebase-admin'
+import { writeAuditLogBestEffort } from '@/lib/backend/auditLog'
+import { getWhatsAppApiKey } from '@/lib/backend/whatsapp'
 import { requireAuth, requireTeam, requireFounder } from '@/lib/backend/auth'
 import Joi from 'joi'
 import { rateLimit } from '@/lib/backend/rateLimit'
@@ -15,15 +18,15 @@ export async function GET(req: NextRequest) {
 
   try {
     const config = await getConfig()
-    // The config document also holds the WhatsApp/AiSensy API key. Only
-    // the founder needs it (the dashboard Settings section that displays
-    // and edits it is founder-only), so never send secret-looking fields
-    // to cofounder/team/marketing roles.
-    if (authResult.ctx.role !== 'founder') {
-      for (const key of Object.keys(config)) {
-        if (/api[-_]?key|secret|password|token/i.test(key)) delete config[key]
-      }
+    // Secrets never leave the server, for any role. The WhatsApp key
+    // lives in the WA_API_KEY env var now; the config document is read
+    // by the storefront browser, so nothing secret may sit in it.
+    const legacyWaKeyPresent = !!config.waApiKey
+    for (const key of Object.keys(config)) {
+      if (/api[-_]?key|secret|password|token/i.test(key)) delete config[key]
     }
+    config.waApiKeyConfigured = !!getWhatsAppApiKey()
+    config.waApiKeyLegacyInFirestore = legacyWaKeyPresent
     return NextResponse.json(config)
   } catch (err) {
     console.error('getConfig error:', err)
@@ -46,12 +49,22 @@ export async function PUT(req: NextRequest) {
     const schema = Joi.object({
       upiId:          Joi.string().allow('').optional(),
       whatsappNumber: Joi.string().allow('').optional(),
-      waApiKey:       Joi.string().allow('').optional(),
       wiseLink:       Joi.string().allow('').optional(),
+      // Accepted only so old dashboard builds do not error; dropped below.
+      waApiKey:       Joi.string().allow('').optional(),
     })
     const { error, value } = schema.validate(body)
     if (error) return NextResponse.json({ message: 'Validation failed', errors: error.details.map(d => d.message) }, { status: 400 })
-    await updateConfig(value)
+    // A waApiKey sent by an old dashboard build is dropped, and any
+    // legacy copy in Firestore is deleted, never stored again.
+    const { waApiKey: _dropped, ...safeValue } = value as Record<string, any>
+    await updateConfig(safeValue)
+    await db.collection('catalogue').doc('config')
+      .update({ waApiKey: admin.firestore.FieldValue.delete() })
+      .catch(() => {})
+    await writeAuditLogBestEffort(authResult.ctx, 'config.update', 'catalogue', 'config', {
+      fields: Object.keys(safeValue).join(',').slice(0, 120),
+    })
     return NextResponse.json({ message: 'Config updated' })
   } catch (err) {
     console.error('updateConfig error:', err)

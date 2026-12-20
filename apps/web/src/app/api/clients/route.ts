@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getClients } from '@/lib/backend/firestore'
 import { requireAuth, requireTeam } from '@/lib/backend/auth'
 import { rateLimit } from '@/lib/backend/rateLimit'
+import { writeAuditLogBestEffort } from '@/lib/backend/auditLog'
 
 export async function GET(req: NextRequest) {
   const authResult = await requireAuth(req)
@@ -27,6 +28,7 @@ export async function GET(req: NextRequest) {
       }
       return safe
     })
+    await writeAuditLogBestEffort(authResult.ctx, 'clients.list', 'clients', 'all', { count: sanitized.length })
     return NextResponse.json(sanitized)
   } catch (err) {
     console.error('getClients error:', err)

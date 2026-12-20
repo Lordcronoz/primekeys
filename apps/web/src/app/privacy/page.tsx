@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
         <div style={{ marginBottom: 56 }}>
           <p style={{ fontSize: 12, color: 'var(--pk-gold-dark)', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: 12 }}>Legal</p>
           <h1 style={{ fontSize: 'clamp(34px, 5vw, 48px)', fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.035em', lineHeight: 1.1, marginBottom: 16 }}>Privacy Policy</h1>
-          <p style={{ fontSize: 13.5, color: 'var(--pk-ink-3)' }}>Last updated: March 2026</p>
+          <p style={{ fontSize: 13.5, color: 'var(--pk-ink-3)' }}>Last updated: December 2026</p>
           <div style={{ height: 1, background: 'var(--pk-line)', marginTop: 32 }} />
         </div>
 
@@ -28,7 +28,7 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section title="4. How We Store Your Data">
-            Your data is stored securely using Google Firebase, a cloud platform compliant with industry security standards. Your order history and account details are retained for as long as your account remains active or as required to resolve disputes. You may request deletion of your data at any time by contacting us on WhatsApp or email.
+            Your data is stored using Google Firebase. Delivered subscription credentials are encrypted before storage, access to customer records is restricted to our team and logged, and encrypted backups are kept so data can be restored after an accident. Order and account details are retained while your account is active or as required to resolve disputes. Old leads and closed support tickets are deleted on a retention schedule. You may request deletion of your data at any time by contacting us on WhatsApp or email.
           </Section>
 
           <Section title="5. WhatsApp Communication">
@@ -40,7 +40,7 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section title="7. Third-Party Services">
-            We use the following third-party services to operate our platform: Google Firebase for authentication and data storage, Resend for transactional emails, and Wise for international payment processing. Each of these services has their own privacy policies which govern how they handle data.
+            We use the following third-party services to operate our platform: Google Firebase for authentication and data storage, Resend for transactional emails, Vercel for hosting, and UPI, PayPal and Wise for payment processing. Each of these services has their own privacy policies which govern how they handle data.
           </Section>
 
           <Section title="8. Your Rights">

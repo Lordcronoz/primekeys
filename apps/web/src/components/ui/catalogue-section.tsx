@@ -157,6 +157,9 @@ export function CatalogueSection() {
   const delCustom = async (id: string) => {
     if (!confirm('Delete this service?')) return
     const d = { ...firestoreData }; delete d[id]
+    for (const k of Object.keys(d)) {
+      if (/api[-_]?key|secret|password|token/i.test(k)) delete d[k]
+    }
     await setDoc(doc(db,'catalogue','config'), d)
     setProducts(prev => prev.filter(p => p.id !== id))
   }

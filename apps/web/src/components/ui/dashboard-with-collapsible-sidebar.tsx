@@ -443,7 +443,7 @@ function OrdersSection() {
 interface ConfigState {
   upiId:          string
   whatsappNumber: string
-  waApiKey:       string
+  waApiKeyStatus: string
   wiseLink:       string
 }
 
@@ -452,7 +452,7 @@ function SettingsSection({ role }: { role: string | null }) {
   const [config, setConfig]           = useState<ConfigState>({
     upiId:          'paytm.slfsmng@pty',
     whatsappNumber: '+91 8111956481',
-    waApiKey:       '',
+    waApiKeyStatus: 'Checking',
     wiseLink:       'wise.com/pay/business/aaronjoythomas',
   })
   const [editing, setEditing]         = useState<string | null>(null)
@@ -468,7 +468,7 @@ function SettingsSection({ role }: { role: string | null }) {
           setConfig({
             upiId:          data.upiId          || 'paytm.slfsmng@pty',
             whatsappNumber: data.whatsappNumber  || '+91 8111956481',
-            waApiKey:       data.waApiKey        || '',
+            waApiKeyStatus: data.waApiKeyConfigured ? 'Set in Vercel (WA_API_KEY)' : 'Not set in Vercel yet',
             wiseLink:       data.wiseLink        || 'wise.com/pay/business/aaronjoythomas',
           })
         }
@@ -503,7 +503,7 @@ function SettingsSection({ role }: { role: string | null }) {
   const FIELDS: { label: string; key: keyof ConfigState; editable: boolean }[] = [
     { label: 'UPI ID',               key: 'upiId',          editable: true  },
     { label: 'WhatsApp Number',      key: 'whatsappNumber', editable: true  },
-    { label: 'AiSensy / WA API Key', key: 'waApiKey',       editable: true  },
+    { label: 'AiSensy / WA API Key', key: 'waApiKeyStatus', editable: false },
     { label: 'Wise Link',            key: 'wiseLink',       editable: true  },
     { label: 'Firebase Project',     key: 'upiId' as keyof ConfigState, editable: false },
   ]
@@ -566,7 +566,107 @@ function SettingsSection({ role }: { role: string | null }) {
             </div>
           </div>
         ))}
+        <p style={{ fontSize: 12, color: 'var(--pk-ink-3)', marginTop: 14, lineHeight: 1.6 }}>
+          Secrets live in Vercel environment variables, never in Firestore or this dashboard. See DATA.md.
+        </p>
       </div>
+      <DataProtectionSection />
+    </div>
+  )
+}
+
+function DataProtectionSection() {
+  const [status, setStatus] = useState('')
+  const [audit, setAudit] = useState<any[]>([])
+  const [busy, setBusy] = useState(false)
+
+  async function token() {
+    return getAuth().currentUser?.getIdToken()
+  }
+
+  async function downloadBackup() {
+    setBusy(true); setStatus('')
+    try {
+      const t = await token()
+      const res = await fetch('/api/admin/data/export', { headers: { Authorization: `Bearer ${t}` } })
+      if (!res.ok) throw new Error((await res.json()).message || 'Export failed')
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `primekeys-backup-${new Date().toISOString().slice(0, 10)}.json`
+      a.click()
+      URL.revokeObjectURL(url)
+      setStatus('Encrypted backup downloaded. Store it somewhere only you control.')
+    } catch (e: any) {
+      setStatus(e.message || 'Export failed')
+    } finally { setBusy(false) }
+  }
+
+  async function migrate(dryRun: boolean) {
+    setBusy(true); setStatus('')
+    try {
+      const t = await token()
+      const res = await fetch('/api/admin/data/migrate-credentials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${t}` },
+        body: JSON.stringify({ dryRun }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.message || 'Migration failed')
+      setStatus(dryRun
+        ? `${data.legacyPlaintext} client records still hold plain-text credentials, ${data.alreadyEncrypted} already encrypted.`
+        : `Migrated ${data.migrated} records to encrypted credentials.`)
+    } catch (e: any) {
+      setStatus(e.message || 'Migration failed')
+    } finally { setBusy(false) }
+  }
+
+  async function loadAudit() {
+    setBusy(true); setStatus('')
+    try {
+      const t = await token()
+      const res = await fetch('/api/admin/audit-log', { headers: { Authorization: `Bearer ${t}` } })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.message || 'Could not load audit log')
+      setAudit(data.entries || [])
+      if (!data.entries?.length) setStatus('No audit entries yet.')
+    } catch (e: any) {
+      setStatus(e.message || 'Could not load audit log')
+    } finally { setBusy(false) }
+  }
+
+  const btn: React.CSSProperties = {
+    minHeight: 44, padding: '0 16px', borderRadius: 980, cursor: busy ? 'not-allowed' : 'pointer',
+    background: 'transparent', border: '1px solid var(--pk-line-strong)', color: 'var(--pk-ink)',
+    fontSize: 13, fontWeight: 600, fontFamily: 'inherit',
+  }
+
+  return (
+    <div style={{ background: 'var(--pk-card)', border: '1px solid var(--pk-line)', borderRadius: 16, padding: 24, marginTop: 20 }}>
+      <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 6 }}>Customer data protection</h3>
+      <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', lineHeight: 1.6, marginBottom: 16 }}>
+        Subscription credentials are stored encrypted. Download an encrypted backup weekly and keep it somewhere only you control.
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button type="button" style={btn} disabled={busy} onClick={downloadBackup}>Download encrypted backup</button>
+        <button type="button" style={btn} disabled={busy} onClick={() => migrate(true)}>Check credential encryption</button>
+        <button type="button" style={btn} disabled={busy} onClick={() => migrate(false)}>Encrypt legacy credentials</button>
+        <button type="button" style={btn} disabled={busy} onClick={loadAudit}>View audit log</button>
+      </div>
+      {status && <p role="status" style={{ fontSize: 13, color: 'var(--pk-ink-2)', marginTop: 14 }}>{status}</p>}
+      {audit.length > 0 && (
+        <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column' }}>
+          {audit.slice(0, 20).map(entry => (
+            <div key={entry.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '8px 0', borderTop: '1px solid var(--pk-line)', fontSize: 12 }}>
+              <span style={{ color: 'var(--pk-ink)' }}>{entry.action} · {entry.targetType}/{entry.targetId}</span>
+              <span style={{ color: 'var(--pk-ink-3)', whiteSpace: 'nowrap' }}>
+                {entry.actorRole} · {entry.createdAt ? new Date(entry.createdAt).toLocaleString('en-IN') : ''}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

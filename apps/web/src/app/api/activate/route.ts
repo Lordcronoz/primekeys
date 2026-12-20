@@ -6,6 +6,7 @@ import { doc, getDoc, updateDoc, collection, addDoc, serverTimestamp } from 'fir
 import { signInAnonymously } from 'firebase/auth'
 import { sendCredentials, sendCredentialsAlert } from '@/lib/backend/resend'
 import { getCredentialsDeliveryLink } from '@/lib/backend/whatsapp'
+import { writeAuditLogBestEffort } from '@/lib/backend/auditLog'
 
 export async function POST(req: NextRequest) {
   const limited = rateLimit(req, 'activate', 10, 60000)
@@ -67,6 +68,7 @@ export async function POST(req: NextRequest) {
       createdAt: serverTimestamp(),
     }).catch(e => console.warn('[activate] payment log non-fatal:', e))
 
+    await writeAuditLogBestEffort(authResult.ctx, 'order.activate', 'orders', orderId)
     const waLink = getCredentialsDeliveryLink({ phone: phone || '', name, product, credentials })
     return NextResponse.json({ message: 'Credentials sent', waLink })
   } catch (err: any) {

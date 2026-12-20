@@ -341,8 +341,11 @@ function RenewalPreference({ initial }: { initial: boolean }) {
 }
 
 // ── Sub card ──────────────────────────────────────────────
-function SubCard({ sub, isMobile }: { sub: typeof MOCK_SUBS[0]; isMobile: boolean }) {
+function SubCard({ sub, isMobile }: { sub: any; isMobile: boolean }) {
   const [showCreds, setShowCreds] = useState(false)
+  const [revealed, setRevealed] = useState<any>(null)
+  const [credError, setCredError] = useState('')
+  const [credLoading, setCredLoading] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
   const [showRenew, setShowRenew] = useState(false)
   const p = PRODUCTS.find(pr => pr.id === sub.service)
@@ -414,25 +417,49 @@ function SubCard({ sub, isMobile }: { sub: typeof MOCK_SUBS[0]; isMobile: boolea
           </div>
 
           {/* Credentials */}
-          {sub.credentials && !isExpired && (
+          {(sub.credentialsStored || sub.credentials) && !isExpired && (
             <div style={{ marginTop: 12 }}>
-              <button type="button" aria-expanded={showCreds} onClick={() => setShowCreds(v => !v)}
+              <button type="button" aria-expanded={showCreds} disabled={credLoading} onClick={async () => {
+                if (showCreds) { setShowCreds(false); return }
+                // Credentials are stored encrypted and never sent to the
+                // browser by Firestore. Reveal goes through the server,
+                // which checks ownership and audit logs the access.
+                if (sub.credentials?.email) { setRevealed(sub.credentials); setShowCreds(true); return }
+                setCredLoading(true); setCredError('')
+                try {
+                  const token = await auth.currentUser?.getIdToken()
+                  const res = await fetch('/api/credentials/reveal', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                    body: JSON.stringify({ clientId: sub.id }),
+                  })
+                  const data = await res.json()
+                  if (!res.ok) throw new Error(data.message || 'Could not load credentials')
+                  setRevealed(data.credentials)
+                  setShowCreds(true)
+                } catch (e: any) {
+                  setCredError(e.message || 'Could not load credentials')
+                } finally { setCredLoading(false) }
+              }}
                 style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--pk-ink-2)', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', padding: 0, minHeight: 44, fontFamily: 'inherit' }}>
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
                   style={{ transform: showCreds ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s' }}>
                   <path d="M6 9l6 6 6-6"/>
                 </svg>
-                {showCreds ? 'Hide' : 'Show'} credentials
+                {credLoading ? 'Loading' : showCreds ? 'Hide' : 'Show'} credentials
               </button>
-                {showCreds && (
+                {credError && <p role="alert" style={{ fontSize: 13, color: 'var(--pk-red)', marginTop: 8 }}>{credError}</p>}
+                {showCreds && revealed && (
                   <div style={{ overflow: 'hidden' }}>
                     <div style={{ marginTop: 10, padding: '16px', borderRadius: 12, background: 'var(--pk-card)', border: '1px solid var(--pk-line)' }}>
-                      {(['email', 'password'] as const).map(f => (
+                      {revealed.text ? (
+                        <span style={{ fontSize: 12, color: 'var(--pk-ink-2)', fontFamily: 'monospace', wordBreak: 'break-all', whiteSpace: 'pre-wrap' }}>{revealed.text}</span>
+                      ) : (['email', 'password'] as const).map(f => (
                         <div key={f} style={{ marginBottom: f === 'email' ? 10 : 0 }}>
                           <p style={{ fontSize: 10, color: 'var(--pk-ink-3)', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{f}</p>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                            <span style={{ fontSize: 12, color: 'var(--pk-ink-2)', fontFamily: 'monospace', wordBreak: 'break-all', flex: 1 }}>{sub.credentials![f]}</span>
-                            <button onClick={() => copy(sub.credentials![f], f)}
+                            <span style={{ fontSize: 12, color: 'var(--pk-ink-2)', fontFamily: 'monospace', wordBreak: 'break-all', flex: 1 }}>{revealed[f]}</span>
+                            <button onClick={() => copy(revealed[f], f)}
                               style={{ flexShrink: 0, minHeight: 44, padding: '0 14px', borderRadius: 980, fontFamily: 'inherit', background: copied === f ? 'var(--pk-green-bg)' : 'var(--pk-paper-2)', border: `1px solid ${copied === f ? 'var(--pk-green-line)' : 'var(--pk-paper-2)'}`, color: copied === f ? 'var(--pk-green)' : 'var(--pk-gold-dark)', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, transition: 'all 0.15s' }}>
                               {copied === f ? '✓ Copied' : 'Copy'}
                             </button>

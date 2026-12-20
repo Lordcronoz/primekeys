@@ -4,6 +4,7 @@ import { requireAuth, requireTeam } from '@/lib/backend/auth'
 import { renewSchema } from '@/lib/backend/validate'
 import { rateLimit } from '@/lib/backend/rateLimit'
 import { readJsonBody } from '@/lib/backend/requestBody'
+import { writeAuditLogBestEffort } from '@/lib/backend/auditLog'
 
 export async function POST(req: NextRequest) {
   try {
@@ -21,6 +22,7 @@ export async function POST(req: NextRequest) {
 
     const { clientId, newExpiry, charge } = value
     await updateClient(clientId, { expiryDate: newExpiry, charge, status: 'active' })
+    await writeAuditLogBestEffort(authResult.ctx, 'client.renew', 'clients', clientId)
     return NextResponse.json({ message: 'Subscription renewed' })
   } catch (err) {
     console.error('renew error:', err)

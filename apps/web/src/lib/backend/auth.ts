@@ -17,6 +17,7 @@ export interface AuthContext {
   uid?:   string
   email?: string
   role?:  string
+  emailVerified?: boolean
 }
 
 export async function requireAuth(req: NextRequest): Promise<{ ctx: AuthContext; error?: NextResponse }> {
@@ -33,6 +34,7 @@ export async function requireAuth(req: NextRequest): Promise<{ ctx: AuthContext;
         email: decoded.email,
         // Team role requires a verified email, otherwise anyone could
         // pre-register a team address with a password and inherit access.
+        emailVerified: !!decoded.email_verified,
         role:  decoded.email_verified ? (TEAM_ROLES[decoded.email || ''] || 'client') : 'client',
       },
     }
