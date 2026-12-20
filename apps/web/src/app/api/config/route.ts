@@ -11,6 +11,15 @@ export async function GET(req: NextRequest) {
 
   try {
     const config = await getConfig()
+    // The config document also holds the WhatsApp/AiSensy API key. Only
+    // the founder needs it (the dashboard Settings section that displays
+    // and edits it is founder-only), so never send secret-looking fields
+    // to cofounder/team/marketing roles.
+    if (authResult.ctx.role !== 'founder') {
+      for (const key of Object.keys(config)) {
+        if (/api[-_]?key|secret|password|token/i.test(key)) delete config[key]
+      }
+    }
     return NextResponse.json(config)
   } catch (err) {
     console.error('getConfig error:', err)

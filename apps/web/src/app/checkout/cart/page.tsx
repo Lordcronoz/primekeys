@@ -8,8 +8,6 @@ import { useAuth } from '@/context/AuthContext'
 import { useCart } from '@/context/CartContext'
 import { useCatalogue, type CatalogueProduct } from '@/hooks/useCatalogue'
 import { createOrderClient, notifyOrderAsync } from '@/lib/orderClient'
-import { updateDoc, doc } from 'firebase/firestore'
-import { db } from '@/lib/firebase'
 import { PayPalScriptProvider, PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react'
@@ -524,13 +522,29 @@ function CartCheckoutContent() {
                             currency={currencyCode}
                             description={`PRIMEKEYS, ${cartItems.length} subscription${cartItems.length > 1 ? 's' : ''}`}
                             onSuccess={async (paypalOrderId) => {
-                              // Mark all orders as PayPal-paid in Firestore
-                              await Promise.allSettled(
-                                orders.map(o => o.id
-                                  ? updateDoc(doc(db, 'orders', o.id), { paymentMethod: 'paypal', paypalOrderId, status: 'utr_submitted' })
-                                  : Promise.resolve()
-                                )
-                              )
+                              // Server verifies the PayPal capture and marks
+                              // the pending orders paid. The client must not
+                              // write order status directly.
+                              try {
+                                const res = await fetch('/api/paypal-confirm', {
+                                  method: 'POST',
+                                  headers: { 'Content-Type': 'application/json' },
+                                  body: JSON.stringify({
+                                    paypalOrderId,
+                                    orderIds: orders.map(o => o.id).filter(Boolean),
+                                    name: formData.name.trim(),
+                                    email: formData.email.trim(),
+                                    phone: formData.phone.trim(),
+                                    total: parseFloat(grandTotal.toFixed(2)),
+                                    currency: currencyCode,
+                                  }),
+                                })
+                                if (!res.ok) throw new Error(`paypal-confirm failed: ${res.status}`)
+                              } catch (confirmErr) {
+                                console.error('[PayPal confirm]', confirmErr)
+                                setError(`Payment received, but we could not confirm your order automatically. Please do not pay again. Contact us on WhatsApp with your PayPal ID ${paypalOrderId} and we will sort it out.`)
+                                return
+                              }
                               // Send thank-you email to customer + admin alert
                               notifyCartAsync({
                                 name: formData.name, email: formData.email, phone: formData.phone,

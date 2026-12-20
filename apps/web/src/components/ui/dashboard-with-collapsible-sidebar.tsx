@@ -291,7 +291,9 @@ function OrdersSection() {
     setActivating(true)
     setError(null)
     try {
-      await activateOrder({ orderId: selected.id, credentials }, adminSecret)
+      const idToken = await getAuth().currentUser?.getIdToken()
+      if (!idToken) throw new Error('Sign in again to activate orders')
+      await activateOrder({ orderId: selected.id, credentials }, adminSecret, idToken)
       setSuccess(`✓ Credentials sent to ${selected.email}`)
       setSelected(null)
       setCredentials('')
@@ -594,7 +596,7 @@ export default function AdminDashboard() {
       try {
         const token = await auth.currentUser.getIdToken()
         const res = await getClients(token)
-        setClients(res.clients || [])
+        setClients(Array.isArray(res) ? res : res.clients || [])
       } catch { setClients([]) }
       finally { setLoadingClients(false) }
     }

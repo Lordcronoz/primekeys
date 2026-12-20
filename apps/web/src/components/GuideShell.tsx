@@ -1,5 +1,11 @@
 import Link from 'next/link'
 
+const GUIDES = [
+  { slug: 'shared-vs-private-subscriptions', title: 'Shared vs private subscriptions' },
+  { slug: 'how-to-avoid-subscription-scams', title: 'How to avoid subscription scams' },
+  { slug: 'buying-subscriptions-from-india', title: 'Buying subscriptions from India' },
+]
+
 export function GuideShell({
   title,
   intro,
@@ -50,7 +56,19 @@ export function GuideShell({
           <h1 className="pk2-h1" style={{ fontSize: 'clamp(32px, 4.4vw, 48px)' }}>{title}</h1>
           <p className="pk2-lede" style={{ marginTop: 20 }}>{intro}</p>
           {children}
-          <div className="pk2-note" style={{ marginTop: 56 }}>
+          <nav aria-label="More guides" style={{ marginTop: 56, borderTop: '1px solid var(--pk-line)', paddingTop: 28 }}>
+            <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--pk-ink-3)', marginBottom: 12 }}>More guides</p>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              {GUIDES.filter(g => g.slug !== slug).map(g => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 15.5, fontWeight: 600, color: 'var(--pk-ink)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
+                    {g.title} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="pk2-note" style={{ marginTop: 40 }}>
             <strong style={{ color: 'var(--pk-ink)' }}>Questions about a specific plan?</strong>{' '}
             Message{' '}
             <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer">

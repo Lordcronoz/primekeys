@@ -1283,3 +1283,22 @@ html.mobile-menu-open body > *:not(header):not([data-mobile-menu]) {
   .pk3-cat-nav { gap: 4px 22px; margin-bottom: 36px; }
   .pk3-section { padding-top: 72px; padding-bottom: 72px; }
 }
+
+/* Sticky buy bar on product pages, mobile only. Calm, one action. */
+.pk-mobile-buybar { display: none; }
+@media (max-width: 860px) {
+  .pk-mobile-buybar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 800;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--pk-card); border-top: 1px solid var(--pk-line);
+  }
+}
+/* Visible keyboard focus everywhere, not only inside .pk2 */
+:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.pk-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 48px; }
+@media (max-width: 1020px) { .pk-footer-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }

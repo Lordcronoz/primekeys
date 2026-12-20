@@ -52,6 +52,22 @@ export const renewSchema = Joi.object({
   charge:    Joi.number().min(0).required(),
 })
 
+// Cart checkout: orders already exist (created pending at step 1) and one
+// PayPal capture covers all of them. Product/duration/total per item are
+// read back from those orders server-side, never trusted from the client.
+export const paypalCartConfirmSchema = Joi.object({
+  paypalOrderId: Joi.string().required(),
+  orderIds:      Joi.array().items(Joi.string().min(1).max(128)).min(1).max(20).unique().required(),
+  // Name/email are only cross-checked against the stored orders, and cart
+  // step 1 accepted them with looser checks, so do not reject a paid
+  // capture here over formatting the checkout already accepted.
+  name:          Joi.string().min(1).max(100).required(),
+  email:         Joi.string().min(3).max(254).required(),
+  phone:         Joi.string().max(30).allow('').default(''),
+  total:         Joi.number().positive().required(),
+  currency:      Joi.string().valid('INR','USD','AED','GBP','AUD','SGD','CAD','EUR','MYR','QAR','SAR','KWD').required(),
+})
+
 export const paypalConfirmSchema = Joi.object({
   paypalOrderId: Joi.string().required(),
   name:          Joi.string().min(2).max(100).required(),

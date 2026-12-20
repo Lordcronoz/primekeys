@@ -271,7 +271,7 @@ export default function ProductPage() {
         )}
 
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--pk-ink-2)', marginTop: 20 }}>
-          Questions? <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600, textUnderlineOffset: 3 }}>Chat with us</a>
+          Questions? <a href={`https://wa.me/918111956481?text=${encodeURIComponent(`Hi! I have a question about ${product.name} (${selectedMonths} month${selectedMonths > 1 ? 's' : ''}, ${formatPrice(total, currencyCode)}).`)}`} target="_blank" rel="noreferrer" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600, textUnderlineOffset: 3 }}>Chat with us</a>
         </p>
       </div>
     </div>
@@ -353,6 +353,18 @@ export default function ProductPage() {
           {orderCard}
         </div>
       </div>
+      {/* Sticky buy bar, mobile only (see globals.css) */}
+      {!product.stockOut && (
+        <div className="pk-mobile-buybar">
+          <div style={{ minWidth: 0 }}>
+            <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--pk-ink)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.name}</p>
+            <p style={{ fontSize: 13, color: 'var(--pk-ink-2)', margin: 0 }}>{formatPrice(total, currencyCode)} · {selectedMonths} month{selectedMonths > 1 ? 's' : ''}</p>
+          </div>
+          <button onClick={handleAddToCart} style={{ minHeight: 48, padding: '0 24px', borderRadius: 980, background: 'var(--pk-ink)', color: 'var(--pk-on-primary)', border: '1px solid var(--pk-ink)', fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer', flexShrink: 0 }}>
+            {inCart || cartAdded ? 'Added ✓' : 'Add to Bag'}
+          </button>
+        </div>
+      )}
     </div>
   )
 }

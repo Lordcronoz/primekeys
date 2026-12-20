@@ -7,6 +7,7 @@ import { CartDrawer } from '@/components/CartDrawer'
 import { MaintenanceGate } from '@/components/ui/MaintenanceGate'
 import { ShellWrapper } from '@/components/ShellWrapper'
 import Script from 'next/script'
+import { LIVE_SISTER_SITES } from '@/lib/companies'
 const BASE_URL = 'https://www.primekeys.app'
 
 export const viewport: Viewport = {
@@ -178,6 +179,7 @@ const homepageSchema = {
         'https://www.tiktok.com/@primekeys.official',
         'https://wa.me/918111956481',
         'https://chat.whatsapp.com/JWqQlGcNrmU4uXehgACsEm',
+        ...LIVE_SISTER_SITES.map(c => c.url),
       ],
       foundingDate: '2024',
       priceRange: '$$',

@@ -39,10 +39,10 @@ export async function addTicket(payload: { uid: string; name: string; email: str
   })
 }
 
-export async function activateOrder(payload: { orderId: string; credentials: string }, adminSecret: string) {
+export async function activateOrder(payload: { orderId: string; credentials: string }, adminSecret: string, idToken: string) {
   return request('/api/activate', {
     method: 'POST',
-    headers: { 'x-admin-secret': adminSecret },
+    headers: { 'x-admin-secret': adminSecret, Authorization: `Bearer ${idToken}` },
     body: JSON.stringify(payload),
   })
 }
