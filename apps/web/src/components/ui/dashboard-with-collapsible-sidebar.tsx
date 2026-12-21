@@ -17,6 +17,7 @@ import { TEAM_ROLES } from '@primekeys/shared'
 import { collection, onSnapshot, query, orderBy, where, doc } from 'firebase/firestore'
 
 import { ClientManagementTable, MOCK_CLIENTS } from './client-management-table'
+import { EmailLookupSection } from './email-lookup-section'
 import { TaskSection } from './task-section'
 import { CalendarSection } from './calendar-section'
 import { ProfitSection } from './profit-section'
@@ -761,7 +762,7 @@ export default function AdminDashboard() {
         </div>
 
         {active === 'overview'    && <OverviewSection clients={clients} setActive={setActive} />}
-        {active === 'clients'     && <ClientManagementTable clients={clients} loading={loadingClients} />}
+        {active === 'clients'     && <><EmailLookupSection /><ClientManagementTable clients={clients} loading={loadingClients} /></>}
         {active === 'orders'      && <OrdersSection />}
         {active === 'tasks'       && <TaskSection currentEmail={user?.email || ''} currentRole={role} />}
         {active === 'calendar'    && <CalendarSection currentEmail={user?.email || ''} />}

@@ -13,6 +13,7 @@ import type { AuthContext } from './auth'
  */
 export type AuditAction =
   | 'clients.list'
+  | 'customer.lookup'
   | 'credentials.reveal'
   | 'credentials.migrate'
   | 'config.update'
