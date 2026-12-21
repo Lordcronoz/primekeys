@@ -29,8 +29,8 @@ const TEAM_PHONES: Record<string, Array<{ phone: string; label: string }>> = {
 }
 // ─────────────────────────────────────────────────────────
 
-const SENDER       = 'Aaron Joy Thomas\nFounder & CEO\nS&M Holdings'
-const SENDER_SHORT = 'Aaron Joy Thomas | Founder & CEO | S&M Holdings'
+const SENDER       = 'Aaron Joy Thomas\nPrimeKeys'
+const SENDER_SHORT = 'Aaron Joy Thomas | PrimeKeys'
 
 export interface MaintenanceWindow {
   id: string; title: string; desc: string
