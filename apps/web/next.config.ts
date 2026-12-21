@@ -3,11 +3,17 @@ import type { NextConfig } from 'next'
 // Content Security Policy. 'unsafe-inline' is still required for scripts
 // (Next.js hydration + GA bootstrap) and styles (inline style props), but
 // this policy blocks plugins, rogue frames/forms, base-tag hijacking and
-// data exfiltration to arbitrary origins. Verify PayPal checkout and
-// Firebase sign-in on a preview deployment before production rollout.
+// data exfiltration to arbitrary origins. apis.google.com in script-src is
+// required by the Firebase Auth popup flow (it loads gapi for the auth
+// iframe callback; without it Google sign-in fails with auth/internal-error).
+// The auth handler iframe itself is covered by *.firebaseapp.com and
+// accounts.google.com in frame-src; Microsoft sign-in runs in a top-level
+// popup via the same handler, so it needs no extra frame/connect origins.
+// Verify PayPal checkout and Firebase sign-in on a preview deployment
+// before production rollout.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.paypal.com https://www.sandbox.paypal.com",
+  "script-src 'self' 'unsafe-inline' https://apis.google.com https://www.googletagmanager.com https://www.paypal.com https://www.sandbox.paypal.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob: https:",

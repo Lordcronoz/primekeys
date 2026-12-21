@@ -4,12 +4,10 @@ import { COMPANIES } from '@/lib/companies'
 const TEAM = [
   {
     name: 'Aaron Joy Thomas',
-    title: 'Founder & CEO',
     motivation: '"I got tired of seeing students pay full price for tools that should be accessible to everyone. PrimeKeys is my way of leveling the playing field."',
   },
   {
     name: 'Nicholson Samuel Varghese',
-    title: 'Co-Founder & Managing Director',
     motivation: '"Building systems that just work, fast delivery, no drama, real accounts. That\'s the standard I hold us to every single day."',
   },
 ]
@@ -130,8 +128,8 @@ export default function AboutPage() {
 
         {/* Team */}
         <section style={{ borderTop: '1px solid var(--pk-line)', padding: 'clamp(72px, 10vw, 112px) 0' }}>
-          <p style={eyebrow}>The People</p>
-          <h2 className="pk3-h2" style={{ marginBottom: 56 }}>Meet the team</h2>
+          <p style={eyebrow}>Managed by</p>
+          <h2 className="pk3-h2" style={{ marginBottom: 56 }}>Aaron &amp; Nicholson</h2>
           <div>
             {TEAM.map(member => (
               <div
@@ -146,7 +144,6 @@ export default function AboutPage() {
               >
                 <div>
                   <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em', marginBottom: 6 }}>{member.name}</h3>
-                  <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-gold-dark)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>{member.title}</p>
                 </div>
                 <p style={{ fontSize: 16, color: 'var(--pk-ink-2)', lineHeight: 1.7 }}>{member.motivation}</p>
               </div>
