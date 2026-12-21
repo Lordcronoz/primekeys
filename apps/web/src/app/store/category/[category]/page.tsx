@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { PRODUCTS } from '@primekeys/shared'
 import { StoreBrowser } from '@/components/StoreBrowser'
 import { CATEGORY_CONTENT } from '@/lib/categoryContent'
+import { jsonLd } from '@/lib/jsonLd'
 
 const BASE_URL = 'https://www.primekeys.app'
 
@@ -88,7 +89,7 @@ export default async function CategoryPage({
 
   return (
     <div className="pk2">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <div className="pk2-wrap pk2-store-head">
         <nav className="pk2-breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> <span aria-hidden>/</span>{' '}

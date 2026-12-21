@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { COMPANIES } from '@/lib/companies'
+import { GUIDES, guideHref } from '@/lib/guides'
 
 const SHOP_LINKS = [
   { label: 'All subscriptions', href: '/store' },
@@ -10,8 +12,9 @@ const SHOP_LINKS = [
 
 const HELP_LINKS = [
   { label: 'Buying guides', href: '/guides' },
-  { label: 'Shared vs private access', href: '/guides/shared-vs-private-subscriptions' },
-  { label: 'Avoiding subscription scams', href: '/guides/how-to-avoid-subscription-scams' },
+  // Footer carries the two starter guides; the full list is on /guides.
+  ...GUIDES.filter(g => g.footerLabel).map(g => ({ label: g.footerLabel as string, href: guideHref(g) })),
+  { label: 'Track your order', href: '/track' },
   { label: 'Delivery policy', href: '/shipping' },
   { label: 'Refund policy', href: '/refunds' },
   { label: 'Contact us', href: '/contact' },
@@ -31,7 +34,7 @@ const linkStyle: React.CSSProperties = {
   lineHeight: 1.5,
   display: 'inline-flex',
   alignItems: 'center',
-  minHeight: 40,
+  minHeight: 44,
 }
 const headingStyle: React.CSSProperties = {
   fontSize: 12,
@@ -63,12 +66,7 @@ export default function Footer() {
   return (
     <footer style={{ background: '#0a0a0b', color: '#ffffff', padding: '80px 28px 36px' }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: 48,
-          marginBottom: 64,
-        }}>
+        <div className="pk-footer-grid" style={{ marginBottom: 64 }}>
           <div>
             <p style={{ fontSize: 17, fontWeight: 800, letterSpacing: '0.04em', marginBottom: 16 }}>
               <span style={{ color: '#c9a86a' }}>PRIME</span>KEYS
@@ -101,6 +99,29 @@ export default function Footer() {
           <LinkColumn heading="Shop" links={SHOP_LINKS} />
           <LinkColumn heading="Help" links={HELP_LINKS} />
           <LinkColumn heading="Company" links={COMPANY_LINKS} />
+          <nav aria-label="More from us">
+            <p style={headingStyle}>More from us</p>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 2, margin: 0, padding: 0 }}>
+              {COMPANIES.map(company => (
+                <li key={company.name}>
+                  {company.url && !company.current ? (
+                    <a href={company.url} target="_blank" rel="noreferrer" style={linkStyle} className="pk2-footer-link">
+                      {company.name}
+                    </a>
+                  ) : (
+                    <span style={{ ...linkStyle, color: company.current ? '#ffffff' : 'rgba(255,255,255,0.55)' }}>
+                      {company.name}
+                      {!company.current && (
+                        <span style={{ fontSize: 11, marginLeft: 8, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                          Coming soon
+                        </span>
+                      )}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div style={{

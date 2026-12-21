@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false)
 
       const email = firebaseUser.email || ''
-      const teamRole = TEAM_ROLES[email as keyof typeof TEAM_ROLES]
+      const teamRole = firebaseUser.emailVerified ? TEAM_ROLES[email as keyof typeof TEAM_ROLES] : undefined
       const fallbackUserData = {
         name: firebaseUser.displayName || 'User',
         email: firebaseUser.email,
@@ -141,8 +141,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   // Team status comes from the email allowlist only, never from a
-  // client-writable Firestore role field.
-  const isTeam = !!user?.email && user.email in TEAM_ROLES
+  // client-writable Firestore role field, and only with a verified
+  // email so a pre-registered team address cannot inherit access.
+  const isTeam = !!user?.email && user.emailVerified && user.email in TEAM_ROLES
 
   return (
     <AuthContext.Provider value={{ user, userData, role, loading, isTeam, signOut }}>

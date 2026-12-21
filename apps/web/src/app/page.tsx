@@ -5,6 +5,8 @@ import { ArrowRight } from 'lucide-react'
 import { CATEGORIES } from '@primekeys/shared'
 import { useCatalogue } from '@/hooks/useCatalogue'
 import { ProductCard } from '@/components/ProductCard'
+import { jsonLd } from '@/lib/jsonLd'
+import { GUIDES, guideHref } from '@/lib/guides'
 
 const WA_LINK = 'https://wa.me/918111956481'
 
@@ -54,12 +56,6 @@ const faqSchema = {
   })),
 }
 
-const GUIDES = [
-  { href: '/guides/shared-vs-private-subscriptions', label: 'Shared profile or private account, what is the difference?' },
-  { href: '/guides/how-to-avoid-subscription-scams', label: 'How to avoid subscription scams' },
-  { href: '/guides/buying-subscriptions-from-india', label: 'Buying discounted subscriptions from India (and abroad)' },
-]
-
 export default function HomePage() {
   const products = useCatalogue()
 
@@ -80,7 +76,7 @@ export default function HomePage() {
     <div className="pk2">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
 
       {/* ── Hero: one headline, one line, one button ── */}
@@ -199,9 +195,9 @@ export default function HomePage() {
         </p>
         <ul className="pk3-guide-list">
           {GUIDES.map(g => (
-            <li key={g.href}>
-              <Link href={g.href}>
-                <span>{g.label}</span>
+            <li key={g.slug}>
+              <Link href={guideHref(g)}>
+                <span>{g.homeLabel}</span>
                 <ArrowRight size={16} aria-hidden />
               </Link>
             </li>

@@ -5,7 +5,7 @@ import { db } from '@/lib/firebase'
 import { collection, addDoc, deleteDoc, doc, onSnapshot, serverTimestamp, query, orderBy } from 'firebase/firestore'
 import { TEAM_ROLES } from '@primekeys/shared'
 
-const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
+const DEV_BYPASS = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 
 export interface CalendarEvent {
   id: string

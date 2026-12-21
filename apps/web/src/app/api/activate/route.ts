@@ -1,31 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server'
-import crypto from 'crypto'
 import { rateLimit } from '@/lib/backend/rateLimit'
+import { requireAuth, requireTeam, requireAdmin } from '@/lib/backend/auth'
 import app, { db, auth } from '@/lib/firebase'
 import { doc, getDoc, updateDoc, collection, addDoc, serverTimestamp } from 'firebase/firestore'
 import { signInAnonymously } from 'firebase/auth'
 import { sendCredentials, sendCredentialsAlert } from '@/lib/backend/resend'
 import { getCredentialsDeliveryLink } from '@/lib/backend/whatsapp'
-
-/** Inline secret check, no firebase-admin dependency */
-function checkSecret(req: NextRequest) {
-  const secret = req.headers.get('x-admin-secret') || ''
-  const expected = process.env.ADMIN_SECRET
-  if (!expected) return NextResponse.json({ message: 'Server not configured' }, { status: 500 })
-  const a = Buffer.from(secret, 'utf8')
-  const b = Buffer.from(expected, 'utf8')
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
-    return NextResponse.json({ message: 'Admin access required' }, { status: 403 })
-  }
-  return null
-}
+import { writeAuditLogBestEffort } from '@/lib/backend/auditLog'
 
 export async function POST(req: NextRequest) {
   const limited = rateLimit(req, 'activate', 10, 60000)
   if (limited) return limited
   try {
-    const authError = checkSecret(req)
-    if (authError) return authError
+    // Both factors are required: a verified team login (Authorization:
+    // Bearer <Firebase ID token>) AND the existing admin secret. The
+    // shared secret alone used to be enough, so anyone who learned it
+    // could send credentials for any order without a team account.
+    // NOTE: the dashboard consumer (lib/api.ts activateOrder) must send
+    // the ID token as well as x-admin-secret, or activation will 401.
+    const authResult = await requireAuth(req)
+    if (authResult.error) return authResult.error
+    const teamError = requireTeam(authResult.ctx)
+    if (teamError) return teamError
+    const secretError = requireAdmin(req)
+    if (secretError) return secretError
 
     const body = await req.json()
     const { orderId, credentials } = body
@@ -70,6 +68,7 @@ export async function POST(req: NextRequest) {
       createdAt: serverTimestamp(),
     }).catch(e => console.warn('[activate] payment log non-fatal:', e))
 
+    await writeAuditLogBestEffort(authResult.ctx, 'order.activate', 'orders', orderId)
     const waLink = getCredentialsDeliveryLink({ phone: phone || '', name, product, credentials })
     return NextResponse.json({ message: 'Credentials sent', waLink })
   } catch (err: any) {

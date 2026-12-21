@@ -1,19 +1,11 @@
 import Link from 'next/link'
 import { GuideShell, guideMetadata } from '@/components/GuideShell'
 
-export const metadata = guideMetadata(
-  'buying-subscriptions-from-india',
-  'Buying Subscriptions from India (and from Abroad)',
-  'How payment and delivery work at PrimeKeys: UPI in India, PayPal or Wise worldwide, credentials on WhatsApp usually within 5 minutes, and what happens if access stops working.',
-)
+export const metadata = guideMetadata('buying-subscriptions-from-india')
 
 export default function Page() {
   return (
-    <GuideShell
-      slug="buying-subscriptions-from-india"
-      title="Buying subscriptions from India (and from abroad)"
-      intro="PrimeKeys is based in Kerala, India, and sells worldwide. This page explains exactly how payment, delivery and support work, so there are no surprises after you pay."
-    >
+    <GuideShell slug="buying-subscriptions-from-india">
       <h2>Paying from India</h2>
       <p>
         Prices in the <Link href="/store">store</Link> are shown in rupees by

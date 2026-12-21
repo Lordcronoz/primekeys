@@ -7,6 +7,8 @@ import { CartDrawer } from '@/components/CartDrawer'
 import { MaintenanceGate } from '@/components/ui/MaintenanceGate'
 import { ShellWrapper } from '@/components/ShellWrapper'
 import Script from 'next/script'
+import { LIVE_SISTER_SITES } from '@/lib/companies'
+import { jsonLd } from '@/lib/jsonLd'
 const BASE_URL = 'https://www.primekeys.app'
 
 export const viewport: Viewport = {
@@ -113,8 +115,8 @@ export const metadata: Metadata = {
 
   // ── Icons ────────────────────────────────────────────────────────────────────
   icons: {
-    icon: '/icon.png',
-    apple: '/icon.png',
+    icon: '/icon-192.png',
+    apple: '/icon-512.png',
   },
 
   // ── Category / classification ────────────────────────────────────────────────
@@ -133,7 +135,7 @@ const homepageSchema = {
       url: BASE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${BASE_URL}/icon.png`,
+        url: `${BASE_URL}/icon-512.png`,
         width: 512,
         height: 512,
       },
@@ -178,6 +180,7 @@ const homepageSchema = {
         'https://www.tiktok.com/@primekeys.official',
         'https://wa.me/918111956481',
         'https://chat.whatsapp.com/JWqQlGcNrmU4uXehgACsEm',
+        ...LIVE_SISTER_SITES.map(c => c.url),
       ],
       foundingDate: '2024',
       priceRange: '$$',
@@ -238,7 +241,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Structured data */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(homepageSchema) }}
         />
       </head>
       <body>

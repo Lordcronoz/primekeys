@@ -1,4 +1,5 @@
 import * as admin from 'firebase-admin'
+import { encryptCredentialsForStorage } from './customerCrypto'
 
 let _db: admin.firestore.Firestore | null = null
 let _auth: admin.auth.Auth | null = null
@@ -45,6 +46,10 @@ export interface Order {
   createdAt?:    any
   updatedAt?:    any
   activatedAt?:  string
+  utrSubmittedAt?: any
+  notifiedAt?:     any
+  cartNotifiedAt?: any
+  upiAttempts?:    number
 }
 
 export async function createOrder(data: Record<string, any>) {
@@ -68,6 +73,26 @@ export async function getOrder(orderId: string): Promise<Order | null> {
   return { id: doc.id, ...doc.data() } as Order
 }
 
+/**
+ * Atomically claim a one-time notification stamp on an order. Returns
+ * true only for the caller that set it, so parallel or repeated calls
+ * cannot send the same email twice. Field is 'notifiedAt' for the
+ * single-order confirmation and 'cartNotifiedAt' for the combined cart
+ * email, which are separate sends in the checkout flow.
+ */
+export async function claimOrderNotification(
+  orderId: string,
+  field: 'notifiedAt' | 'cartNotifiedAt',
+): Promise<boolean> {
+  const ref = db.collection('orders').doc(orderId)
+  return db.runTransaction(async tx => {
+    const snap = await tx.get(ref)
+    if (!snap.exists || snap.data()?.[field]) return false
+    tx.update(ref, { [field]: admin.firestore.FieldValue.serverTimestamp() })
+    return true
+  })
+}
+
 export async function updateOrder(orderId: string, data: Record<string, any>) {
   await db.collection('orders').doc(orderId).update({
     ...data,
@@ -75,9 +100,23 @@ export async function updateOrder(orderId: string, data: Record<string, any>) {
   })
 }
 
+
+/**
+ * Encrypt delivered subscription credentials before any client write.
+ * Throws when CUSTOMER_DATA_ENCRYPTION_KEY is missing, so a new client
+ * record can never silently store a plain-text password. The
+ * credentialsStored flag lets the portal show a reveal button without
+ * the browser ever receiving the credential value itself.
+ */
+export function protectClientData(data: Record<string, any>): Record<string, any> {
+  if (!('credentials' in data)) return data
+  const stored = encryptCredentialsForStorage(data.credentials)
+  return { ...data, credentials: stored, credentialsStored: !!stored }
+}
+
 export async function createClient(data: Record<string, any>) {
   const ref = await db.collection('clients').add({
-    ...data,
+    ...protectClientData(data),
     status:    'active',
     createdAt: admin.firestore.FieldValue.serverTimestamp(),
   })
@@ -97,7 +136,7 @@ export async function getClient(clientId: string) {
 
 export async function updateClient(clientId: string, data: Record<string, any>) {
   await db.collection('clients').doc(clientId).update({
-    ...data,
+    ...protectClientData(data),
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
   })
 }
@@ -170,7 +209,8 @@ export async function createClientFromOrder(orderData: {
     cost:         0,
     source:       'Website',
     referralCode: '',
-    credentials:  orderData.credentials || null,
+    credentials:  encryptCredentialsForStorage(orderData.credentials),
+    credentialsStored: !!orderData.credentials,
     expiryDate:   expiryDate.toISOString(),
     status:       'active',
     services:     [orderData.product],
@@ -192,10 +232,21 @@ export async function getProductCount(): Promise<number> {
 }
 
 export async function validateReferralCode(code: string): Promise<{ valid: boolean; discount: number; referrerEmail?: string }> {
-  const snap = await db.collection('clients').where('referralCode', '==', code.toUpperCase()).limit(1).get()
-  if (snap.empty) return { valid: false, discount: 0 }
-  const referrer = snap.docs[0].data()
-  return { valid: true, discount: 10, referrerEmail: referrer.email }
+  const normalized = code.trim().toUpperCase()
+  if (!normalized) return { valid: false, discount: 0 }
+  // Codes live on the client record (referralCode) or the user profile
+  // (refCode, what the portal shows). Accept either so a code the
+  // portal displays always works at checkout. The discount is 10% off
+  // the referred order; there is no automatic referrer reward.
+  const byClient = await db.collection('clients').where('referralCode', '==', normalized).limit(1).get()
+  if (!byClient.empty) {
+    return { valid: true, discount: 10, referrerEmail: byClient.docs[0].data().email }
+  }
+  const byUser = await db.collection('users').where('refCode', '==', normalized).limit(1).get()
+  if (!byUser.empty) {
+    return { valid: true, discount: 10, referrerEmail: byUser.docs[0].data().email }
+  }
+  return { valid: false, discount: 0 }
 }
 
 export async function applyReferralReward(clientId: string) {

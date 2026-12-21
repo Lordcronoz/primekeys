@@ -8,7 +8,7 @@ import {
 } from 'firebase/firestore'
 import { TEAM_ROLES } from '@primekeys/shared'
 
-const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
+const DEV_BYPASS = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 
 export type TaskStatus = 'pending' | 'in-progress' | 'done' | 'blocked'
 export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent'

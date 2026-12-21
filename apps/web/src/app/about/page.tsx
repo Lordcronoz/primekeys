@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { COMPANIES } from '@/lib/companies'
 
 const TEAM = [
   {
@@ -148,6 +149,29 @@ export default function AboutPage() {
                   <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--pk-gold-dark)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>{member.title}</p>
                 </div>
                 <p style={{ fontSize: 16, color: 'var(--pk-ink-2)', lineHeight: 1.7 }}>{member.motivation}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* More from us */}
+        <section style={{ borderTop: '1px solid var(--pk-line)', padding: 'clamp(72px, 10vw, 112px) 0' }}>
+          <p style={eyebrow}>More from us</p>
+          <h2 className="pk3-h2" style={{ marginBottom: 16 }}>Our companies</h2>
+          <p style={{ fontSize: 16, color: 'var(--pk-ink-2)', lineHeight: 1.7, maxWidth: 560, marginBottom: 40 }}>
+            PrimeKeys is one of the businesses run by S&amp;M Holdings. The others are on their way.
+          </p>
+          <div>
+            {COMPANIES.map(company => (
+              <div key={company.name} style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 24px', alignItems: 'baseline', borderTop: '1px solid var(--pk-line)', padding: '24px 0' }}>
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em', minWidth: 180, margin: 0 }}>
+                  {company.url && !company.current ? (
+                    <a href={company.url} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 4 }}>{company.name}</a>
+                  ) : company.name}
+                </h3>
+                <p style={{ fontSize: 15, color: 'var(--pk-ink-2)', lineHeight: 1.6, margin: 0 }}>
+                  {company.current ? 'You are here. ' : ''}{company.blurb}
+                </p>
               </div>
             ))}
           </div>

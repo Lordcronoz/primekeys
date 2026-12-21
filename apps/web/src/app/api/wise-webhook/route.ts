@@ -1,38 +1,66 @@
 import { NextRequest, NextResponse } from 'next/server'
-import crypto from 'crypto'
+import { rateLimit } from '@/lib/backend/rateLimit'
+import { verifyWiseSignature } from '@/lib/backend/wiseWebhook'
+
+const MAX_BODY_BYTES = 64 * 1024
+const DEDUPE_TTL_MS = 24 * 60 * 60 * 1000
+const MAX_DELIVERIES = 10_000
+// Best-effort in-memory dedupe of Wise delivery IDs, per instance.
+const seenDeliveries = new Map<string, number>()
+
+function generic(status: number) {
+  return NextResponse.json({ message: 'Webhook rejected' }, { status })
+}
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, 'wise-webhook', 60, 60000)
+  if (limited) return limited
   try {
-    const signature = req.headers.get('x-signature-sha256')
-    const secret    = process.env.WISE_WEBHOOK_SECRET
-    // Verify against the RAW body, re-serialising parsed JSON changes
-    // whitespace/key order and breaks (or weakens) signature checks.
+    const declared = Number(req.headers.get('content-length') || 0)
+    if (declared > MAX_BODY_BYTES) return generic(413)
     const rawBody = await req.text()
-    const body = JSON.parse(rawBody)
+    if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) return generic(413)
 
-    if (!secret) {
-      if (process.env.NODE_ENV === 'production') {
-        console.error('WISE_WEBHOOK_SECRET not configured, rejecting webhook')
-        return NextResponse.json({ message: 'Webhook secret not configured' }, { status: 500 })
+    // Wise signs webhooks with RSA-SHA256: X-Signature-SHA256 is a
+    // base64 signature over the raw body. Verification uses Wise's
+    // published production public key, embedded in
+    // lib/backend/wiseWebhook.ts, so no env var is required
+    // (WISE_WEBHOOK_PUBLIC_KEY is an optional override, e.g. for
+    // sandbox). Verify before parsing, fail closed on any bad or
+    // missing signature, in every environment.
+    const verified = verifyWiseSignature(rawBody, req.headers.get('x-signature-sha256'))
+    if (!verified) return generic(401)
+
+    // Dedupe only after verification, so forged deliveries cannot
+    // poison the ID set and block real ones.
+    const deliveryId = req.headers.get('x-delivery-id')
+    if (deliveryId) {
+      const now = Date.now()
+      if ((seenDeliveries.get(deliveryId) || 0) > now) {
+        return NextResponse.json({ message: 'Webhook received' })
       }
-      console.warn('Wise webhook: no secret configured, skipping signature verification')
-      return NextResponse.json({ message: 'Webhook received (no verification)' })
+      if (seenDeliveries.size >= MAX_DELIVERIES) {
+        for (const [id, expiry] of seenDeliveries) {
+          if (expiry <= now) seenDeliveries.delete(id)
+        }
+      }
+      seenDeliveries.set(deliveryId, now + DEDUPE_TTL_MS)
     }
 
-    const digest = crypto.createHmac('sha256', secret).update(rawBody).digest('hex')
-    const sigBuf = Buffer.from(signature || '', 'utf8')
-    const digBuf = Buffer.from(digest, 'utf8')
-    if (sigBuf.length !== digBuf.length || !crypto.timingSafeEqual(sigBuf, digBuf)) {
-      return NextResponse.json({ message: 'Invalid signature' }, { status: 401 })
+    let body: any
+    try {
+      body = JSON.parse(rawBody)
+    } catch {
+      return generic(400)
     }
+    const { data } = body || {}
+    if (!data?.resource?.id) return generic(400)
 
-    const { data } = body
-    if (!data?.resource?.id) return NextResponse.json({ message: 'Invalid webhook payload' }, { status: 400 })
-
+    // Log-only for now: no order state changes from Wise webhooks yet.
     console.log('Wise webhook received for resource:', data.resource.id)
     return NextResponse.json({ message: 'Webhook received' })
   } catch (err) {
     console.error('wiseWebhook error:', err)
-    return NextResponse.json({ message: 'Webhook processing failed' }, { status: 500 })
+    return generic(500)
   }
 }

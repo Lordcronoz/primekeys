@@ -37,7 +37,8 @@ cycle. No bulk/marketing mail is sent from this system.
    After a week of clean reports, tighten to `p=quarantine`.
 3. **Vercel env vars** (free): `RESEND_API_KEY`, `RESEND_FROM`
    (e.g. `PrimeKeys <noreply@primekeys.app>`), `ADMIN_EMAIL`,
-   `CRON_SECRET` (any long random string; Vercel Cron sends it
+   `CRON_SECRET` (a random string of at least 32 characters; the cron
+   route rejects shorter secrets, and Vercel Cron sends it
    automatically as a Bearer token), `FIREBASE_SERVICE_ACCOUNT`
    (the full service-account JSON, needed for OTP password reset),
    and `PASSWORD_RESET_OTP_SECRET` (any long random string, at least
@@ -76,3 +77,21 @@ Authentication, Templates, you can rename the sender and subject of
 the old reset email, but it still comes from a firebaseapp.com address
 and opens a Firebase page. The OTP flow above is the real fix; it
 fails safe with a WhatsApp-help message until the env vars exist.
+
+## Wise webhook
+
+`/api/wise-webhook` verifies Wise's RSA-SHA256 signature
+(`X-Signature-SHA256`, base64, over the raw request body) before
+parsing anything, and fails closed on any bad or missing signature.
+No Vercel variable is needed: Wise publishes its production webhook
+public key in its own documentation, and that key is embedded as
+the default in `apps/web/src/lib/backend/wiseWebhook.ts` (source:
+docs.wise.com/guides/developer/webhooks/event-handling, verified
+2026-12-21). It is a public key, not a secret, so there is nothing
+for Aaron to set or rotate. `WISE_WEBHOOK_PUBLIC_KEY` remains an
+optional override only, for example the Wise sandbox key in a test
+environment (PEM format, literal `\n` escapes accepted). The old
+`WISE_WEBHOOK_SECRET` variable is not used by the web app and can be
+removed. PayPal is the main payment method and Wise is the backup
+option; the webhook is log-only for now and does not change order
+state.

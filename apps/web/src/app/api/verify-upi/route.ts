@@ -4,24 +4,50 @@ import { getOrder, updateOrder, utrExists } from '@/lib/backend/firestore'
 import { getPaymentConfirmedLink } from '@/lib/backend/whatsapp'
 import { upiSchema } from '@/lib/backend/validate'
 import { sendPaymentSubmitted } from '@/lib/backend/resend'
+import { readJsonBody } from '@/lib/backend/requestBody'
+
+const MAX_ATTEMPTS = 5
+// One generic failure for every rejection reason, so this route cannot
+// be used to probe whether an order, email or UTR exists.
+function genericFailure() {
+  return NextResponse.json(
+    { message: 'Could not submit UTR. Please check your details and try again.' },
+    { status: 400 },
+  )
+}
 
 export async function POST(req: NextRequest) {
   const limited = rateLimit(req, 'verify-upi', 10, 60000)
   if (limited) return limited
   try {
-    const body = await req.json()
-    const { error } = upiSchema.validate(body, { abortEarly: false })
-    if (error) return NextResponse.json({ message: 'Validation failed', errors: error.details.map(d => d.message) }, { status: 400 })
+    const parsed = await readJsonBody(req)
+    if (parsed.error) return parsed.error
+    const { error, value } = upiSchema.validate(parsed.body, { abortEarly: false })
+    if (error) return genericFailure()
 
-    const { orderId, utrNumber } = body
-    const exists = await utrExists(utrNumber)
-    if (exists) return NextResponse.json({ message: 'This UTR has already been used.' }, { status: 400 })
+    const { orderId, email, utrNumber } = value
 
     const order = await getOrder(orderId)
-    if (!order) return NextResponse.json({ message: 'Order not found' }, { status: 404 })
-    if (order.status !== 'pending') return NextResponse.json({ message: 'Order already processed' }, { status: 400 })
+    if (!order || String(order.email || '').toLowerCase() !== email.toLowerCase()) {
+      return genericFailure()
+    }
 
-    await updateOrder(orderId, { utrNumber, status: 'utr_submitted' })
+    const attempts = Number(order.upiAttempts) || 0
+    if (attempts >= MAX_ATTEMPTS) return genericFailure()
+    // Count every attempt against the cap before checking the UTR.
+    await updateOrder(orderId, { upiAttempts: attempts + 1 })
+
+    if (order.status !== 'pending') return genericFailure()
+    if (await utrExists(utrNumber)) return genericFailure()
+
+    await updateOrder(orderId, {
+      utrNumber,
+      status: 'utr_submitted',
+      // Stamp the first submission only; retries keep the original time.
+      ...(order.utrSubmittedAt
+        ? {}
+        : { utrSubmittedAt: new Date().toISOString() }),
+    })
     if (order.email) {
       sendPaymentSubmitted({
         to: order.email, name: order.name, product: order.product, orderId,

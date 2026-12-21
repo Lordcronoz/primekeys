@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { X, ShoppingBag, Trash2, ArrowRight } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
 import { useCurrency } from '@/context/CurrencyContext'
@@ -19,6 +19,27 @@ const DURATION_OPTS = [
 export function CartDrawer() {
   const { items, removeFromCart, updateMonths, clearCart, isOpen, closeCart, totalItems } = useCart()
   const { currencyCode } = useCurrency()
+
+  const drawerRef = useRef<HTMLDivElement>(null)
+
+  // Escape closes, Tab stays inside, focus returns to the opener
+  useEffect(() => {
+    if (!isOpen) return
+    const opener = document.activeElement as HTMLElement | null
+    const drawer = drawerRef.current
+    drawer?.querySelector<HTMLElement>('button, a[href]')?.focus()
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') { closeCart(); return }
+      if (e.key !== 'Tab' || !drawer) return
+      const focusables = Array.from(drawer.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], select, input, [tabindex]:not([tabindex="-1"])'))
+      if (!focusables.length) return
+      const first = focusables[0], last = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('keydown', onKey); opener?.focus?.() }
+  }, [isOpen, closeCart])
 
   // Lock body scroll when open
   useEffect(() => {
@@ -81,6 +102,7 @@ export function CartDrawer() {
 
       {/* Drawer */}
       <div
+        ref={drawerRef}
         className="pk-drawer"
         role="dialog"
         aria-modal="true"

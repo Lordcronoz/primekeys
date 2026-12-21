@@ -1,4 +1,5 @@
 export { metadata } from './metadata'
+import { jsonLd } from '@/lib/jsonLd'
 
 const BASE_URL = 'https://www.primekeys.app'
 
@@ -41,11 +42,11 @@ export default function AboutLayout({ children }: { children: React.ReactNode })
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(webPageSchema) }}
       />
       {children}
     </>

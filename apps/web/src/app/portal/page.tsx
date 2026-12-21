@@ -17,7 +17,7 @@ import {
   type CardTier
 } from '@/components/ui/identity-card'
 
-const DEV_BYPASS = process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
+const DEV_BYPASS = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_DEV_BYPASS === 'true'
 const FOUNDER_EMAIL   = 'aaronjthomas.cj@gmail.com'
 const COFOUNDER_EMAIL = 'nicholsonvargheese81939@gmail.com'
 const TEAM_COLORS: Record<string, string> = {
@@ -187,14 +187,14 @@ function RenewalModal({ sub, onClose }: { sub: any; onClose: () => void }) {
 // ── Referral Button ───────────────────────────────────────
 function ReferralButton({ refCode }: { refCode: string }) {
   const [copied, setCopied] = useState(false)
-  const link = `https://primekeys.vercel.app?ref=${refCode}`
+  const link = `https://www.primekeys.app/?ref=${encodeURIComponent(refCode)}`
 
   const handleShare = async () => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'PRIMEKEYS, Premium Subscriptions',
-          text: `Discounted Netflix, Spotify, ChatGPT Plus & more from PrimeKeys. Use my code ${refCode} for 10% off your first renewal.`,
+          title: 'PrimeKeys, discounted subscriptions',
+          text: `Discounted Netflix, Spotify, ChatGPT Plus & more from PrimeKeys. Use my code ${refCode} for 10% off your order at checkout.`,
           url: link,
         })
       } catch {}
@@ -206,13 +206,13 @@ function ReferralButton({ refCode }: { refCode: string }) {
   }
 
   return (
-    <button onClick={handleShare}
+    <button type="button" onClick={handleShare} aria-live="polite"
       style={{ width: '100%', height: 44, borderRadius: 980, fontFamily: 'inherit', background: copied ? 'var(--pk-green-bg)' : 'transparent', border: `1px solid ${copied ? 'var(--pk-green-line)' : 'var(--pk-line-strong)'}`, color: copied ? 'var(--pk-green)' : 'var(--pk-ink)', fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, transition: 'all 0.2s' }}>
       {copied ? (
-        <><Check size={14} /> Link copied</>
+        <><Check size={14} aria-hidden /> Link copied</>
       ) : (
         <>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
           </svg>
           Share invite link
@@ -222,9 +222,130 @@ function ReferralButton({ refCode }: { refCode: string }) {
   )
 }
 
+// ── Referral block ────────────────────────────────────────
+// Copy matches what the code does: the friend gets 10% off their
+// order at checkout. There is no automatic referrer reward, so none
+// is promised. Without a real stored code we say so plainly instead
+// of inventing one from the customer's name.
+function ReferralBlock({ refCode }: { refCode: string }) {
+  return (
+    <div style={{ padding: '24px 0 0', borderTop: '1px solid var(--pk-line)' }}>
+      <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 6 }}>Refer a friend</p>
+      {refCode ? (
+        <>
+          <p style={{ fontSize: 13.5, color: 'var(--pk-ink-2)', lineHeight: 1.65, marginBottom: 6 }}>
+            Friends who use your code get <strong style={{ color: 'var(--pk-ink)' }}>10% off</strong> their order at checkout.
+          </p>
+          <p style={{ fontSize: 11, color: 'var(--pk-ink-3)', marginBottom: 14 }}>
+            Your code: <code style={{ color: 'var(--pk-gold-dark)', fontFamily: 'monospace', fontWeight: 700 }}>{refCode}</code>
+          </p>
+          <ReferralButton refCode={refCode} />
+        </>
+      ) : (
+        <p style={{ fontSize: 13.5, color: 'var(--pk-ink-2)', lineHeight: 1.65, marginBottom: 6 }}>
+          No referral code on your account yet. Message us on WhatsApp
+          and we will set one up for you, so friends can get 10% off
+          their order at checkout.
+        </p>
+      )}
+    </div>
+  )
+}
+
+// ── Renewal reminder preference ───────────────────────────
+// Default is on, including for existing clients with nothing stored.
+// Turning it off is saved through /api/preferences, which the renewal
+// cron checks before sending.
+function RenewalPreference({ initial }: { initial: boolean }) {
+  const [enabled, setEnabled] = useState(initial)
+  const [saving, setSaving] = useState(false)
+  const [note, setNote] = useState('')
+
+  useEffect(() => { setEnabled(initial) }, [initial])
+
+  const toggle = async () => {
+    const next = !enabled
+    setEnabled(next)
+    setSaving(true)
+    setNote('')
+    try {
+      if (DEV_BYPASS) {
+        setNote('Saved.')
+        return
+      }
+      const token = await auth.currentUser?.getIdToken()
+      if (!token) throw new Error('not signed in')
+      const res = await fetch('/api/preferences', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ renewalReminderEmails: next }),
+      })
+      if (!res.ok) throw new Error('save failed')
+      setNote('Saved.')
+    } catch {
+      setEnabled(!next)
+      setNote('Could not save. Please try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <section id="preferences" aria-labelledby="preferences-heading"
+      style={{ marginTop: 56, paddingTop: 28, borderTop: '1px solid var(--pk-line)', scrollMarginTop: 96 }}>
+      <h2 id="preferences-heading" style={{ fontSize: 20, fontWeight: 700, color: 'var(--pk-ink)', letterSpacing: '-0.02em', margin: '0 0 20px' }}>
+        Preferences
+      </h2>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
+        <div style={{ minWidth: 0, flex: '1 1 280px' }}>
+          <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--pk-ink)', margin: '0 0 4px' }}>
+            Email me before a plan expires
+          </p>
+          <p style={{ fontSize: 13.5, color: 'var(--pk-ink-2)', lineHeight: 1.6, margin: 0 }}>
+            One short email a few days before expiry, so access does not lapse by surprise.
+            <span role="status" style={{ color: 'var(--pk-gold-dark)', fontWeight: 600 }}>{note ? ` ${note}` : ''}</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={enabled}
+          aria-label="Email me before a plan expires"
+          disabled={saving}
+          onClick={toggle}
+          style={{
+            // 44px tall hit area; the visible track inside stays 32px.
+            width: 56, minHeight: 44, flexShrink: 0,
+            border: 'none', background: 'transparent',
+            cursor: saving ? 'not-allowed' : 'pointer', padding: 0,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}
+        >
+          <span aria-hidden style={{
+            width: 52, height: 32, borderRadius: 980, boxSizing: 'border-box',
+            border: `1px solid ${enabled ? 'var(--pk-ink)' : 'var(--pk-line-strong)'}`,
+            background: enabled ? 'var(--pk-ink)' : 'var(--pk-card)',
+            padding: 3, display: 'flex', alignItems: 'center',
+            justifyContent: enabled ? 'flex-end' : 'flex-start',
+            transition: 'background 0.15s',
+          }}>
+            <span style={{
+              width: 24, height: 24, borderRadius: '50%',
+              background: enabled ? 'var(--pk-on-primary)' : 'var(--pk-ink-3)',
+            }} />
+          </span>
+        </button>
+      </div>
+    </section>
+  )
+}
+
 // ── Sub card ──────────────────────────────────────────────
-function SubCard({ sub, isMobile }: { sub: typeof MOCK_SUBS[0]; isMobile: boolean }) {
+function SubCard({ sub, isMobile }: { sub: any; isMobile: boolean }) {
   const [showCreds, setShowCreds] = useState(false)
+  const [revealed, setRevealed] = useState<any>(null)
+  const [credError, setCredError] = useState('')
+  const [credLoading, setCredLoading] = useState(false)
   const [copied, setCopied] = useState<string | null>(null)
   const [showRenew, setShowRenew] = useState(false)
   const p = PRODUCTS.find(pr => pr.id === sub.service)
@@ -296,25 +417,49 @@ function SubCard({ sub, isMobile }: { sub: typeof MOCK_SUBS[0]; isMobile: boolea
           </div>
 
           {/* Credentials */}
-          {sub.credentials && !isExpired && (
+          {(sub.credentialsStored || sub.credentials) && !isExpired && (
             <div style={{ marginTop: 12 }}>
-              <button type="button" aria-expanded={showCreds} onClick={() => setShowCreds(v => !v)}
+              <button type="button" aria-expanded={showCreds} disabled={credLoading} onClick={async () => {
+                if (showCreds) { setShowCreds(false); return }
+                // Credentials are stored encrypted and never sent to the
+                // browser by Firestore. Reveal goes through the server,
+                // which checks ownership and audit logs the access.
+                if (sub.credentials?.email) { setRevealed(sub.credentials); setShowCreds(true); return }
+                setCredLoading(true); setCredError('')
+                try {
+                  const token = await auth.currentUser?.getIdToken()
+                  const res = await fetch('/api/credentials/reveal', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                    body: JSON.stringify({ clientId: sub.id }),
+                  })
+                  const data = await res.json()
+                  if (!res.ok) throw new Error(data.message || 'Could not load credentials')
+                  setRevealed(data.credentials)
+                  setShowCreds(true)
+                } catch (e: any) {
+                  setCredError(e.message || 'Could not load credentials')
+                } finally { setCredLoading(false) }
+              }}
                 style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--pk-ink-2)', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', padding: 0, minHeight: 44, fontFamily: 'inherit' }}>
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
                   style={{ transform: showCreds ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s' }}>
                   <path d="M6 9l6 6 6-6"/>
                 </svg>
-                {showCreds ? 'Hide' : 'Show'} credentials
+                {credLoading ? 'Loading' : showCreds ? 'Hide' : 'Show'} credentials
               </button>
-                {showCreds && (
+                {credError && <p role="alert" style={{ fontSize: 13, color: 'var(--pk-red)', marginTop: 8 }}>{credError}</p>}
+                {showCreds && revealed && (
                   <div style={{ overflow: 'hidden' }}>
                     <div style={{ marginTop: 10, padding: '16px', borderRadius: 12, background: 'var(--pk-card)', border: '1px solid var(--pk-line)' }}>
-                      {(['email', 'password'] as const).map(f => (
+                      {revealed.text ? (
+                        <span style={{ fontSize: 12, color: 'var(--pk-ink-2)', fontFamily: 'monospace', wordBreak: 'break-all', whiteSpace: 'pre-wrap' }}>{revealed.text}</span>
+                      ) : (['email', 'password'] as const).map(f => (
                         <div key={f} style={{ marginBottom: f === 'email' ? 10 : 0 }}>
                           <p style={{ fontSize: 10, color: 'var(--pk-ink-3)', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{f}</p>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                            <span style={{ fontSize: 12, color: 'var(--pk-ink-2)', fontFamily: 'monospace', wordBreak: 'break-all', flex: 1 }}>{sub.credentials![f]}</span>
-                            <button onClick={() => copy(sub.credentials![f], f)}
+                            <span style={{ fontSize: 12, color: 'var(--pk-ink-2)', fontFamily: 'monospace', wordBreak: 'break-all', flex: 1 }}>{revealed[f]}</span>
+                            <button onClick={() => copy(revealed[f], f)}
                               style={{ flexShrink: 0, minHeight: 44, padding: '0 14px', borderRadius: 980, fontFamily: 'inherit', background: copied === f ? 'var(--pk-green-bg)' : 'var(--pk-paper-2)', border: `1px solid ${copied === f ? 'var(--pk-green-line)' : 'var(--pk-paper-2)'}`, color: copied === f ? 'var(--pk-green)' : 'var(--pk-gold-dark)', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, transition: 'all 0.15s' }}>
                               {copied === f ? '✓ Copied' : 'Copy'}
                             </button>
@@ -354,6 +499,15 @@ export default function ClientPortal() {
   const [photoURL, setPhotoURL] = useState('')
 
   useEffect(() => { if (!loading && !user) router.push('/auth') }, [user, loading, router])
+  useEffect(() => {
+    if (loading || !user) return
+    const tab = new URLSearchParams(window.location.search).get('tab')
+    if (tab !== 'preferences' && tab !== 'settings') return
+    const timer = setTimeout(() => {
+      document.getElementById('preferences')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [loading, user])
   useEffect(() => { if (user) { setDisplayName(user.displayName || userData?.name || 'User'); setPhotoURL(user.photoURL || '') } }, [user, userData])
   useEffect(() => {
     if (DEV_BYPASS) { setTimeout(() => { setSubs(MOCK_SUBS); setIsLoadingSubs(false) }, 700); return }
@@ -385,7 +539,12 @@ export default function ClientPortal() {
   const isClient = ['bronze','silver','gold','elite-gold'].includes(cardTier)
   const activeSubs  = subs.filter(s => s.status === 'active')
   const expiredSubs = subs.filter(s => s.status !== 'active')
-  const refCode = userData?.refCode || cardName.split(' ')[0].toUpperCase().replace(/[^A-Z]/g, '') + '10'
+  const refCode = String(
+    userData?.refCode ||
+    subs.find((sub: any) => sub.referralCode || sub.refCode)?.referralCode ||
+    subs.find((sub: any) => sub.refCode)?.refCode ||
+    ''
+  ).trim()
 
   return (
     <div style={{ background: 'var(--pk-paper)', minHeight: '100vh' }}>
@@ -426,6 +585,9 @@ export default function ClientPortal() {
                 Admin Panel
               </Link>
             )}
+            <Link href="/track" style={{ height: 44, padding: '0 18px', borderRadius: 980, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--pk-card)', border: '1px solid var(--pk-line-strong)', color: 'var(--pk-ink)', fontSize: 13, fontWeight: 600, flex: isMobile ? 1 : 'none' }}>
+              Track an order
+            </Link>
             <button onClick={() => setShowEditProfile(true)}
               style={{ height: 44, padding: '0 18px', borderRadius: 980, background: 'var(--pk-card)', border: '1px solid var(--pk-line-strong)', color: 'var(--pk-ink)', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flex: isMobile ? 1 : 'none' }}>
               <Edit3 size={13} />Edit Profile
@@ -510,16 +672,7 @@ export default function ClientPortal() {
                   </div>
                 ))}
               </div>
-              <div style={{ padding: '24px 0 0', borderTop: '1px solid var(--pk-line)' }}>
-                <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 6 }}>Refer a friend</p>
-                <p style={{ fontSize: 13.5, color: 'var(--pk-ink-2)', lineHeight: 1.65, marginBottom: 6 }}>
-                  Invite friends, get <strong style={{ color: 'var(--pk-ink)' }}>10% off</strong> each renewal.
-                </p>
-                <p style={{ fontSize: 11, color: 'var(--pk-ink-3)', marginBottom: 14 }}>
-                  Your code: <code style={{ color: 'var(--pk-gold-dark)', fontFamily: 'monospace', fontWeight: 700 }}>{refCode}</code>
-                </p>
-                <ReferralButton refCode={refCode} />
-              </div>
+              <ReferralBlock refCode={refCode} />
               <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer"
                 style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '20px 0', textDecoration: 'none', borderTop: '1px solid var(--pk-line)', minHeight: 44 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--pk-green)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -535,16 +688,7 @@ export default function ClientPortal() {
           {isMobile && (
             <div
               style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ padding: '24px 0 0', borderTop: '1px solid var(--pk-line)' }}>
-                <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--pk-ink)', marginBottom: 6 }}>Refer a friend</p>
-                <p style={{ fontSize: 13.5, color: 'var(--pk-ink-2)', lineHeight: 1.65, marginBottom: 6 }}>
-                  Invite friends, get <strong style={{ color: 'var(--pk-ink)' }}>10% off</strong> each renewal.
-                </p>
-                <p style={{ fontSize: 11, color: 'var(--pk-ink-3)', marginBottom: 12 }}>
-                  Your code: <code style={{ color: 'var(--pk-gold-dark)', fontFamily: 'monospace', fontWeight: 700 }}>{refCode}</code>
-                </p>
-                <ReferralButton refCode={refCode} />
-              </div>
+              <ReferralBlock refCode={refCode} />
               <a href="https://wa.me/918111956481" target="_blank" rel="noreferrer"
                 style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '20px 0', textDecoration: 'none', borderTop: '1px solid var(--pk-line)', minHeight: 44 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--pk-green)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -556,6 +700,14 @@ export default function ClientPortal() {
             </div>
           )}
         </div>
+
+        <RenewalPreference
+          initial={
+            typeof userData?.renewalReminderEmails === 'boolean'
+              ? userData.renewalReminderEmails
+              : !subs.some((sub: any) => sub.renewalReminderEmails === false)
+          }
+        />
       </div>
 
         {showEditProfile && (

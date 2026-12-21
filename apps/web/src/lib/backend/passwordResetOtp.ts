@@ -3,6 +3,8 @@ import * as admin from 'firebase-admin'
 import { adminAuth, getDb } from './firestore'
 import { sendPasswordChanged, sendPasswordResetOtp } from './resend'
 
+export { normalizeEmail, validateNewPassword } from './otpValidation'
+
 /**
  * OTP password reset, fully on PrimeKeys (no Firebase-hosted pages or
  * Firebase-branded email).
@@ -51,13 +53,6 @@ export function assertOtpConfigured(): void {
   if (!process.env.RESEND_API_KEY) {
     throw new OtpConfigError('Password reset is not configured')
   }
-}
-
-export function normalizeEmail(raw: unknown): string | null {
-  if (typeof raw !== 'string') return null
-  const email = raw.trim().toLowerCase()
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null
-  return email
 }
 
 function docIdFor(email: string): string {
@@ -219,9 +214,3 @@ export async function verifyPasswordResetOtp(
   }
 }
 
-export function validateNewPassword(password: unknown): string | null {
-  if (typeof password !== 'string') return 'Please enter a new password.'
-  if (password.length < 8) return 'Password must be at least 8 characters.'
-  if (password.length > 128) return 'Password must be 128 characters or fewer.'
-  return null
-}

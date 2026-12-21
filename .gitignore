@@ -59,6 +59,9 @@ README.md
 apps/web/README.md
 SECURITY-ROTATION.md
 SECURITY*.md
+# Exception: the public disclosure policy is tracked. Private notes
+# stay local as SECURITY-PRIVATE.md (covered by SECURITY*.md above).
+!SECURITY.md
 *ROTATION*.md
 
 # ─── Misc dev artifacts ───────────────────────────────────────────────────────
@@ -66,6 +69,14 @@ type_errors.txt
 apps/web/type_errors.txt
 *secret*
 *credential*
+# Exception: the credential reveal API route is code, not a secret.
+!apps/web/src/app/api/credentials/
+!apps/web/src/app/api/credentials/reveal/
+!apps/web/src/app/api/credentials/reveal/route.ts
 *.pem
 *.p12
 *.key
+
+# Encrypted customer-data backups: never commit
+primekeys-backup-*.json
+*backup*.json
