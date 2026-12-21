@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Eye, EyeOff, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -79,7 +79,11 @@ function AuthForm() {
     searchParams.get('mode') === 'reset' ? 'reset' : 'auth',
   )
   const [resetStep, setResetStep] = useState<'email' | 'code' | 'done'>('email')
-  const [otp, setOtp] = useState('')
+  const [otpDigits, setOtpDigits] = useState<string[]>(() => Array(6).fill(''))
+  const [otpState, setOtpState] = useState<'idle' | 'success' | 'error'>('idle')
+  const [otpShakeKey, setOtpShakeKey] = useState(0)
+  const otpRefs = useRef<Array<HTMLInputElement | null>>([])
+  const otp = otpDigits.join('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showNewPw, setShowNewPw] = useState(false)
@@ -94,6 +98,59 @@ function AuthForm() {
     const t = setTimeout(() => setCooldown(c => Math.max(0, c - 1)), 1000)
     return () => clearTimeout(t)
   }, [cooldown])
+
+  const clearOtp = () => {
+    setOtpDigits(Array(6).fill(''))
+    setOtpState('idle')
+  }
+
+  const focusOtpBox = (index: number) => {
+    const box = otpRefs.current[Math.max(0, Math.min(5, index))]
+    box?.focus()
+    box?.select()
+  }
+
+  const fillOtpFrom = (start: number, raw: string) => {
+    const digits = raw.replace(/\D/g, '')
+    if (!digits) return
+    setOtpState('idle')
+    setOtpDigits(prev => {
+      const next = [...prev]
+      // A pasted or autofilled full code always fills from the first box.
+      const from = digits.length >= 6 ? 0 : start
+      digits.slice(0, 6 - from).split('').forEach((d, i) => { next[from + i] = d })
+      return next
+    })
+    const from = digits.length >= 6 ? 0 : start
+    focusOtpBox(Math.min(5, from + digits.length))
+  }
+
+  const handleOtpChange = (index: number, raw: string) => {
+    const digits = raw.replace(/\D/g, '')
+    if (!digits) {
+      setOtpState('idle')
+      setOtpDigits(prev => prev.map((d, i) => (i === index ? '' : d)))
+      return
+    }
+    fillOtpFrom(index, digits)
+  }
+
+  const handleOtpKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace' && !otpDigits[index] && index > 0) {
+      e.preventDefault()
+      setOtpState('idle')
+      setOtpDigits(prev => prev.map((d, i) => (i === index - 1 ? '' : d)))
+      focusOtpBox(index - 1)
+    } else if (e.key === 'ArrowLeft' && index > 0) {
+      e.preventDefault(); focusOtpBox(index - 1)
+    } else if (e.key === 'ArrowRight' && index < 5) {
+      e.preventDefault(); focusOtpBox(index + 1)
+    } else if (e.key === 'Home') {
+      e.preventDefault(); focusOtpBox(0)
+    } else if (e.key === 'End') {
+      e.preventDefault(); focusOtpBox(5)
+    }
+  }
 
   const finish = () => {
     setDone(true)
@@ -175,7 +232,7 @@ function AuthForm() {
     setError(null)
     setResetSent(false)
     setResetStep('email')
-    setOtp('')
+    clearOtp()
     setNewPassword('')
     setConfirmPassword('')
     setView('reset')
@@ -184,7 +241,7 @@ function AuthForm() {
   const backToSignIn = () => {
     setError(null)
     setResetSent(false)
-    setOtp('')
+    clearOtp()
     setNewPassword('')
     setConfirmPassword('')
     setPassword('')
@@ -216,6 +273,7 @@ function AuthForm() {
       setResetSent(true)
       setResetStep('code')
       setCooldown(60)
+      setTimeout(() => focusOtpBox(0), 50)
     } catch {
       setError('Network problem. Please check your connection and try again.')
     } finally {
@@ -228,7 +286,7 @@ function AuthForm() {
     if (busy) return
     if (!/^\d{6}$/.test(otp.trim())) {
       setError('Enter the 6-digit code from your email.')
-      document.getElementById('reset-otp')?.focus()
+      focusOtpBox(Math.max(0, otpDigits.findIndex(d => !d)))
       return
     }
     if (newPassword.length < 8) {
@@ -249,13 +307,18 @@ function AuthForm() {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
+        // Whole-code feedback only. Per-digit feedback would let an
+        // attacker learn the code one digit at a time.
+        setOtpState('error')
+        setOtpShakeKey(k => k + 1)
         setError(data.message || 'That code is incorrect or has expired. Check the code, or request a new one.')
+        setTimeout(() => { clearOtp(); focusOtpBox(0) }, 900)
         return
       }
-      setOtp('')
+      setOtpState('success')
       setNewPassword('')
       setConfirmPassword('')
-      setResetStep('done')
+      setTimeout(() => { clearOtp(); setResetStep('done') }, 900)
     } catch {
       setError('Network problem. Please check your connection and try again.')
     } finally {
@@ -291,6 +354,9 @@ function AuthForm() {
         .pk-auth :focus-visible { outline: 3px solid var(--pk-gold-dark); outline-offset: 2px; }
         .pk-auth input::placeholder { color: var(--pk-ink-3); opacity: 1; }
         @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+        @keyframes pk-otp-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+        .pk-otp-shake { animation: pk-otp-shake 0.45s ease; }
+        @media (prefers-reduced-motion: reduce) { .pk-otp-shake { animation: none; } }
       `}</style>
 
       <div style={{ width: '100%', maxWidth: 420 }}>
@@ -355,14 +421,54 @@ function AuthForm() {
                     </div>
                   )}
                   <div>
-                    <label htmlFor="reset-otp" style={labelStyle}>6-digit code</label>
-                    <input id="reset-otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={otp}
-                      onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                      placeholder="123456" required disabled={busy}
-                      style={{ ...inputStyle, textAlign: 'center', fontSize: 22, fontWeight: 700, letterSpacing: '0.35em' }}
-                      onFocus={e => (e.currentTarget.style.borderColor = 'var(--pk-gold-dark)')}
-                      onBlur={e => (e.currentTarget.style.borderColor = 'var(--pk-line)')}
-                    />
+                    <span id="reset-otp-label" style={labelStyle}>6-digit code</span>
+                    <div
+                      key={otpShakeKey}
+                      role="group"
+                      aria-labelledby="reset-otp-label"
+                      aria-describedby={error ? 'auth-error' : 'reset-otp-hint'}
+                      className={otpState === 'error' ? 'pk-otp-shake' : undefined}
+                      style={{ display: 'flex', gap: 8 }}
+                    >
+                      {otpDigits.map((digit, i) => (
+                        <input
+                          key={i}
+                          ref={el => { otpRefs.current[i] = el }}
+                          id={i === 0 ? 'reset-otp' : undefined}
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete={i === 0 ? 'one-time-code' : 'off'}
+                          pattern="[0-9]*"
+                          maxLength={i === 0 ? 6 : 1}
+                          value={digit}
+                          onChange={e => handleOtpChange(i, e.target.value)}
+                          onKeyDown={e => handleOtpKeyDown(i, e)}
+                          onPaste={e => { e.preventDefault(); fillOtpFrom(i, e.clipboardData.getData('text')) }}
+                          onFocus={e => e.currentTarget.select()}
+                          aria-label={`Digit ${i + 1} of 6`}
+                          aria-invalid={otpState === 'error' || undefined}
+                          required
+                          disabled={busy || otpState !== 'idle'}
+                          style={{
+                            flex: 1, minWidth: 0, height: 56, padding: 0,
+                            textAlign: 'center', fontSize: 22, fontWeight: 700,
+                            background: otpState === 'success'
+                              ? 'var(--pk-green-bg)'
+                              : otpState === 'error'
+                                ? 'var(--pk-red-bg)'
+                                : digit ? 'color-mix(in srgb, var(--pk-gold-dark) 8%, var(--pk-card))' : 'var(--pk-card)',
+                            border: `1.5px solid ${otpState === 'success' ? 'var(--pk-green)' : otpState === 'error' ? 'var(--pk-red)' : digit ? 'var(--pk-gold-dark)' : 'var(--pk-line)'}`,
+                            borderRadius: 12,
+                            color: otpState === 'success' ? 'var(--pk-green)' : otpState === 'error' ? 'var(--pk-red)' : 'var(--pk-ink)',
+                            boxSizing: 'border-box', fontFamily: 'inherit',
+                            transition: 'border-color 0.15s, background 0.15s, color 0.15s',
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <p id="reset-otp-hint" role="status" style={{ fontSize: 13, color: otpState === 'success' ? 'var(--pk-green)' : 'var(--pk-ink-3)', margin: '8px 0 0' }}>
+                      {otpState === 'success' ? 'Code accepted.' : 'Paste the code or type it digit by digit.'}
+                    </p>
                   </div>
                   <div>
                     <label htmlFor="reset-new-password" style={labelStyle}>New password</label>

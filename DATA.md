@@ -110,23 +110,30 @@ client access to `auditLogs` (already in the recommended rules file).
 
 ## Secrets hygiene
 
-- `WA_API_KEY` (WhatsApp/AiSensy) now comes from Vercel env only. It
-  used to sit in `catalogue/config`, which the storefront reads from
-  the browser, so treat the old key as exposed: rotate it in AiSensy,
-  put the new one in Vercel, and the config endpoint deletes any
-  legacy copy from Firestore on the next settings save.
+- WhatsApp is manual: customers message PrimeKeys directly and
+  replies are sent by hand, so there is no WhatsApp API provider and
+  no API key to set, rotate, or leak (Aaron, 2026-12-21). A legacy
+  `waApiKey` field from the old setup may still sit in
+  `catalogue/config`, which the storefront reads from the browser,
+  so treat that old value as exposed and useless: the config
+  endpoint strips it from every response and deletes it from
+  Firestore on the next settings save. If message volume ever grows
+  enough to automate, use Meta's official WhatsApp Cloud API
+  directly rather than a middleman.
 - The config API never returns secret-looking fields to any role,
-  including founder. The dashboard shows only whether the key is set.
+  including founder.
 - The storefront catalogue hook strips secret-looking fields before
   they reach UI state, as defence in depth. The real fix is that
   secrets no longer live in that document at all.
 
 ## Aaron's console checklist
 
-1. Set `CUSTOMER_DATA_ENCRYPTION_KEY` in Vercel (above), redeploy,
-   run the credential migration check, then encrypt legacy records.
-2. Rotate the AiSensy key, set `WA_API_KEY` in Vercel, save any
-   setting in admin once so the legacy Firestore copy is deleted.
+1. `CUSTOMER_DATA_ENCRYPTION_KEY` was added in Vercel on
+   2026-12-21. After PR #3 merges and redeploys, run the credential
+   migration check, then encrypt legacy records.
+2. Save any setting in admin once after PR #3 merges, so the legacy
+   WhatsApp key copy in Firestore deletes itself. No WhatsApp API
+   key needs setting or rotating: the flow is manual.
 3. Firebase Console, Firestore Rules: compare live rules with the
    recommended `firestore.rules` file, test with a customer and a
    team account, then publish. Clients must be owner-or-team read,
@@ -135,9 +142,10 @@ client access to `auditLogs` (already in the recommended rules file).
    activate anonymous session) before publishing.
 4. Turn on 2FA for Google, GitHub, and Vercel. These three accounts
    are the keys to everything.
-5. Confirm the full `FIREBASE_SERVICE_ACCOUNT` replacement from
-   2026-12-19 and that OTP reset works. Reveal, backup, migration,
-   and audit all depend on the Admin SDK.
+5. Done 2026-12-21: `FIREBASE_SERVICE_ACCOUNT` replaced with the
+   full service-account JSON and the OTP password reset verified
+   working end to end. Reveal, backup, migration, and audit all
+   depend on the Admin SDK.
 6. Weekly: download the encrypted backup. Monthly: glance at the
    audit log and the retention dry-run counts in Vercel logs.
 

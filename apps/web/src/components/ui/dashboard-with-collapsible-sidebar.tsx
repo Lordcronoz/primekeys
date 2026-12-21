@@ -443,7 +443,6 @@ function OrdersSection() {
 interface ConfigState {
   upiId:          string
   whatsappNumber: string
-  waApiKeyStatus: string
   wiseLink:       string
 }
 
@@ -452,7 +451,6 @@ function SettingsSection({ role }: { role: string | null }) {
   const [config, setConfig]           = useState<ConfigState>({
     upiId:          'paytm.slfsmng@pty',
     whatsappNumber: '+91 8111956481',
-    waApiKeyStatus: 'Checking',
     wiseLink:       'wise.com/pay/business/aaronjoythomas',
   })
   const [editing, setEditing]         = useState<string | null>(null)
@@ -468,7 +466,6 @@ function SettingsSection({ role }: { role: string | null }) {
           setConfig({
             upiId:          data.upiId          || 'paytm.slfsmng@pty',
             whatsappNumber: data.whatsappNumber  || '+91 8111956481',
-            waApiKeyStatus: data.waApiKeyConfigured ? 'Set in Vercel (WA_API_KEY)' : 'Not set in Vercel yet',
             wiseLink:       data.wiseLink        || 'wise.com/pay/business/aaronjoythomas',
           })
         }
@@ -503,7 +500,6 @@ function SettingsSection({ role }: { role: string | null }) {
   const FIELDS: { label: string; key: keyof ConfigState; editable: boolean }[] = [
     { label: 'UPI ID',               key: 'upiId',          editable: true  },
     { label: 'WhatsApp Number',      key: 'whatsappNumber', editable: true  },
-    { label: 'AiSensy / WA API Key', key: 'waApiKeyStatus', editable: false },
     { label: 'Wise Link',            key: 'wiseLink',       editable: true  },
     { label: 'Firebase Project',     key: 'upiId' as keyof ConfigState, editable: false },
   ]

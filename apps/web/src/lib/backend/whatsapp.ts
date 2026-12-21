@@ -1,16 +1,12 @@
 /**
- * WhatsApp/AiSensy API key, server-side only.
- *
- * The key used to live in the catalogue/config Firestore document,
- * which the storefront reads from the browser, so it was effectively
- * public. It now comes from the WA_API_KEY environment variable in
- * Vercel. Rotate the old key in AiSensy: treat the stored one as
- * exposed. See DATA.md. Nothing in the current code sends via the
- * AiSensy API yet; this helper is the only sanctioned way to read it.
+ * Manual WhatsApp flow only (Aaron, 2026-12-21): customers message
+ * PrimeKeys directly and replies are sent by hand, so there is no
+ * WhatsApp API provider, no API key, and nothing to configure.
+ * These helpers only build wa.me links with prefilled text for a
+ * human to tap and send. If message volume ever grows enough to
+ * automate, use Meta's official WhatsApp Cloud API directly rather
+ * than a middleman. See DATA.md.
  */
-export function getWhatsAppApiKey(): string | null {
-  return process.env.WA_API_KEY || null
-}
 
 export function getWhatsAppAlertLink(data: { name: string; product: string; duration: number; total: number; currency: string; orderId: string }) {
   const message = encodeURIComponent(`🔔 *New PRIMEKEYS Order*\n\n*Order ID:* #${data.orderId.slice(-8).toUpperCase()}\n*Customer:* ${data.name}\n*Product:* ${data.product}\n*Duration:* ${data.duration} month${data.duration > 1 ? 's' : ''}\n*Total:* ${data.currency} ${data.total}\n\nAwaiting payment confirmation.`)

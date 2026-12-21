@@ -82,11 +82,16 @@ fails safe with a WhatsApp-help message until the env vars exist.
 
 `/api/wise-webhook` verifies Wise's RSA-SHA256 signature
 (`X-Signature-SHA256`, base64, over the raw request body) before
-parsing anything. Set `WISE_WEBHOOK_PUBLIC_KEY` in Vercel to Wise's
-webhook public key in PEM format (literal `\n` escapes are accepted,
-so a one-line value works). Use the sandbox key for sandbox and the
-production key for production; Wise publishes both in its webhook
-documentation. Without this variable the route fails closed in
-production and rejects every delivery. The old `WISE_WEBHOOK_SECRET`
-variable is no longer used by the web app and can be removed. The
-webhook is log-only for now, it does not change order state.
+parsing anything, and fails closed on any bad or missing signature.
+No Vercel variable is needed: Wise publishes its production webhook
+public key in its own documentation, and that key is embedded as
+the default in `apps/web/src/lib/backend/wiseWebhook.ts` (source:
+docs.wise.com/guides/developer/webhooks/event-handling, verified
+2026-12-21). It is a public key, not a secret, so there is nothing
+for Aaron to set or rotate. `WISE_WEBHOOK_PUBLIC_KEY` remains an
+optional override only, for example the Wise sandbox key in a test
+environment (PEM format, literal `\n` escapes accepted). The old
+`WISE_WEBHOOK_SECRET` variable is not used by the web app and can be
+removed. PayPal is the main payment method and Wise is the backup
+option; the webhook is log-only for now and does not change order
+state.

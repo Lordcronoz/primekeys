@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getConfig, updateConfig, db } from '@/lib/backend/firestore'
 import * as admin from 'firebase-admin'
 import { writeAuditLogBestEffort } from '@/lib/backend/auditLog'
-import { getWhatsAppApiKey } from '@/lib/backend/whatsapp'
 import { requireAuth, requireTeam, requireFounder } from '@/lib/backend/auth'
 import Joi from 'joi'
 import { rateLimit } from '@/lib/backend/rateLimit'
@@ -18,15 +17,16 @@ export async function GET(req: NextRequest) {
 
   try {
     const config = await getConfig()
-    // Secrets never leave the server, for any role. The WhatsApp key
-    // lives in the WA_API_KEY env var now; the config document is read
-    // by the storefront browser, so nothing secret may sit in it.
-    const legacyWaKeyPresent = !!config.waApiKey
+    // Secrets never leave the server, for any role. The config
+    // document is read by the storefront browser, so nothing secret
+    // may sit in it. There is no WhatsApp API key anymore (manual
+    // WhatsApp flow); a legacy waApiKey field from the old setup is
+    // stripped here and deleted from Firestore on the next save.
+    const legacyWhatsAppKeyPresent = !!config.waApiKey
     for (const key of Object.keys(config)) {
       if (/api[-_]?key|secret|password|token/i.test(key)) delete config[key]
     }
-    config.waApiKeyConfigured = !!getWhatsAppApiKey()
-    config.waApiKeyLegacyInFirestore = legacyWaKeyPresent
+    config.legacyWhatsAppKeyInFirestore = legacyWhatsAppKeyPresent
     return NextResponse.json(config)
   } catch (err) {
     console.error('getConfig error:', err)
@@ -56,7 +56,8 @@ export async function PUT(req: NextRequest) {
     const { error, value } = schema.validate(body)
     if (error) return NextResponse.json({ message: 'Validation failed', errors: error.details.map(d => d.message) }, { status: 400 })
     // A waApiKey sent by an old dashboard build is dropped, and any
-    // legacy copy in Firestore is deleted, never stored again.
+    // legacy copy in Firestore is deleted, never stored again. The
+    // manual WhatsApp flow needs no API key at all.
     const { waApiKey: _dropped, ...safeValue } = value as Record<string, any>
     await updateConfig(safeValue)
     await db.collection('catalogue').doc('config')

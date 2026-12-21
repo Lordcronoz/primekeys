@@ -16,37 +16,38 @@ manager.
 - [x] PR #3 preview built: sister companies ("More from us"), order
   tracking, security fixes, customer data protection. Preview only
   until Aaron approves the merge.
+- [x] `FIREBASE_SERVICE_ACCOUNT` replaced with the full
+  service-account JSON and the OTP password reset verified working
+  end to end on primekeys.app (2026-12-21).
+- [x] `CUSTOMER_DATA_ENCRYPTION_KEY` added in Vercel (2026-12-21).
+  Keep the password-manager copy safe: losing this key loses stored
+  credentials and encrypted backups. See DATA.md.
+- [x] `CRON_SECRET` added in Vercel (2026-12-21).
+- [x] `NEXT_PUBLIC_DEV_BYPASS` confirmed absent from Vercel
+  Production and Preview (checked 2026-12-21).
+- [x] No Wise step: PayPal is the main payment method and Wise stays
+  as the backup option. Wise's published production webhook public
+  key is embedded in the code, so there is no
+  `WISE_WEBHOOK_PUBLIC_KEY` to set. See EMAIL.md.
+- [x] No WhatsApp API step: WhatsApp stays manual, so there is no
+  provider account or API key to set or rotate. Saving any admin
+  setting after merge deletes the legacy key copy from Firestore.
 
-## Before merging PR #3 (Aaron, in Vercel and Firebase)
+## Before merging PR #3 (Aaron, in Vercel)
 
-- [ ] Replace `FIREBASE_SERVICE_ACCOUNT` with the full service-account
-  JSON (the current value is missing `project_id`, which is why OTP
-  reset failed on 2026-12-19). Firebase Console, Project settings,
-  Service accounts, Generate new private key. Paste the whole file,
-  Production and Preview, then delete the downloaded file.
-- [ ] Add `CUSTOMER_DATA_ENCRYPTION_KEY`. Generate it locally with
-  `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`,
-  paste only into Vercel (Production and Preview), and save a copy in
-  a password manager. Losing this key loses stored credentials and
-  encrypted backups. See DATA.md.
-- [ ] Rotate the WhatsApp/AiSensy key (the old one sat in a publicly
-  readable Firestore document), then set the new one as `WA_API_KEY`
-  in Vercel.
-- [ ] Set `WISE_WEBHOOK_PUBLIC_KEY` in Vercel to the Wise production
-  webhook public key. Without it the Wise webhook fails closed and
-  rejects every delivery. See EMAIL.md.
-- [ ] Confirm `CRON_SECRET` exists in Vercel and is at least 32
-  characters. Shorter values are rejected by the cron routes.
-- [ ] Confirm `NEXT_PUBLIC_DEV_BYPASS` is not set in Vercel Production
-  or Preview.
+- [ ] Tick **Preview** on `CUSTOMER_DATA_ENCRYPTION_KEY`,
+  `PASSWORD_RESET_OTP_SECRET`, and `RESEND_FROM` in Vercel (all
+  three are Production only right now), so preview testing works
+  the same as production.
 - [ ] Glance at the PR #3 preview: footer "More from us", a product
   page on mobile, the track order page, dark theme.
 
 ## Merge and first checks (together)
 
 - [ ] Merge PR #3. Production redeploys and picks up the new variables.
-- [ ] Test password reset on primekeys.app: the 6-digit code should
-  arrive from PrimeKeys. Check spam before debugging.
+- [ ] Re-test password reset on primekeys.app after the merge
+  redeploy (already verified working 2026-12-21): the 6-digit code
+  should arrive from PrimeKeys. Check spam before debugging.
 - [ ] Test sign in and sign up, plus one wrong-password attempt.
 - [ ] In admin Settings: run the credential migration check, then
   encrypt legacy records. Download the first encrypted backup and
