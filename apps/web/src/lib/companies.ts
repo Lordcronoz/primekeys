@@ -26,8 +26,8 @@ export const COMPANIES: Company[] = [
   },
   {
     name: 'KAIDEX',
-    blurb: 'Coming soon.',
-    url: null,
+    blurb: 'Client portal and CRM for every industry.',
+    url: 'https://kaidex.tech',
   },
   {
     name: 'TBD Studio',
